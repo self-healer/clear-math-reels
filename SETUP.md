@@ -161,10 +161,14 @@ the link. Message text for each keyword is in `config/offers.json` → `dm_messa
 
 1. Replace every `REPLACE_ME` in `config/offers.json` with your product and referral links. Live
    publishing refuses to post a reel whose offer still has a placeholder.
-2. Set the variable `PUBLISH_MODE=live`.
-3. **Actions → daily-reel → Run workflow** (not a dry run) once while you watch. The log shows the
+2. **Actions → preflight → Run workflow.** It checks every secret, opens your offer links, tests
+   the ElevenLabs key and quota, reads your Instagram account and its publishing quota with the
+   token, and uploads a test file to R2 and fetches it the way Instagram will (then deletes it).
+   Nothing is posted. The run's summary page shows a table; fix every ❌ and run it again.
+3. Set the variable `PUBLISH_MODE=live`.
+4. **Actions → daily-reel → Run workflow** (not a dry run) once while you watch. The log shows the
    container id, the `FINISHED` poll and the permalink.
-4. From then on it runs daily at 17:00 UTC. `weekly-audit` (Mondays) pulls Insights into
+5. From then on it runs daily at 17:00 UTC. `weekly-audit` (Mondays) pulls Insights into
    `data/performance_memory.json`, and the next scripts and topic picks lean toward what worked.
 
 GitHub turns off scheduled workflows in a repo with no activity for 60 days. The daily bot

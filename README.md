@@ -45,7 +45,7 @@ src/meta.py, publish.py    Graph API client, R2 upload, publishing
 src/audit.py               weekly Insights -> performance memory
 src/refresh_token.py       monthly token refresh
 src/pipeline.py            the daily run
-.github/workflows/         daily-reel, weekly-audit, refresh-token
+.github/workflows/         daily-reel, weekly-audit, refresh-token, preflight (go-live check)
 ```
 
 ## Quick commands

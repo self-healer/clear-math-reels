@@ -1,0 +1,44 @@
+name: preflight
+
+# Checks every live-posting requirement (secrets, offer links, ElevenLabs, Meta token and
+# publishing permission, R2 upload + public fetch) without posting anything. Run it from
+# Actions -> preflight -> Run workflow; the result is a table on the run's summary page.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install anthropic==2.23.0 requests==2.34.2 boto3==1.45.5 numpy==2.5.5
+      - name: Check live-posting requirements
+        env:
+          PUBLISH_MODE: ${{ vars.PUBLISH_MODE }}
+          IG_AUTH: ${{ vars.IG_AUTH || 'facebook' }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION || 'v24.0' }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: python -m src.preflight --summary "$GITHUB_STEP_SUMMARY"
