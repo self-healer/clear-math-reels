@@ -37,5 +37,18 @@
     "status": "failed",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2026-12-21",
+    "run_id": "2026-12-21_affordability-90k",
+    "topic_id": "affordability-90k",
+    "model": "affordability_28_36",
+    "offer": "HOUSE",
+    "hook": "Before you house hunt on $90,000, run this.",
+    "formula": "unclassified",
+    "mode": "dry_run",
+    "status": "dry_run",
+    "media_id": null,
+    "permalink": null
   }
 ]

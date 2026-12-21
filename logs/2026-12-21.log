@@ -18,3 +18,13 @@
 05:45:08 [voice] 35.3s is long; re-synthesizing at ElevenLabs speed 1.03
 05:45:19 [run] FAILED: RuntimeError: voiceover is 38.9s; fitting 35s needs 1.14x tempo (cap 1.12). Shorten the script.
 05:45:19 [run] done status=1 record=data/runs/2026-12-21_affordability-90k.json
+05:49:19 [run] 2026-12-21_affordability-90k  publish=dry_run  voice=elevenlabs
+05:49:20 [script] source=builtin hook 87.0 (unclassified) "Before you house hunt on $90,000, run this."; spoken 77 words ~30.8s; detect PASS; caption READY; numbers traced True
+05:49:28 [voice] ElevenLabs take at speed 1.10: 34.1s
+05:49:28 [render] voice: elevenlabs, 34.132s speech, 34.732s video
+05:49:30 [render] word timing: faster-whisper
+05:49:30 [render] timeline: 10 beats, 16 visual events, max gap 2.923s
+05:49:30 [render] note: spoken beats [3, 5, 8, 9] run over 4s with the elevenlabs voice (script estimate passed beats.py; visuals still change every <= 3s)
+05:50:13 [render] verify: PASS {"width": 1080, "height": 1920, "codec": "h264", "profile": "High", "pix_fmt": "yuv420p", "fps": 30.0, "duration_s": 34.733, "audio_codec": "aac", "audio_rate": "48000", "size_mb": 2.31, "integrated_lufs": -14.0, "true_peak_dbfs": -1.5}
+05:50:13 [publish] dry run: nothing uploaded or posted (1 live blockers noted)
+05:50:13 [run] done status=0 record=data/runs/2026-12-21_affordability-90k.json

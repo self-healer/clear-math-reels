@@ -345,7 +345,7 @@
         "ok": true,
         "problems": [],
         "spoken_words": 77,
-        "est_seconds": 29.6,
+        "est_seconds": 30.8,
         "per_beat_words": [
           10,
           3,
@@ -359,16 +359,16 @@
           11
         ],
         "per_beat_est_seconds": [
-          3.8,
+          4.0,
           1.2,
           1.2,
-          4.6,
+          4.8,
           1.2,
-          4.2,
+          4.4,
           1.2,
           1.2,
-          6.9,
-          4.2
+          7.2,
+          4.4
         ]
       },
       "caption": {
@@ -512,6 +512,104 @@
       "Example 6.5% 30-year, 10% down; taxes + insurance $120/mo per $100,000 of price"
     ]
   },
-  "error": "RuntimeError: voiceover is 38.9s; fitting 35s needs 1.14x tempo (cap 1.12). Shorten the script.",
-  "traceback": "Traceback (most recent call last):\n  File \"/app/src/pipeline.py\", line 112, in run\n    rep = renderer.render(pkg, result, topic, out_dir, dry_run=render_dry, theme=theme, log=log)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/render.py\", line 57, in render\n    voice = speech.build_voice(pkg.beats, voice_wav, engine, log=log)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 215, in build_voice\n    raise RuntimeError(f\"voiceover is {dur:.1f}s; fitting {max_s:.0f}s needs {factor:.2f}x tempo \"\nRuntimeError: voiceover is 38.9s; fitting 35s needs 1.14x tempo (cap 1.12). Shorten the script.\n"
+  "render": {
+    "ok": true,
+    "checks": {
+      "resolution_1080x1920": true,
+      "codec_h264": true,
+      "pix_fmt_yuv420p": true,
+      "fps_30": true,
+      "audio_aac": true,
+      "audio_48k": true,
+      "duration_25_35s": true,
+      "faststart_moov_first": true,
+      "loudness_-14_LUFS_±1": true,
+      "true_peak_<=-1dBFS": true
+    },
+    "facts": {
+      "width": 1080,
+      "height": 1920,
+      "codec": "h264",
+      "profile": "High",
+      "pix_fmt": "yuv420p",
+      "fps": 30.0,
+      "duration_s": 34.733,
+      "audio_codec": "aac",
+      "audio_rate": "48000",
+      "size_mb": 2.31,
+      "integrated_lufs": -14.0,
+      "true_peak_dbfs": -1.5
+    },
+    "engine": "elevenlabs",
+    "alignment": "faster-whisper",
+    "theme": "dark",
+    "tempo": 1.0,
+    "timeline": {
+      "visual_events": 16,
+      "inserted_ticks": 6,
+      "max_visual_gap_s": 2.923,
+      "beat_seconds": [
+        3.683,
+        1.101,
+        1.359,
+        5.161,
+        1.275,
+        5.303,
+        1.296,
+        1.462,
+        8.369,
+        5.723
+      ],
+      "spoken_beat_seconds": [
+        3.49,
+        0.96,
+        1.22,
+        5.02,
+        1.13,
+        5.16,
+        1.16,
+        1.32,
+        8.23,
+        4.91
+      ],
+      "spoken_beats_over_4s": [
+        3,
+        5,
+        8,
+        9
+      ]
+    },
+    "render_seconds": 53.4,
+    "path": "/app/out/2026-12-21_affordability-90k/reel.mp4"
+  },
+  "publish": {
+    "mode": "dry_run",
+    "video": "out/2026-12-21_affordability-90k/reel.mp4",
+    "at": "2026-12-21T05:50:13.417508+00:00",
+    "status": "dry_run",
+    "would_upload": {
+      "bucket": "<R2_BUCKET>",
+      "key": "reels/2026-12-21_affordability-90k.mp4"
+    },
+    "would_request": [
+      {
+        "POST": "/{IG_USER_ID}/media",
+        "media_type": "REELS",
+        "video_url": "<R2 url for reels/2026-12-21_affordability-90k.mp4>",
+        "caption_chars": 523,
+        "share_to_feed": true
+      },
+      {
+        "GET": "/{container_id}?fields=status_code,status",
+        "until": "FINISHED"
+      },
+      {
+        "POST": "/{IG_USER_ID}/media_publish",
+        "creation_id": "{container_id}"
+      }
+    ],
+    "live_blockers": [
+      "offer HOUSE: product url is still a placeholder"
+    ]
+  }
 }
