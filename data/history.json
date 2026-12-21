@@ -11,5 +11,18 @@
     "status": "dry_run",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2026-12-21",
+    "run_id": "2026-12-21_inflation-20k-cash",
+    "topic_id": "inflation-20k-cash",
+    "model": "inflation_cash",
+    "offer": "SHEET",
+    "hook": "$5,118: what your $20,000 loses sitting still.",
+    "formula": "cm:hidden cost",
+    "mode": "dry_run",
+    "status": "failed",
+    "media_id": null,
+    "permalink": null
   }
 ]

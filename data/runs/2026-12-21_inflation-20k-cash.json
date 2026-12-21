@@ -1,0 +1,489 @@
+{
+  "run_id": "2026-12-21_inflation-20k-cash",
+  "date": "2026-12-21",
+  "topic": {
+    "id": "inflation-20k-cash",
+    "title": "$20K in cash at 3% inflation for 10 years",
+    "model": "inflation_cash",
+    "params": {
+      "amount": 20000,
+      "inflation": 0.03,
+      "years": 10,
+      "cash_rate": 0.04,
+      "example_cost": 100
+    },
+    "offer": "SHEET",
+    "audience": "young_pro",
+    "hashtags": [
+      "#inflation",
+      "#savingmoney",
+      "#personalfinance",
+      "#moneytips"
+    ],
+    "keywords": [
+      "inflation",
+      "cash savings"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "inflation-20k-cash",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "$5,118: what your $20,000 loses sitting still.",
+      "score": 100.0,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 100.0,
+        "STAKES": 100.0,
+        "FRONTLOAD": 100.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "cm:hidden cost",
+      "passes": true,
+      "template": "{{lost}}: what your {{amount}} loses sitting still.",
+      "rank_score": 100.0
+    },
+    "hooks_scored": [
+      {
+        "hook": "Your $20,000 in cash loses $5,118 of value.",
+        "score": 80.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "Your {{amount}} in cash loses {{lost}} of value.",
+        "rank_score": 80.8
+      },
+      {
+        "hook": "$20,000 today buys only $14,882 in 10 years.",
+        "score": 66.2,
+        "verdict": "OK",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 35.0
+        },
+        "formula": "cm:number lead",
+        "passes": false,
+        "template": "{{amount}} today buys only {{real}} in {{years}} years.",
+        "rank_score": 66.2
+      },
+      {
+        "hook": "Cash sitting still lost you 25.59%. Here's how.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "Cash sitting still lost you {{lost_pct}}. Here's how.",
+        "rank_score": 100.0
+      },
+      {
+        "hook": "Your savings balance didn't move. You lost $5,118.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "Cost Confession",
+        "passes": true,
+        "template": "Your savings balance didn't move. You lost {{lost}}.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "$5,118: what your $20,000 loses sitting still.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "{{lost}}: what your {{amount}} loses sitting still.",
+        "rank_score": 100.0
+      }
+    ],
+    "beats": [
+      {
+        "text": "$5,118: what your $20,000 loses sitting still.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the math.",
+        "scene": "sheet",
+        "reveal": 1
+      },
+      {
+        "text": "Assume inflation runs at an example 3% for 10 years straight.",
+        "scene": "sheet",
+        "reveal": 3
+      },
+      {
+        "text": "Nothing looks different.",
+        "scene": "sheet",
+        "reveal": 3
+      },
+      {
+        "text": "But your $20,000 only buys what $14,882 buys today, really.",
+        "scene": "sheet",
+        "reveal": 4
+      },
+      {
+        "text": "That's $5,118 gone.",
+        "scene": "sheet",
+        "reveal": 5
+      },
+      {
+        "text": "A $100 grocery bill today costs about $134 by then.",
+        "scene": "line",
+        "reveal": 1
+      },
+      {
+        "text": "Interest helps, though.",
+        "scene": "sheet",
+        "reveal": 6
+      },
+      {
+        "text": "At an example 4% savings rate, you'd keep $22,029 of value.",
+        "scene": "line",
+        "reveal": 2
+      },
+      {
+        "text": "Cash still matters.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Comment SHEET and see what inflation does to your own cash.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "$5,118: what your $20,000 loses sitting still.\nHere's the math.\nAssume inflation runs at an example 3% for 10 years straight.\nNothing looks different.\nBut your $20,000 only buys what $14,882 buys today, really.\nThat's $5,118 gone.\nA $100 grocery bill today costs about $134 by then.\nInterest helps, though.\nAt an example 4% savings rate, you'd keep $22,029 of value.\nCash still matters.\nComment SHEET and see what inflation does to your own cash.",
+    "caption": "$5,118: what your $20,000 loses sitting still.\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: Example 3% annual inflation for 10 years; not a forecast; Savings comparison at an example 4% APY, before tax.\nEducational math, not financial advice. Your numbers will differ.\n\nComment SHEET and I'll DM you the calculator.\n\n#inflation #savingmoney #personalfinance #moneytips\n",
+    "gates": {
+      "hook": {
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "cm:hidden cost",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 27.27,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.55,
+            "words": 7,
+            "text": "$5,118: what your $20,000 loses sitting still.",
+            "concrete": 4,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.55,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the math.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 3.64,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Assume inflation runs at an example 3% for 10 years straight.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 7.64,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Nothing looks different.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 8.73,
+            "dur": 3.64,
+            "words": 10,
+            "text": "But your $20,000 only buys what $14,882 buys today, really.",
+            "concrete": 4,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 12.36,
+            "dur": 1.09,
+            "words": 3,
+            "text": "That's $5,118 gone.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 13.45,
+            "dur": 3.64,
+            "words": 10,
+            "text": "A $100 grocery bill today costs about $134 by then.",
+            "concrete": 2,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 17.09,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Interest helps, though.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 18.18,
+            "dur": 4.0,
+            "words": 11,
+            "text": "At an example 4% savings rate, you'd keep $22,029 of value.",
+            "concrete": 3,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 10,
+            "start": 22.18,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Cash still matters.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 11,
+            "start": 23.27,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Comment SHEET and see what inflation does to your own cash.",
+            "concrete": 0,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Loops: the last beat repeats \"what\" from the hook. Second watches are free reach.",
+          "Length is on target (27.3s against 30s)."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 80.9,
+        "checks": {
+          "BURSTINESS": {
+            "score": 65.3,
+            "detail": "variation 0.53 across 11 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "17 concrete markers, 26.6 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 91.2,
+            "detail": "4.7 contractions, 6.2 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "READY",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "471 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "46 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "4 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "4 tag(s): #inflation #savingmoney #personalfinance #moneytips"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "PASS",
+            "detail": "tags are below the fold"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 46
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "amount": {
+        "value": 20000.0,
+        "display": "$20,000",
+        "label": "Cash today",
+        "formula": ""
+      },
+      "infl": {
+        "value": 0.03,
+        "display": "3%",
+        "label": "Example inflation",
+        "formula": ""
+      },
+      "years": {
+        "value": 10.0,
+        "display": "10",
+        "label": "Years",
+        "formula": ""
+      },
+      "real": {
+        "value": 14881.8782979345,
+        "display": "$14,882",
+        "label": "Buying power at 0%",
+        "formula": "={amount}/(1+{infl})^{years}"
+      },
+      "lost": {
+        "value": 5118.1217020655,
+        "display": "$5,118",
+        "label": "Buying power lost",
+        "formula": "={amount}-{real}"
+      },
+      "lost_pct": {
+        "value": 0.255906085103275,
+        "display": "25.59%",
+        "label": "Share lost",
+        "formula": ""
+      },
+      "rate": {
+        "value": 0.04,
+        "display": "4%",
+        "label": "Example savings rate",
+        "formula": ""
+      },
+      "grown": {
+        "value": 29604.88569836689,
+        "display": "$29,605",
+        "label": "Balance at savings rate",
+        "formula": "={amount}*(1+{rate})^{years}"
+      },
+      "grown_real": {
+        "value": 22028.81529936788,
+        "display": "$22,029",
+        "label": "Buying power at savings rate",
+        "formula": "={grown}/(1+{infl})^{years}"
+      },
+      "cost_today": {
+        "value": 100.0,
+        "display": "$100",
+        "label": "Example cost today",
+        "formula": ""
+      },
+      "cost_future": {
+        "value": 134.39163793441222,
+        "display": "$134",
+        "label": "Same thing later",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "Example 3% annual inflation for 10 years; not a forecast",
+      "Savings comparison at an example 4% APY, before tax"
+    ]
+  },
+  "error": "RuntimeError: voiceover is 44.5s; fitting 35s needs 1.30x tempo (cap 1.12). Shorten the script.",
+  "traceback": "Traceback (most recent call last):\n  File \"/app/src/pipeline.py\", line 112, in run\n    rep = renderer.render(pkg, result, topic, out_dir, dry_run=render_dry, theme=theme, log=log)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/render.py\", line 57, in render\n    voice = speech.build_voice(pkg.beats, voice_wav, engine, log=log)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 171, in build_voice\n    raise RuntimeError(f\"voiceover is {dur:.1f}s; fitting {max_s:.0f}s needs {factor:.2f}x tempo \"\nRuntimeError: voiceover is 44.5s; fitting 35s needs 1.30x tempo (cap 1.12). Shorten the script.\n"
+}
