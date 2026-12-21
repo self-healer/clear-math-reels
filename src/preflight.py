@@ -32,8 +32,9 @@ UA = {"User-Agent": "clear-math-reels-preflight/1.0"}
 
 REQUIRED = ["ELEVENLABS_API_KEY", "IG_USER_ID", "IG_ACCESS_TOKEN",
             "R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"]
-# characters ElevenLabs bills per reel: ~85 spoken words, with retakes allowed for
-CHARS_PER_REEL = 1100
+# characters ElevenLabs bills per reel: the built-in scripts are 277-382 characters per take
+# (numbers stay as digits), plus room for an occasional speed-1.2 retake
+CHARS_PER_REEL = 450
 
 
 class Report:
