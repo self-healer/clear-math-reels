@@ -1,0 +1,11 @@
+{
+  "name": "clear-math-reels",
+  "private": true,
+  "description": "Frame renderer for Clear Math reels (Playwright -> ffmpeg)",
+  "scripts": {
+    "frames": "node src/render/frames.cjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

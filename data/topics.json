@@ -1,0 +1,809 @@
+{
+  "_note": "Seed topics. `params` are example inputs; src/math_models.py computes every output.",
+  "topics": [
+    {
+      "id": "rent-vs-buy-400k",
+      "title": "The real monthly cost of a $400K house at 6.5% vs. renting",
+      "model": "rent_vs_buy",
+      "params": {
+        "property_tax_rate": 0.011,
+        "insurance_annual": 1800,
+        "maintenance_rate": 0.01,
+        "pmi_rate": 0.006,
+        "years": 30,
+        "price": 400000,
+        "down_pct": 0.1,
+        "rate": 0.065,
+        "rent": 2400
+      },
+      "offer": "HOUSE",
+      "audience": "homebuyer",
+      "hashtags": [
+        "#mortgage",
+        "#firsttimehomebuyer",
+        "#homebuying",
+        "#personalfinance"
+      ],
+      "keywords": [
+        "rent vs buy",
+        "mortgage calculator"
+      ]
+    },
+    {
+      "id": "freelance-3-buckets",
+      "title": "The 3-bucket bank setup every 1099 freelancer needs for taxes",
+      "model": "freelance_tax_buckets",
+      "params": {
+        "monthly_revenue": 7500,
+        "expense_rate": 0.15,
+        "federal_effective_rate": 0.12,
+        "state_rate": 0.05,
+        "example_deposit": 4000
+      },
+      "offer": "TAX",
+      "audience": "freelancer",
+      "hashtags": [
+        "#freelancer",
+        "#selfemployed",
+        "#1099",
+        "#freelancetaxes"
+      ],
+      "keywords": [
+        "freelance taxes",
+        "1099 taxes"
+      ]
+    },
+    {
+      "id": "extra-principal-year1-vs-10",
+      "title": "Why paying $200 extra toward principal in Year 1 beats Year 10",
+      "model": "extra_principal_timing",
+      "params": {
+        "loan": 320000,
+        "rate": 0.065,
+        "years": 30,
+        "extra": 200,
+        "year_a": 1,
+        "year_b": 10
+      },
+      "offer": "HOUSE",
+      "audience": "homebuyer",
+      "hashtags": [
+        "#mortgage",
+        "#firsttimehomebuyer",
+        "#homebuying",
+        "#personalfinance"
+      ],
+      "keywords": [
+        "extra mortgage payment",
+        "amortization"
+      ]
+    },
+    {
+      "id": "match-vs-card-apr",
+      "title": "401(k) match vs. a 22% APR credit card: where the next $600 goes",
+      "model": "match_vs_debt",
+      "params": {
+        "monthly_budget": 600,
+        "salary": 60000,
+        "match_rate": 1.0,
+        "match_cap": 0.04,
+        "card_apr": 0.22,
+        "card_balance": 6000,
+        "card_min": 150
+      },
+      "offer": "SHEET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#401k",
+        "#employermatch",
+        "#creditcarddebt",
+        "#personalfinance"
+      ],
+      "keywords": [
+        "401k match",
+        "credit card debt"
+      ]
+    },
+    {
+      "id": "start-25-vs-35",
+      "title": "$300/month starting at 25 vs. 35",
+      "model": "compound_start_age",
+      "params": {
+        "monthly_a": 300,
+        "monthly_b": 300,
+        "age_a": 25,
+        "age_b": 35,
+        "end_age": 65,
+        "rate": 0.07
+      },
+      "offer": "SHEET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#compoundinterest",
+        "#investing101",
+        "#personalfinance",
+        "#moneytips"
+      ],
+      "keywords": [
+        "compound interest",
+        "start investing early"
+      ]
+    },
+    {
+      "id": "15-vs-30-year-320k",
+      "title": "15-year vs. 30-year on a $320K loan: the total interest",
+      "model": "mortgage_term_compare",
+      "params": {
+        "loan": 320000,
+        "rate_15": 0.0575,
+        "rate_30": 0.065
+      },
+      "offer": "HOUSE",
+      "audience": "homebuyer",
+      "hashtags": [
+        "#mortgage",
+        "#firsttimehomebuyer",
+        "#homebuying",
+        "#personalfinance"
+      ],
+      "keywords": [
+        "15 year mortgage",
+        "30 year mortgage"
+      ]
+    },
+    {
+      "id": "pmi-5-vs-20-down",
+      "title": "5% down vs. 20% down on a $350K home: the PMI math",
+      "model": "pmi_down_payment",
+      "params": {
+        "price": 350000,
+        "rate": 0.065,
+        "down_low": 0.05,
+        "down_high": 0.2,
+        "pmi_rate": 0.007
+      },
+      "offer": "HOUSE",
+      "audience": "homebuyer",
+      "hashtags": [
+        "#pmi",
+        "#downpayment",
+        "#firsttimehomebuyer",
+        "#mortgage"
+      ],
+      "keywords": [
+        "pmi",
+        "down payment"
+      ]
+    },
+    {
+      "id": "mortgage-points-breakeven",
+      "title": "Buying 1 point on a $360K mortgage: the break-even month",
+      "model": "points_breakeven",
+      "params": {
+        "loan": 360000,
+        "rate": 0.0675,
+        "points": 1,
+        "rate_cut_per_point": 0.0025,
+        "typical_stay_years": 5
+      },
+      "offer": "HOUSE",
+      "audience": "homebuyer",
+      "hashtags": [
+        "#mortgagepoints",
+        "#mortgage",
+        "#homebuying",
+        "#refinance"
+      ],
+      "keywords": [
+        "mortgage points",
+        "buy down rate"
+      ]
+    },
+    {
+      "id": "cc-min-5000",
+      "title": "A $5,000 card balance on minimum payments: how long it really takes",
+      "model": "cc_min_payment",
+      "params": {
+        "balance": 5000,
+        "apr": 0.2299,
+        "min_pct": 0.01,
+        "min_floor": 35,
+        "fixed_payment": 250
+      },
+      "offer": "BUDGET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#debtfree",
+        "#creditcarddebt",
+        "#budgeting",
+        "#personalfinance"
+      ],
+      "keywords": [
+        "minimum payment",
+        "credit card payoff"
+      ]
+    },
+    {
+      "id": "avalanche-vs-snowball",
+      "title": "Avalanche vs. snowball on three common debts",
+      "model": "avalanche_vs_snowball",
+      "params": {
+        "monthly_budget": 700,
+        "debts": [
+          {
+            "name": "Card",
+            "balance": 4200,
+            "apr": 0.2449,
+            "min": 105
+          },
+          {
+            "name": "Car",
+            "balance": 9800,
+            "apr": 0.079,
+            "min": 245
+          },
+          {
+            "name": "Medical",
+            "balance": 1200,
+            "apr": 0.0,
+            "min": 50
+          }
+        ]
+      },
+      "offer": "BUDGET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#debtfree",
+        "#creditcarddebt",
+        "#budgeting",
+        "#personalfinance"
+      ],
+      "keywords": [
+        "debt avalanche",
+        "debt snowball"
+      ]
+    },
+    {
+      "id": "freelance-rate-75k",
+      "title": "The hourly rate that actually matches a $75K salary",
+      "model": "freelance_rate",
+      "params": {
+        "salary": 75000,
+        "benefits_value": 12000,
+        "billable_hours": 1300,
+        "overhead_annual": 4800
+      },
+      "offer": "TAX",
+      "audience": "freelancer",
+      "hashtags": [
+        "#freelancer",
+        "#freelancerates",
+        "#selfemployed",
+        "#smallbusiness"
+      ],
+      "keywords": [
+        "freelance rate",
+        "hourly rate calculator"
+      ]
+    },
+    {
+      "id": "budget-4200-waterfall",
+      "title": "Where a $4,200 take-home paycheck goes: the 50/30/20 waterfall",
+      "model": "budget_waterfall",
+      "params": {
+        "take_home": 4200,
+        "needs": 0.5,
+        "wants": 0.3,
+        "save": 0.2,
+        "needs_items": [
+          {
+            "name": "Rent",
+            "amount": 1500
+          },
+          {
+            "name": "Groceries",
+            "amount": 380
+          },
+          {
+            "name": "Utilities + phone",
+            "amount": 210
+          }
+        ]
+      },
+      "offer": "BUDGET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#personalfinance",
+        "#budgeting",
+        "#moneytips",
+        "#spreadsheet"
+      ],
+      "keywords": [
+        "50/30/20 budget",
+        "budget template"
+      ]
+    },
+    {
+      "id": "hysa-15k",
+      "title": "A $15K emergency fund at 0.01% vs. 4%",
+      "model": "hysa_vs_checking",
+      "params": {
+        "balance": 15000,
+        "monthly_add": 200,
+        "rate_low": 0.0001,
+        "rate_high": 0.04,
+        "years": 5
+      },
+      "offer": "SHEET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#highyieldsavings",
+        "#emergencyfund",
+        "#personalfinance",
+        "#moneytips"
+      ],
+      "keywords": [
+        "high yield savings",
+        "emergency fund"
+      ]
+    },
+    {
+      "id": "fee-1pct-vs-005",
+      "title": "A 1% fee vs. a 0.05% fee over 30 years",
+      "model": "fee_drag",
+      "params": {
+        "start": 10000,
+        "monthly": 500,
+        "gross_return": 0.07,
+        "fee_high": 0.01,
+        "fee_low": 0.0005,
+        "years": 30
+      },
+      "offer": "SHEET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#investingfees",
+        "#expenseratio",
+        "#personalfinance",
+        "#investing101"
+      ],
+      "keywords": [
+        "expense ratio",
+        "investment fees"
+      ]
+    },
+    {
+      "id": "biweekly-350k",
+      "title": "Biweekly mortgage payments on a $350K loan: what actually changes",
+      "model": "biweekly",
+      "params": {
+        "loan": 350000,
+        "rate": 0.065,
+        "years": 30
+      },
+      "offer": "HOUSE",
+      "audience": "homebuyer",
+      "hashtags": [
+        "#mortgage",
+        "#firsttimehomebuyer",
+        "#homebuying",
+        "#personalfinance"
+      ],
+      "keywords": [
+        "biweekly mortgage",
+        "pay off mortgage early"
+      ]
+    },
+    {
+      "id": "car-48-vs-72",
+      "title": "48 vs. 72 months on a $32K car loan",
+      "model": "car_loan_term",
+      "params": {
+        "amount": 32000,
+        "rate_short": 0.069,
+        "rate_long": 0.084,
+        "term_short": 48,
+        "term_long": 72,
+        "depreciation_yr1": 0.2
+      },
+      "offer": "BUDGET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#carloan",
+        "#carbuying",
+        "#budgeting",
+        "#personalfinance"
+      ],
+      "keywords": [
+        "car loan",
+        "auto loan term"
+      ]
+    },
+    {
+      "id": "emergency-fund-6mo",
+      "title": "Building a 6-month emergency fund on $3,800/month of essentials",
+      "model": "emergency_fund",
+      "params": {
+        "monthly_expenses": 3800,
+        "months": 6,
+        "monthly_save": 600,
+        "start": 2500,
+        "rate": 0.04
+      },
+      "offer": "BUDGET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#emergencyfund",
+        "#budgeting",
+        "#savingmoney",
+        "#personalfinance"
+      ],
+      "keywords": [
+        "emergency fund",
+        "how much to save"
+      ]
+    },
+    {
+      "id": "sinking-funds",
+      "title": "The monthly number your budget is missing: sinking funds",
+      "model": "sinking_fund",
+      "params": {
+        "items": [
+          {
+            "name": "Car insurance",
+            "annual": 1440
+          },
+          {
+            "name": "Gifts",
+            "annual": 900
+          },
+          {
+            "name": "Car repairs",
+            "annual": 800
+          },
+          {
+            "name": "Travel",
+            "annual": 1500
+          },
+          {
+            "name": "Annual subscriptions",
+            "annual": 260
+          }
+        ]
+      },
+      "offer": "BUDGET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#sinkingfunds",
+        "#budgeting",
+        "#budgettemplate",
+        "#moneytips"
+      ],
+      "keywords": [
+        "sinking funds",
+        "budget template"
+      ]
+    },
+    {
+      "id": "inflation-20k-cash",
+      "title": "$20K in cash at 3% inflation for 10 years",
+      "model": "inflation_cash",
+      "params": {
+        "amount": 20000,
+        "inflation": 0.03,
+        "years": 10,
+        "cash_rate": 0.04,
+        "example_cost": 100
+      },
+      "offer": "SHEET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#inflation",
+        "#savingmoney",
+        "#personalfinance",
+        "#moneytips"
+      ],
+      "keywords": [
+        "inflation",
+        "cash savings"
+      ]
+    },
+    {
+      "id": "cash-to-close-375k",
+      "title": "The real cash you need to buy a $375K house",
+      "model": "closing_cash_needed",
+      "params": {
+        "price": 375000,
+        "down_pct": 0.1,
+        "closing_pct": 0.03,
+        "reserve_months": 3,
+        "rate": 0.065,
+        "property_tax_rate": 0.011,
+        "insurance_annual": 1800,
+        "escrow_months": 3,
+        "moving": 2500
+      },
+      "offer": "HOUSE",
+      "audience": "homebuyer",
+      "hashtags": [
+        "#closingcosts",
+        "#firsttimehomebuyer",
+        "#homebuying",
+        "#mortgage"
+      ],
+      "keywords": [
+        "closing costs",
+        "cash to close"
+      ]
+    },
+    {
+      "id": "affordability-90k",
+      "title": "What a $90K salary can afford under the 28/36 rule",
+      "model": "affordability_28_36",
+      "params": {
+        "income": 90000,
+        "monthly_debts": 450,
+        "rate": 0.065,
+        "down_pct": 0.1,
+        "tax_ins_monthly_per_100k": 120
+      },
+      "offer": "HOUSE",
+      "audience": "homebuyer",
+      "hashtags": [
+        "#howmuchhouse",
+        "#firsttimehomebuyer",
+        "#mortgage",
+        "#homebuying"
+      ],
+      "keywords": [
+        "how much house can I afford",
+        "28/36 rule"
+      ]
+    },
+    {
+      "id": "raise-6k-half",
+      "title": "Banking half of a $6K raise for 10 years",
+      "model": "raise_allocation",
+      "params": {
+        "raise_annual": 6000,
+        "save_share": 0.5,
+        "years": 10,
+        "rate": 0.07,
+        "tax_rate": 0.3
+      },
+      "offer": "SHEET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#lifestylecreep",
+        "#personalfinance",
+        "#moneytips",
+        "#savingmoney"
+      ],
+      "keywords": [
+        "lifestyle creep",
+        "what to do with a raise"
+      ]
+    },
+    {
+      "id": "student-loan-100-extra",
+      "title": "$100 extra a month on a $30K student loan at 6%",
+      "model": "student_loan_extra",
+      "params": {
+        "balance": 30000,
+        "rate": 0.06,
+        "years": 10,
+        "extra": 100
+      },
+      "offer": "SHEET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#studentloans",
+        "#debtfree",
+        "#personalfinance",
+        "#moneytips"
+      ],
+      "keywords": [
+        "student loan payoff",
+        "extra payment"
+      ]
+    },
+    {
+      "id": "subscription-audit",
+      "title": "$87 a month in subscriptions, over 10 years",
+      "model": "subscription_audit",
+      "params": {
+        "years": 10,
+        "rate": 0.07,
+        "subs": [
+          {
+            "name": "Streaming A",
+            "monthly": 15.49
+          },
+          {
+            "name": "Streaming B",
+            "monthly": 17.99,
+            "cut": true
+          },
+          {
+            "name": "Music",
+            "monthly": 11.99
+          },
+          {
+            "name": "Gym app",
+            "monthly": 14.99,
+            "cut": true
+          },
+          {
+            "name": "Cloud storage",
+            "monthly": 2.99
+          },
+          {
+            "name": "Meal kit add-on",
+            "monthly": 23.99,
+            "cut": true
+          }
+        ]
+      },
+      "offer": "BUDGET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#subscriptions",
+        "#budgeting",
+        "#savingmoney",
+        "#moneytips"
+      ],
+      "keywords": [
+        "subscription audit",
+        "cancel subscriptions"
+      ]
+    },
+    {
+      "id": "quarterly-tax-6500",
+      "title": "The quarterly tax math on $6,500/month of freelance income",
+      "model": "quarterly_tax",
+      "params": {
+        "monthly_revenue": 6500,
+        "expense_rate": 0.15,
+        "federal_effective_rate": 0.12,
+        "state_rate": 0.05,
+        "penalty_rate": 0.07
+      },
+      "offer": "TAX",
+      "audience": "freelancer",
+      "hashtags": [
+        "#freelancer",
+        "#selfemployed",
+        "#1099",
+        "#freelancetaxes"
+      ],
+      "keywords": [
+        "quarterly estimated taxes",
+        "freelance taxes"
+      ]
+    },
+    {
+      "id": "w2-vs-1099-90k",
+      "title": "$90K as a W-2 vs. a 1099: the payroll tax gap",
+      "model": "w2_vs_1099",
+      "params": {
+        "pay": 90000,
+        "marginal_rate": 0.22
+      },
+      "offer": "TAX",
+      "audience": "freelancer",
+      "hashtags": [
+        "#1099",
+        "#selfemploymenttax",
+        "#freelancer",
+        "#w2"
+      ],
+      "keywords": [
+        "self employment tax",
+        "1099 vs w2"
+      ]
+    },
+    {
+      "id": "condo-300k-hoa",
+      "title": "A $300K condo with a $350 HOA vs. $1,900 rent",
+      "model": "rent_vs_buy",
+      "params": {
+        "property_tax_rate": 0.011,
+        "insurance_annual": 1800,
+        "maintenance_rate": 0.01,
+        "pmi_rate": 0.007,
+        "years": 30,
+        "price": 300000,
+        "down_pct": 0.05,
+        "rate": 0.065,
+        "rent": 1900,
+        "hoa_monthly": 350
+      },
+      "offer": "HOUSE",
+      "audience": "homebuyer",
+      "hashtags": [
+        "#condo",
+        "#rentvsbuy",
+        "#firsttimehomebuyer",
+        "#mortgage"
+      ],
+      "keywords": [
+        "condo vs rent",
+        "hoa fees"
+      ]
+    },
+    {
+      "id": "extra-100-year1-vs-15",
+      "title": "$100 extra in Year 1 vs. Year 15 on a $280K mortgage",
+      "model": "extra_principal_timing",
+      "params": {
+        "loan": 280000,
+        "rate": 0.0625,
+        "years": 30,
+        "extra": 100,
+        "year_a": 1,
+        "year_b": 15
+      },
+      "offer": "HOUSE",
+      "audience": "homebuyer",
+      "hashtags": [
+        "#mortgage",
+        "#firsttimehomebuyer",
+        "#homebuying",
+        "#personalfinance"
+      ],
+      "keywords": [
+        "extra principal",
+        "mortgage payoff"
+      ]
+    },
+    {
+      "id": "200-at-22-vs-400-at-32",
+      "title": "$200/month at 22 vs. $400/month at 32",
+      "model": "compound_start_age",
+      "params": {
+        "monthly_a": 200,
+        "monthly_b": 400,
+        "age_a": 22,
+        "age_b": 32,
+        "end_age": 62,
+        "rate": 0.07
+      },
+      "offer": "SHEET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#compoundinterest",
+        "#investing101",
+        "#personalfinance",
+        "#moneytips"
+      ],
+      "keywords": [
+        "compound interest",
+        "investing in your 20s"
+      ]
+    },
+    {
+      "id": "cc-2500-fixed-150",
+      "title": "$2,500 at 29.99% APR: minimums vs. a fixed $150",
+      "model": "cc_min_payment",
+      "params": {
+        "balance": 2500,
+        "apr": 0.2999,
+        "min_pct": 0.01,
+        "min_floor": 35,
+        "fixed_payment": 150
+      },
+      "offer": "BUDGET",
+      "audience": "young_pro",
+      "hashtags": [
+        "#debtfree",
+        "#creditcarddebt",
+        "#budgeting",
+        "#personalfinance"
+      ],
+      "keywords": [
+        "credit card interest",
+        "minimum payment"
+      ]
+    }
+  ]
+}

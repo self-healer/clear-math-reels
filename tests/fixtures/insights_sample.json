@@ -1,0 +1,183 @@
+{
+ "note": "SAMPLE DATA for tests and `python -m src.audit --dry-run`. Not real account results.",
+ "history": [
+  {
+   "date": "2026-11-10",
+   "topic_id": "rent-vs-buy-400k",
+   "model": "rent_vs_buy",
+   "offer": "HOUSE",
+   "hook": "A $400,000 house costs you $3,305, not $2,275.",
+   "formula": "cm:number contrast",
+   "media_id": "179000000000000000",
+   "mode": "live"
+  },
+  {
+   "date": "2026-11-11",
+   "topic_id": "freelance-3-buckets",
+   "model": "freelance_tax_buckets",
+   "offer": "TAX",
+   "hook": "$5,724 every quarter. Is your tax bucket ready?",
+   "formula": "cm:number question",
+   "media_id": "179000000000000001",
+   "mode": "live"
+  },
+  {
+   "date": "2026-11-12",
+   "topic_id": "cc-min-5000",
+   "model": "cc_min_payment",
+   "offer": "BUDGET",
+   "hook": "Minimum payments on $5,000 cost you $8,053.",
+   "formula": "cm:hidden cost",
+   "media_id": "179000000000000002",
+   "mode": "live"
+  },
+  {
+   "date": "2026-11-13",
+   "topic_id": "start-25-vs-35",
+   "model": "compound_start_age",
+   "offer": "SHEET",
+   "hook": "Waiting 10 years costs you $421,453. Here's why.",
+   "formula": "cm:hidden cost",
+   "media_id": "179000000000000003",
+   "mode": "live"
+  },
+  {
+   "date": "2026-11-14",
+   "topic_id": "hysa-15k",
+   "model": "hysa_vs_checking",
+   "offer": "SHEET",
+   "hook": "You lose $4,564 leaving savings at 0.01%.",
+   "formula": "cm:hidden cost",
+   "media_id": "179000000000000004",
+   "mode": "live"
+  },
+  {
+   "date": "2026-11-15",
+   "topic_id": "budget-4200-waterfall",
+   "model": "budget_waterfall",
+   "offer": "BUDGET",
+   "hook": "Stop guessing your budget. $4,200 in, $840 saved.",
+   "formula": "Negative Command",
+   "media_id": "179000000000000005",
+   "mode": "live"
+  },
+  {
+   "date": "2026-11-16",
+   "topic_id": "mortgage-points-breakeven",
+   "model": "points_breakeven",
+   "offer": "HOUSE",
+   "hook": "Buying points? You lose money until month 61.",
+   "formula": "cm:hidden cost",
+   "media_id": "179000000000000006",
+   "mode": "live"
+  },
+  {
+   "date": "2026-11-17",
+   "topic_id": "w2-vs-1099-90k",
+   "model": "w2_vs_1099",
+   "offer": "TAX",
+   "hook": "Your $90,000 1099 costs $4,433 more tax.",
+   "formula": "cm:hidden cost",
+   "media_id": "179000000000000007",
+   "mode": "live"
+  }
+ ],
+ "insights": [
+  {
+   "media_id": "179000000000000000",
+   "timestamp": "2026-11-10T17:05:00+0000",
+   "permalink": "https://www.instagram.com/reel/SAMPLE0/",
+   "views": 41200,
+   "reach": 33784,
+   "saved": 1830,
+   "shares": 410,
+   "likes": 1236,
+   "comments": 164,
+   "ig_reels_avg_watch_time": 9000
+  },
+  {
+   "media_id": "179000000000000001",
+   "timestamp": "2026-11-11T17:05:00+0000",
+   "permalink": "https://www.instagram.com/reel/SAMPLE1/",
+   "views": 18800,
+   "reach": 15415,
+   "saved": 1210,
+   "shares": 520,
+   "likes": 564,
+   "comments": 75,
+   "ig_reels_avg_watch_time": 9700
+  },
+  {
+   "media_id": "179000000000000002",
+   "timestamp": "2026-11-12T17:05:00+0000",
+   "permalink": "https://www.instagram.com/reel/SAMPLE2/",
+   "views": 9600,
+   "reach": 7871,
+   "saved": 140,
+   "shares": 60,
+   "likes": 288,
+   "comments": 38,
+   "ig_reels_avg_watch_time": 10400
+  },
+  {
+   "media_id": "179000000000000003",
+   "timestamp": "2026-11-13T17:05:00+0000",
+   "permalink": "https://www.instagram.com/reel/SAMPLE3/",
+   "views": 52300,
+   "reach": 42886,
+   "saved": 2650,
+   "shares": 980,
+   "likes": 1569,
+   "comments": 209,
+   "ig_reels_avg_watch_time": 11100
+  },
+  {
+   "media_id": "179000000000000004",
+   "timestamp": "2026-11-14T17:05:00+0000",
+   "permalink": "https://www.instagram.com/reel/SAMPLE4/",
+   "views": 7400,
+   "reach": 6068,
+   "saved": 90,
+   "shares": 30,
+   "likes": 222,
+   "comments": 29,
+   "ig_reels_avg_watch_time": 11800
+  },
+  {
+   "media_id": "179000000000000005",
+   "timestamp": "2026-11-15T17:05:00+0000",
+   "permalink": "https://www.instagram.com/reel/SAMPLE5/",
+   "views": 12100,
+   "reach": 9922,
+   "saved": 610,
+   "shares": 170,
+   "likes": 363,
+   "comments": 48,
+   "ig_reels_avg_watch_time": 12500
+  },
+  {
+   "media_id": "179000000000000006",
+   "timestamp": "2026-11-16T17:05:00+0000",
+   "permalink": "https://www.instagram.com/reel/SAMPLE6/",
+   "views": 8800,
+   "reach": 7216,
+   "saved": 120,
+   "shares": 40,
+   "likes": 264,
+   "comments": 35,
+   "ig_reels_avg_watch_time": 13200
+  },
+  {
+   "media_id": "179000000000000007",
+   "timestamp": "2026-11-17T17:05:00+0000",
+   "permalink": "https://www.instagram.com/reel/SAMPLE7/",
+   "views": 15500,
+   "reach": 12710,
+   "saved": 380,
+   "shares": 290,
+   "likes": 465,
+   "comments": 62,
+   "ig_reels_avg_watch_time": 13900
+  }
+ ]
+}

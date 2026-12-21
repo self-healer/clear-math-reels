@@ -1,0 +1,8 @@
+# runtime
+anthropic==2.23.0
+requests==2.34.2
+numpy==2.5.5
+boto3==1.45.5
+faster-whisper==1.2.1
+# tests
+pytest==9.2.0

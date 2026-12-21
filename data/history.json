@@ -1,0 +1,15 @@
+[
+  {
+    "date": "2026-12-21",
+    "run_id": "2026-12-21_cash-to-close-375k",
+    "topic_id": "cash-to-close-375k",
+    "model": "closing_cash_needed",
+    "offer": "HOUSE",
+    "hook": "$23,337 of cash your down payment doesn't cover.",
+    "formula": "cm:number lead",
+    "mode": "dry_run",
+    "status": "dry_run",
+    "media_id": null,
+    "permalink": null
+  }
+]

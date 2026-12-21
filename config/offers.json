@@ -1,0 +1,79 @@
+{
+  "_note": "One entry per comment keyword. The comment-to-DM tool (LinkDM or ManyChat) sends dm_message when someone comments the keyword. Replace every REPLACE_ME before PUBLISH_MODE=live; publish.py refuses to go live while one remains in an offer the post uses.",
+  "disclosure": {
+    "caption_tag": "#ad",
+    "caption_line": "#ad The DM includes a referral link to {referral_name}. I may earn a commission at no cost to you.",
+    "educational_line": "Educational math, not financial advice. Your numbers will differ.",
+    "screen_line": "Educational example, not financial advice. Assumptions in caption."
+  },
+  "offers": {
+    "SHEET": {
+      "keyword": "SHEET",
+      "product": "Clear Math Starter Sheet",
+      "short": "calculator",
+      "description": "Compounding, debt payoff and employer-match calculators in one Google Sheets / Excel workbook.",
+      "price_usd": 9,
+      "format": [
+        "Google Sheets",
+        "Excel"
+      ],
+      "url": "https://REPLACE_ME.gumroad.com/l/starter-sheet",
+      "cta_line": "Comment SHEET and I'll DM you the calculator.",
+      "referral": null,
+      "dm_message": "Here's the Clear Math Starter Sheet ($9, Google Sheets + Excel): {url}\nPut your own numbers in the yellow cells. Educational math, not financial advice."
+    },
+    "TAX": {
+      "keyword": "TAX",
+      "product": "1099 Tax Bucket Calculator",
+      "short": "tax bucket sheet",
+      "description": "Quarterly estimated-tax buckets, self-employment tax and set-aside percentages for solo freelancers.",
+      "price_usd": 19,
+      "format": [
+        "Google Sheets",
+        "Excel"
+      ],
+      "url": "https://REPLACE_ME.gumroad.com/l/tax-buckets",
+      "cta_line": "Comment TAX and I'll DM you the bucket calculator.",
+      "referral": {
+        "name": "REPLACE_ME accounting tool",
+        "url": "https://REPLACE_ME.example/referral",
+        "category": "accounting software for freelancers"
+      },
+      "dm_message": "Here's the 1099 Tax Bucket Calculator ($19): {url}\n#ad The bookkeeping tool I use, via my referral link (I may earn a commission): {referral_url}\nEducational math, not tax advice. Check your numbers with a tax professional."
+    },
+    "HOUSE": {
+      "keyword": "HOUSE",
+      "product": "Rent vs. Buy + Amortization Workbook",
+      "short": "house workbook",
+      "description": "Full PITI + PMI monthly cost, rent-vs-buy comparison, extra-principal and points break-even tabs.",
+      "price_usd": 29,
+      "format": [
+        "Google Sheets",
+        "Excel"
+      ],
+      "url": "https://REPLACE_ME.gumroad.com/l/house-workbook",
+      "cta_line": "Comment HOUSE and I'll DM you the house workbook.",
+      "referral": null,
+      "dm_message": "Here's the Rent vs. Buy + Amortization Workbook ($29): {url}\nEvery cell from the video, ready for your own price and rate. Educational math, not financial advice."
+    },
+    "BUDGET": {
+      "keyword": "BUDGET",
+      "product": "Zero-Based Budget + Sinking Funds Sheet",
+      "short": "budget sheet",
+      "description": "Monthly waterfall budget, 50/30/20 split and sinking-fund tracker.",
+      "price_usd": 12,
+      "format": [
+        "Google Sheets",
+        "Excel"
+      ],
+      "url": "https://REPLACE_ME.gumroad.com/l/budget-sheet",
+      "cta_line": "Comment BUDGET and I'll DM you the budget sheet.",
+      "referral": {
+        "name": "REPLACE_ME budgeting app",
+        "url": "https://REPLACE_ME.example/referral",
+        "category": "budgeting app"
+      },
+      "dm_message": "Here's the Zero-Based Budget + Sinking Funds Sheet ($12): {url}\n#ad Prefer an app? The one I use, via my referral link (I may earn a commission): {referral_url}\nEducational math, not financial advice."
+    }
+  }
+}

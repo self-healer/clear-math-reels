@@ -1,0 +1,599 @@
+{
+  "run_id": "2026-12-21_cash-to-close-375k",
+  "date": "2026-12-21",
+  "topic": {
+    "id": "cash-to-close-375k",
+    "title": "The real cash you need to buy a $375K house",
+    "model": "closing_cash_needed",
+    "params": {
+      "price": 375000,
+      "down_pct": 0.1,
+      "closing_pct": 0.03,
+      "reserve_months": 3,
+      "rate": 0.065,
+      "property_tax_rate": 0.011,
+      "insurance_annual": 1800,
+      "escrow_months": 3,
+      "moving": 2500
+    },
+    "offer": "HOUSE",
+    "audience": "homebuyer",
+    "hashtags": [
+      "#closingcosts",
+      "#firsttimehomebuyer",
+      "#homebuying",
+      "#mortgage"
+    ],
+    "keywords": [
+      "closing costs",
+      "cash to close"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "cash-to-close-375k",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "$23,337 of cash your down payment doesn't cover.",
+      "score": 87.0,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 75,
+        "STAKES": 100.0,
+        "FRONTLOAD": 100.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "cm:number lead",
+      "passes": true,
+      "template": "{{over}} of cash your down payment doesn't cover.",
+      "rank_score": 87.0
+    },
+    "hooks_scored": [
+      {
+        "hook": "Your $37,500 down payment isn't enough. Here's why.",
+        "score": 80.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Your {{down}} down payment isn't enough. Here's why.",
+        "rank_score": 80.8
+      },
+      {
+        "hook": "Buying a $375,000 home? You need $60,837.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Buying a {{price}} home? You need {{total}}.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "$23,337 of cash your down payment doesn't cover.",
+        "score": 87.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 75,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:number lead",
+        "passes": true,
+        "template": "{{over}} of cash your down payment doesn't cover.",
+        "rank_score": 87.0
+      },
+      {
+        "hook": "Stop saving just $37,500. You need $60,837.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "Negative Command",
+        "passes": true,
+        "template": "Stop saving just {{down}}. You need {{total}}.",
+        "rank_score": 100.0
+      },
+      {
+        "hook": "$60,837: your real cash to buy a $375,000 home.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:number lead",
+        "passes": true,
+        "template": "{{total}}: your real cash to buy a {{price}} home.",
+        "rank_score": 84.4
+      }
+    ],
+    "beats": [
+      {
+        "text": "$23,337 of cash your down payment doesn't cover.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the math.",
+        "scene": "sheet",
+        "reveal": 1
+      },
+      {
+        "text": "Buying a $375,000 home with 10% down means $37,500 upfront.",
+        "scene": "sheet",
+        "reveal": 2
+      },
+      {
+        "text": "Then closing costs.",
+        "scene": "waterfall",
+        "reveal": 1
+      },
+      {
+        "text": "Lender and title fees add roughly $10,125 at the closing table.",
+        "scene": "waterfall",
+        "reveal": 2
+      },
+      {
+        "text": "Prepaids add $2,831.",
+        "scene": "waterfall",
+        "reveal": 3
+      },
+      {
+        "text": "Reserves of 3 months add $7,881, and lenders often require them.",
+        "scene": "waterfall",
+        "reveal": 4
+      },
+      {
+        "text": "Moving costs $2,500.",
+        "scene": "waterfall",
+        "reveal": 5
+      },
+      {
+        "text": "All in, you need $60,837, which is $23,337 beyond that.",
+        "scene": "sheet",
+        "reveal": 7
+      },
+      {
+        "text": "Plan accordingly, then.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Comment HOUSE and check what your down payment really needs.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "$23,337 of cash your down payment doesn't cover.\nHere's the math.\nBuying a $375,000 home with 10% down means $37,500 upfront.\nThen closing costs.\nLender and title fees add roughly $10,125 at the closing table.\nPrepaids add $2,831.\nReserves of 3 months add $7,881, and lenders often require them.\nMoving costs $2,500.\nAll in, you need $60,837, which is $23,337 beyond that.\nPlan accordingly, then.\nComment HOUSE and check what your down payment really needs.",
+    "caption": "$23,337 of cash your down payment doesn't cover.\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: $375,000 price, 10% down, example closing costs 3% of loan; 3 months of PITI reserves at an example 6.5% rate; prepaids and moving are examples.\nEducational math, not financial advice. Your numbers will differ.\n\nComment HOUSE and I'll DM you the house workbook.\n\n#closingcosts #firsttimehomebuyer #homebuying #mortgage\n",
+    "gates": {
+      "hook": {
+        "score": 87.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "cm:number lead",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 27.27,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.91,
+            "words": 8,
+            "text": "$23,337 of cash your down payment doesn't cover.",
+            "concrete": 2,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.91,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the math.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 4.0,
+            "dur": 3.64,
+            "words": 10,
+            "text": "Buying a $375,000 home with 10% down means $37,500 upfront.",
+            "concrete": 5,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 7.64,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Then closing costs.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 8.73,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Lender and title fees add roughly $10,125 at the closing table.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 12.73,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Prepaids add $2,831.",
+            "concrete": 2,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 13.82,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Reserves of 3 months add $7,881, and lenders often require them.",
+            "concrete": 3,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 17.82,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Moving costs $2,500.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 18.91,
+            "dur": 3.64,
+            "words": 10,
+            "text": "All in, you need $60,837, which is $23,337 beyond that.",
+            "concrete": 4,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 10,
+            "start": 22.55,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Plan accordingly, then.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 11,
+            "start": 23.64,
+            "dur": 3.64,
+            "words": 10,
+            "text": "Comment HOUSE and check what your down payment really needs.",
+            "concrete": 0,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Loops: the last beat repeats \"down, payment\" from the hook. Second watches are free reach.",
+          "Length is on target (27.3s against 30s)."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 78.8,
+        "checks": {
+          "BURSTINESS": {
+            "score": 63.0,
+            "detail": "variation 0.52 across 11 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "20 concrete markers, 31.2 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 83.4,
+            "detail": "3.1 contractions, 4.7 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "READY",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "515 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "48 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "2 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "4 tag(s): #closingcosts #firsttimehomebuyer #homebuying #mortgage"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "PASS",
+            "detail": "tags are below the fold"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 48
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "price": {
+        "value": 375000.0,
+        "display": "$375,000",
+        "label": "Price",
+        "formula": ""
+      },
+      "down_pct": {
+        "value": 0.1,
+        "display": "10%",
+        "label": "Down payment",
+        "formula": ""
+      },
+      "down": {
+        "value": 37500.0,
+        "display": "$37,500",
+        "label": "Down payment ($)",
+        "formula": "={price}*{down_pct}"
+      },
+      "cc_pct": {
+        "value": 0.03,
+        "display": "3%",
+        "label": "Example closing costs (of loan)",
+        "formula": ""
+      },
+      "cc": {
+        "value": 10125.0,
+        "display": "$10,125",
+        "label": "Closing costs",
+        "formula": "=({price}-{down})*{cc_pct}"
+      },
+      "prepaid": {
+        "value": 2831.25,
+        "display": "$2,831",
+        "label": "Prepaids + escrow",
+        "formula": ""
+      },
+      "piti": {
+        "value": 2626.979579288758,
+        "display": "$2,627",
+        "label": "Monthly payment (PITI)",
+        "formula": ""
+      },
+      "reserve_months": {
+        "value": 3.0,
+        "display": "3",
+        "label": "Reserve months",
+        "formula": ""
+      },
+      "reserves": {
+        "value": 7880.938737866274,
+        "display": "$7,881",
+        "label": "Reserves",
+        "formula": "={piti}*{reserve_months}"
+      },
+      "moving": {
+        "value": 2500.0,
+        "display": "$2,500",
+        "label": "Moving + setup",
+        "formula": ""
+      },
+      "total": {
+        "value": 60837.18873786627,
+        "display": "$60,837",
+        "label": "Cash you need",
+        "formula": "={down}+{cc}+{prepaid}+{reserves}+{moving}"
+      },
+      "over": {
+        "value": 23337.188737866272,
+        "display": "$23,337",
+        "label": "Beyond the down payment",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "$375,000 price, 10% down, example closing costs 3% of loan",
+      "3 months of PITI reserves at an example 6.5% rate; prepaids and moving are examples"
+    ]
+  },
+  "render": {
+    "ok": true,
+    "checks": {
+      "resolution_1080x1920": true,
+      "codec_h264": true,
+      "pix_fmt_yuv420p": true,
+      "fps_30": true,
+      "audio_aac": true,
+      "audio_48k": true,
+      "duration_25_35s": true,
+      "faststart_moov_first": true,
+      "loudness_-14_LUFS_±1": true,
+      "true_peak_<=-1dBFS": true
+    },
+    "facts": {
+      "width": 1080,
+      "height": 1920,
+      "codec": "h264",
+      "profile": "High",
+      "pix_fmt": "yuv420p",
+      "fps": 30.0,
+      "duration_s": 34.8,
+      "audio_codec": "aac",
+      "audio_rate": "48000",
+      "size_mb": 2.43,
+      "integrated_lufs": -14.0,
+      "true_peak_dbfs": -3.1
+    },
+    "engine": "flite",
+    "alignment": "faster-whisper",
+    "theme": "dark",
+    "tempo": 1.2591,
+    "timeline": {
+      "visual_events": 21,
+      "inserted_ticks": 4,
+      "max_visual_gap_s": 2.791,
+      "beat_seconds": [
+        4.206,
+        0.805,
+        5.928,
+        1.205,
+        4.067,
+        2.015,
+        4.871,
+        2.188,
+        4.749,
+        1.412,
+        3.354
+      ],
+      "spoken_beat_seconds": [
+        4.07,
+        0.69,
+        5.82,
+        1.09,
+        3.96,
+        1.9,
+        4.76,
+        2.08,
+        4.64,
+        1.3,
+        2.57
+      ],
+      "spoken_beats_over_4s": [
+        0,
+        2,
+        6,
+        8
+      ]
+    },
+    "render_seconds": 68.2,
+    "path": "/home/user/clear-math-reels/out/2026-12-21_cash-to-close-375k/reel.mp4"
+  },
+  "publish": {
+    "mode": "dry_run",
+    "video": "out/2026-12-21_cash-to-close-375k/reel.mp4",
+    "at": "2026-12-21T04:44:05.233439+00:00",
+    "status": "dry_run",
+    "would_upload": {
+      "bucket": "<R2_BUCKET>",
+      "key": "reels/2026-12-21_cash-to-close-375k.mp4"
+    },
+    "would_request": [
+      {
+        "POST": "/{IG_USER_ID}/media",
+        "media_type": "REELS",
+        "video_url": "<R2 url for reels/2026-12-21_cash-to-close-375k.mp4>",
+        "caption_chars": 515,
+        "share_to_feed": true
+      },
+      {
+        "GET": "/{container_id}?fields=status_code,status",
+        "until": "FINISHED"
+      },
+      {
+        "POST": "/{IG_USER_ID}/media_publish",
+        "creation_id": "{container_id}"
+      }
+    ],
+    "live_blockers": [
+      "offer HOUSE: product url is still a placeholder"
+    ]
+  }
+}

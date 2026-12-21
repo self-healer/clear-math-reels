@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clear Math frame</title>
+<style>
+  /* Palette validated with the dataviz validator on both surfaces (light warns on contrast for
+     slots 2-3, so every series also carries a direct text label). */
+  :root {
+    --bg: #FAF9F6; --panel: #FFFFFF; --ink: #17181B; --ink-2: #5E6168; --ink-3: #9A9DA4;
+    --grid: #E7E4DD; --rule: #D9D5CC; --cell: #FFFFFF; --cell-alt: #F6F4EF; --hdr: #EFECE5;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --focus-bg: rgba(37,125,224,0.10);
+    --chip-bg: #17181B; --chip-ink: #FAF9F6;
+  }
+  body.dark {
+    --bg: #0B1120; --panel: #111A2E; --ink: #EEF2F8; --ink-2: #A3AFC2; --ink-3: #6C7A91;
+    --grid: #1D2740; --rule: #26324D; --cell: #111A2E; --cell-alt: #0F1729; --hdr: #17223A;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --focus-bg: rgba(51,140,237,0.16);
+    --chip-bg: #EEF2F8; --chip-ink: #0B1120;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { background: var(--bg); color: var(--ink);
+         font-family: Inter, "Inter Display", "DejaVu Sans", sans-serif;
+         font-feature-settings: "tnum" 1, "cv11" 1; -webkit-font-smoothing: antialiased; }
+  .mono { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; }
+
+  /* Instagram safe zone: keep content inside y 250-1500 and x 60-940 in the lower half. */
+  #header { position: absolute; left: 72px; right: 72px; top: 262px; }
+  #brand { font-size: 26px; letter-spacing: 0.22em; font-weight: 700; color: var(--s1); }
+  #title { margin-top: 12px; font-size: 40px; line-height: 1.15; font-weight: 650; color: var(--ink);
+           display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #panel { position: absolute; left: 60px; right: 60px; top: 410px; height: 860px;
+           background: var(--panel); border: 2px solid var(--rule); border-radius: 28px; overflow: hidden; }
+  #scene { position: absolute; inset: 0; padding: 40px 44px; }
+  .scene-title { font-size: 30px; font-weight: 600; color: var(--ink-2); margin-bottom: 26px; }
+  #foot { position: absolute; left: 72px; right: 160px; top: 1474px; font-size: 15px; line-height: 1.2;
+          color: var(--ink-3); opacity: 0.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #captions { position: absolute; left: 72px; right: 150px; top: 1296px; height: 160px;
+              font-size: 50px; line-height: 1.18; font-weight: 750; letter-spacing: -0.01em; }
+  #captions span { opacity: 0.28; transition: none; }
+  #captions span.said { opacity: 1; }
+  #captions span.now { color: var(--s1); opacity: 1; }
+  #cta { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); white-space: nowrap;
+         background: var(--chip-bg); color: var(--chip-ink); border-radius: 999px; padding: 22px 40px;
+         font-size: 38px; font-weight: 700; opacity: 0; }
+  #cta b { letter-spacing: 0.06em; color: var(--s2); }
+
+  /* spreadsheet */
+  .fbar { display: flex; align-items: center; height: 64px; border: 2px solid var(--rule); border-radius: 12px;
+          margin-bottom: 22px; overflow: hidden; font-size: 26px; }
+  .fbar .ref { width: 92px; height: 100%; display: flex; align-items: center; justify-content: center;
+               background: var(--hdr); color: var(--ink-2); border-right: 2px solid var(--rule); font-weight: 600; }
+  .fbar .fx { padding: 0 14px; color: var(--ink-3); font-style: italic; border-right: 2px solid var(--rule); height: 100%;
+              display: flex; align-items: center; }
+  .fbar .formula { padding: 0 18px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  table.sheet { width: 100%; border-collapse: collapse; font-size: 32px; table-layout: fixed; }
+  table.sheet th { background: var(--hdr); color: var(--ink-2); font-weight: 600; font-size: 22px; height: 44px;
+                   border: 1.5px solid var(--rule); }
+  table.sheet td { border: 1.5px solid var(--rule); height: 72px; padding: 0 18px; white-space: nowrap; overflow: hidden; }
+  table.sheet td.rn { width: 64px; background: var(--hdr); color: var(--ink-3); text-align: center; font-size: 22px; padding: 0; }
+  table.sheet td.lab { color: var(--ink-2); font-size: 28px; text-overflow: ellipsis; }
+  table.sheet td.val { text-align: right; font-weight: 650; }
+  table.sheet tr.hidden td.lab, table.sheet tr.hidden td.val { color: transparent; }
+  table.sheet tr.focus td.val { outline: 4px solid var(--s1); outline-offset: -4px; background: var(--focus-bg); }
+  table.sheet tr.total td.val { color: var(--s1); }
+
+  /* hero number */
+  .big { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+         align-items: center; text-align: center; padding: 60px; }
+  .big .lbl { font-size: 38px; color: var(--ink-2); font-weight: 600; max-width: 860px; line-height: 1.2; }
+  .big .num { font-family: Inter, "Inter Display", sans-serif; font-feature-settings: "tnum" 1;
+              font-size: 170px; font-weight: 800; letter-spacing: -0.03em; margin: 26px 0 10px; color: var(--ink); }
+  .big .sub { font-size: 36px; color: var(--ink-2); }
+  .big .sub b { color: var(--s1); }
+  svg text { font-family: Inter, "DejaVu Sans", sans-serif; }
+  /* pulse: the voice says (or the timeline ticks on) an on-screen number */
+  #panel { transition: none; }
+  #pulse { position: absolute; inset: 0; border-radius: 26px; pointer-events: none;
+           box-shadow: inset 0 0 0 6px var(--s1); opacity: 0; }
+</style>
+</head>
+<body>
+<div id="header"><div id="brand">CLEAR MATH</div><div id="title"></div></div>
+<div id="panel"><div id="scene"></div><div id="pulse"></div><div id="cta"></div></div>
+<div id="captions"></div>
+<div id="foot"></div>
+<script>
+"use strict";
+const T = window.TIMELINE;
+const W = 960, PANEL_H = 860;
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+
+document.body.className = T.theme === "dark" ? "dark" : "";
+$("title").textContent = T.title;
+$("foot").textContent = T.footnote;
+$("cta").innerHTML = "Comment <b>" + esc(T.cta.keyword) + "</b> for the " + esc(T.cta.short);
+
+/* ---- number formatting that matches the Python display string ---- */
+function formatLike(display, value) {
+  const neg = value < 0 ? "-" : "";
+  const v = Math.abs(value);
+  const m = display.match(/\.(\d+)/);
+  const dec = m ? m[1].length : 0;
+  const body = v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  if (display.includes("$")) return neg + "$" + body;
+  if (display.endsWith("%")) return neg + body + "%";
+  if (display.endsWith("x")) return neg + body + "x";
+  return neg + body;
+}
+function factValue(key) { return T.facts[key].value_display; }
+/* count from 0 to the fact over `dur` seconds after `t0`; the last frame is the exact display */
+function countUp(key, t, t0, dur = 0.55) {
+  const f = T.facts[key];
+  const p = (t - t0) / dur;
+  if (p >= 1) return f.display;
+  if (p <= 0) return formatLike(f.display, 0);
+  let x = f.value * ease(p);
+  if (f.display.endsWith("%")) x = x * 100;
+  return formatLike(f.display, x);
+}
+function compact(v) {
+  const a = Math.abs(v), s = v < 0 ? "-" : "";
+  if (a >= 1e6) return s + "$" + (a / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M";
+  if (a >= 1e3) return s + "$" + (a / 1e3).toFixed(a >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K";
+  return s + "$" + Math.round(a);
+}
+function niceTicks(lo, hi, n = 4) {
+  const span = hi - lo || 1, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(s => span / s <= n) || 10 * mag;
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(v);
+  return out;
+}
+
+/* ---- timeline helpers ---- */
+function beatAt(t) {
+  let i = 0; while (i < T.beats.length - 1 && t >= T.beats[i + 1].start) i++;
+  return i;
+}
+function sceneState(i) {
+  /* reveal before this beat on the same scene (for animating from it) */
+  const b = T.beats[i];
+  let prev = i > 0 && T.beats[i - 1].scene === b.scene ? T.beats[i - 1].reveal : 0;
+  /* a scene shown earlier keeps what it already revealed: no re-counting on a revisit */
+  for (let j = 0; j < i; j++) if (T.beats[j].scene === b.scene) prev = Math.max(prev, Math.min(T.beats[j].reveal, b.reveal));
+  let firstBeat = i; while (firstBeat > 0 && T.beats[firstBeat - 1].scene === b.scene) firstBeat--;
+  let seen = 0;   /* reveal reached on earlier, separate visits to this scene */
+  for (let j = 0; j < firstBeat; j++) if (T.beats[j].scene === b.scene) seen = Math.max(seen, T.beats[j].reveal);
+  return { prev, seen, sceneStart: T.beats[firstBeat].start, firstBeat, idx: i };
+}
+function lastPulse(t, keys) {
+  let best = null;
+  for (const e of T.events) if (e.kind !== "beat" && e.t <= t && keys.includes(e.key)) best = e;
+  return best;
+}
+
+/* ---- scenes ---- */
+function sheetItems(s) { return s.rows; }
+function renderSheet(s, b, st, t) {
+  const rows = s.rows, n = rows.length;
+  const revealAt = r => r < st.prev ? -1 : b.start + 0.12 + (r - st.prev) * 0.18;
+  const visible = rows.map((_, r) => r < b.reveal && t >= revealAt(r) - 1e-6);
+  const pulse = lastPulse(t, rows);
+  let focus = -1;
+  for (let r = 0; r < n; r++) if (visible[r]) focus = r;
+  if (pulse && t - pulse.t < 2.6 && visible[rows.indexOf(pulse.key)]) focus = rows.indexOf(pulse.key);
+  const fk = focus >= 0 ? rows[focus] : null;
+  const formula = fk ? (s.formulas[fk] || T.facts[fk].display) : "";
+  let h = `<div class="scene-title">${esc(s.title)}</div>`;
+  h += `<div class="fbar mono"><div class="ref">${fk ? "B" + (focus + 2) : ""}</div><div class="fx">fx</div>` +
+       `<div class="formula">${esc(formula)}</div></div>`;
+  /* fit all rows in the panel: 860 - padding - title - formula bar - header rows */
+  const rowH = Math.min(72, Math.floor((860 - 80 - 62 - 86 - 44 - 4) / (n + 1)));
+  h += `<style>table.sheet td{height:${rowH}px}</style>`;
+  h += `<table class="sheet"><tr><th style="width:64px"></th><th>A</th><th style="width:38%">B</th></tr>`;
+  h += `<tr><td class="rn">1</td><td class="lab" style="font-weight:600;color:var(--ink)">Input / result</td><td class="val" style="color:var(--ink-2);font-weight:600">Value</td></tr>`;
+  for (let r = 0; r < n; r++) {
+    const k = rows[r], f = T.facts[k];
+    const cls = [visible[r] ? "" : "hidden", r === focus ? "focus" : "", r === n - 1 && s.total_last ? "total" : ""].join(" ");
+    const val = visible[r] ? countUp(k, t, Math.max(revealAt(r), 0)) : "";
+    h += `<tr class="${cls}"><td class="rn">${r + 2}</td><td class="lab">${esc(f.label)}</td><td class="val mono">${esc(val)}</td></tr>`;
+  }
+  return h + "</table>";
+}
+
+function renderBig(s, b, st, t) {
+  const sub = s.sub_key ? `<div class="sub"><b>${esc(T.facts[s.sub_key].display)}</b> ${esc(s.sub || "")}</div>` :
+              (s.sub ? `<div class="sub">${esc(s.sub)}</div>` : "");
+  return `<div class="big"><div class="lbl">${esc(s.title)}</div>` +
+         `<div class="num">${esc(countUp(s.key, t, st.sceneStart + 0.1, 0.7))}</div>${sub}</div>`;
+}
+
+function renderBars(s, b, st, t) {
+  const items = s.items, max = Math.max(...items.map(k => Math.abs(T.facts[k].value)), 1);
+  const x0 = 20, x1 = 860, rowH = Math.min(150, Math.floor(680 / items.length)), top = 40;
+  let svg = `<svg width="${W - 88}" height="720" viewBox="0 0 ${W - 88} 720">`;
+  items.forEach((k, i) => {
+    const f = T.facts[k];
+    const start = b.start + 0.1 + Math.max(0, i - st.prev) * 0.25;
+    const shown = i < b.reveal && (i < st.prev || t >= start);
+    const p = i < st.prev ? 1 : ease(clamp01((t - start) / 0.6));
+    const y = top + i * rowH;
+    const w = shown ? Math.max(6, (x1 - x0) * Math.abs(f.value) / max * p) : 0;
+    const color = i === items.length - 1 && items.length > 1 ? "var(--s1)" : (i === 0 ? "var(--s2)" : "var(--s3)");
+    svg += `<text x="${x0}" y="${y + 6}" font-size="28" fill="var(--ink-2)">${esc(f.label)}</text>`;
+    if (shown) {
+      svg += `<rect x="${x0}" y="${y + 22}" width="${w}" height="56" rx="6" fill="${color}"/>`;
+      const label = countUp(k, t, start, 0.6), lx = Math.min(x0 + w + 14, x1 - 10);
+      const inside = x0 + w + 14 + label.length * 22 > x1;
+      svg += `<text x="${inside ? x0 + w - 14 : lx}" y="${y + 62}" font-size="34" font-weight="700" ` +
+             `text-anchor="${inside ? "end" : "start"}" fill="${inside ? "#fff" : "var(--ink)"}">${esc(label)}</text>`;
+    }
+  });
+  return `<div class="scene-title">${esc(s.title)}</div>` + svg + "</svg>";
+}
+
+function renderWaterfall(s, b, st, t) {
+  const keys = [s.start_key, ...s.steps, s.end_key];
+  const dir = s.direction || -1;            // -1: steps subtract from start, +1: steps add up to end
+  const vals = keys.map(k => T.facts[k].value);
+  const total = dir < 0 ? vals[0] : vals[vals.length - 1];
+  const H = 560, top = 60, base = top + H, bw = 150, gap = (W - 88 - 40 - keys.length * bw) / (keys.length - 1);
+  let run = dir < 0 ? vals[0] : vals[0];
+  let svg = `<svg width="${W - 88}" height="740" viewBox="0 0 ${W - 88} 740">`;
+  svg += `<line x1="0" x2="${W - 88}" y1="${base}" y2="${base}" stroke="var(--rule)" stroke-width="2"/>`;
+  keys.forEach((k, i) => {
+    const f = T.facts[k];
+    let y0, y1, color;
+    if (i === 0) { y0 = 0; y1 = vals[0]; color = "var(--s1)"; }
+    else if (i === keys.length - 1) { y0 = 0; y1 = vals[i]; color = "var(--s1)"; }
+    else if (dir < 0) { y1 = run; y0 = run - vals[i]; run = y0; color = "var(--s2)"; }
+    else { y0 = run; y1 = run + vals[i]; run = y1; color = "var(--s3)"; }
+    const start = b.start + 0.1 + Math.max(0, i - st.prev) * 0.25;
+    const shown = i < b.reveal && (i < st.prev || t >= start);
+    if (!shown) return;
+    const p = i < st.prev ? 1 : ease(clamp01((t - start) / 0.55));
+    const sy = v => base - H * v / total;
+    const x = 20 + i * (bw + gap);
+    const yt = sy(y1), yb = sy(y0), hh = (yb - yt) * p;
+    svg += `<rect x="${x}" y="${yb - hh}" width="${bw}" height="${Math.max(hh, 3)}" rx="6" fill="${color}"/>`;
+    svg += `<text x="${x + bw / 2}" y="${yb - hh - 16}" font-size="30" font-weight="700" text-anchor="middle" fill="var(--ink)">${esc(countUp(k, t, start, 0.55))}</text>`;
+    const words = f.label.split(" "); let line = "", lines = [];
+    for (const w of words) { if ((line + " " + w).trim().length > 11) { lines.push(line.trim()); line = w; } else line += " " + w; }
+    lines.push(line.trim());
+    lines.slice(0, 3).forEach((ln, j) => svg += `<text x="${x + bw / 2}" y="${base + 40 + j * 30}" font-size="24" text-anchor="middle" fill="var(--ink-2)">${esc(ln)}</text>`);
+  });
+  return `<div class="scene-title">${esc(s.title)}</div>` + svg + "</svg>";
+}
+
+function renderLine(s, b, st, t) {
+  const pad = { l: 120, r: 185, t: 30, b: 70 }, Wc = W - 88, Hc = 690;
+  const all = s.series.flatMap(x => x.points);
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const xmin = Math.min(...xs), xmax = Math.max(...xs);
+  let ymin = Math.min(0, ...ys), ymax = Math.max(...ys);
+  if (s.target_key) ymax = Math.max(ymax, T.facts[s.target_key].value);
+  ymax *= 1.06;
+  const X = x => pad.l + (Wc - pad.l - pad.r) * (x - xmin) / (xmax - xmin || 1);
+  const Y = y => Hc - pad.b - (Hc - pad.t - pad.b) * (y - ymin) / (ymax - ymin || 1);
+  let svg = `<svg width="${Wc}" height="${Hc}" viewBox="0 0 ${Wc} ${Hc}">`;
+  for (const v of niceTicks(ymin, ymax)) {
+    svg += `<line x1="${pad.l}" x2="${Wc - pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="2"/>`;
+    svg += `<text x="${pad.l - 16}" y="${Y(v) + 9}" font-size="24" text-anchor="end" fill="var(--ink-3)">${s.y_fmt === "money" ? compact(v) : v}</text>`;
+  }
+  if (s.zero_line) svg += `<line x1="${pad.l}" x2="${Wc - pad.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink-3)" stroke-width="2"/>`;
+  for (const v of niceTicks(xmin, xmax, 5)) svg += `<text x="${X(v)}" y="${Hc - pad.b + 40}" font-size="24" text-anchor="middle" fill="var(--ink-3)">${Math.round(v)}</text>`;
+  svg += `<text x="${(pad.l + Wc - pad.r) / 2}" y="${Hc - 6}" font-size="24" text-anchor="middle" fill="var(--ink-2)">${esc(s.x_label || "")}</text>`;
+  if (s.target_key) {
+    const ty = Y(T.facts[s.target_key].value);
+    svg += `<line x1="${pad.l}" x2="${Wc - pad.r}" y1="${ty}" y2="${ty}" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="10 8"/>`;
+    svg += `<text x="${Wc - pad.r + 10}" y="${ty + 8}" font-size="24" fill="var(--ink-2)">Target</text>`;
+  }
+  const colors = ["var(--s1)", "var(--s2)", "var(--s3)"];
+  const labelYs = [];
+  s.series.forEach((ser, i) => {
+    if (i >= b.reveal) return;
+    let start = b.start;
+    for (let j = st.firstBeat; j <= st.idx; j++) if (T.beats[j].reveal > i) { start = T.beats[j].start + 0.1; break; }
+    const p = i < st.seen ? 1 : ease(clamp01((t - start) / 1.4));
+    const pts = ser.points, n = pts.length;
+    const upto = Math.max(1, (n - 1) * p);
+    const k = Math.floor(upto), fr = upto - k;
+    const path = [];
+    for (let j = 0; j <= k && j < n; j++) path.push([X(pts[j][0]), Y(pts[j][1])]);
+    if (k + 1 < n) path.push([X(pts[k][0] + (pts[k + 1][0] - pts[k][0]) * fr), Y(pts[k][1] + (pts[k + 1][1] - pts[k][1]) * fr)]);
+    svg += `<polyline points="${path.map(q => q.join(",")).join(" ")}" fill="none" stroke="${colors[i]}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const end = path[path.length - 1];
+    svg += `<circle cx="${end[0]}" cy="${end[1]}" r="11" fill="${colors[i]}" stroke="var(--panel)" stroke-width="4"/>`;
+    if (p >= 0.98) {
+      let ly = Math.min(end[1] + 9, Hc - pad.b - 14);
+      if (s.target_key) { const ty = Y(T.facts[s.target_key].value) + 8; if (Math.abs(ly - ty) < 34) ly = ty + 38; }
+      for (const o of labelYs) if (Math.abs(o - ly) < 34) ly = o + (ly < o ? -34 : 34);
+      labelYs.push(ly);
+      svg += `<text x="${end[0] + 18}" y="${ly}" font-size="26" font-weight="700" fill="var(--ink)">${esc(ser.name)}</text>`;
+    }
+  });
+  return `<div class="scene-title">${esc(s.title)}</div>` + svg + "</svg>";
+}
+
+const RENDER = { sheet: renderSheet, big: renderBig, bars: renderBars, waterfall: renderWaterfall, line: renderLine };
+
+function renderCaptions(i, t) {
+  const b = T.beats[i];
+  const chars = b.words.reduce((n, w) => n + w.w.length + 1, 0);
+  $("captions").style.fontSize = chars > 64 ? "42px" : chars > 52 ? "46px" : "50px";
+  $("captions").innerHTML = b.words.map(w => {
+    const cls = t >= w.end ? "said" : (t >= w.start ? "now" : "");
+    return `<span class="${cls}">${esc(w.w)}</span>`;
+  }).join(" ");
+}
+
+window.renderAt = function (t) {
+  const i = beatAt(t), b = T.beats[i], s = T.scenes[b.scene], st = sceneState(i);
+  const sc = $("scene");
+  sc.innerHTML = RENDER[s.type](s, b, st, t);
+  /* scene cut: quick fade and rise on the first frames of a new scene */
+  const since = t - st.sceneStart;
+  const p = ease(clamp01(since / 0.28));
+  sc.style.opacity = since < 0.28 && st.sceneStart > 0 ? String(0.35 + 0.65 * p) : "1";
+  sc.style.transform = since < 0.28 && st.sceneStart > 0 ? `translateY(${(1 - p) * 18}px)` : "none";
+  renderCaptions(i, t);
+  /* pulse ring: fades out over 0.5s after a pulse/tick on a fact of this scene */
+  let pe = null;
+  for (const e of T.events) if (e.kind !== "beat" && e.t <= t) pe = e;
+  const pk = pe && pe.t >= b.start ? clamp01(1 - (t - pe.t) / 0.5) : 0;
+  $("pulse").style.opacity = String(0.55 * pk);
+  if (s.type === "big") {
+    const num = sc.querySelector(".num");
+    if (num && pk > 0) num.style.transform = `scale(${1 + 0.04 * pk})`;
+  }
+  const ctaOn = i === T.beats.length - 1 ? ease(clamp01((t - b.start) / 0.35)) : 0;
+  const cta = $("cta"); cta.style.opacity = String(ctaOn);
+  cta.style.transform = `translateX(-50%) translateY(${(1 - ctaOn) * 20}px)`;
+  return true;
+};
+window.renderAt(0);
+</script>
+</body>
+</html>

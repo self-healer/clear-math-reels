@@ -1,0 +1,52 @@
+name: weekly-audit
+
+on:
+  schedule:
+    - cron: "23 15 * * 1"         # Mondays 15:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clear-math-state
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.34.2
+      - name: Pull Insights -> data/performance_memory.json
+        env:
+          IG_AUTH: ${{ vars.IG_AUTH || 'facebook' }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION || 'v24.0' }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ] || [ -z "$IG_USER_ID" ]; then
+            echo "IG secrets not set yet; running the audit on sample data instead (nothing written)."
+            python -m src.audit --dry-run
+            exit 0
+          fi
+          mkdir -p logs
+          python -m src.audit | tee -a "logs/audit-$(date -u +%F).log"
+      - name: Commit memory to main
+        run: |
+          git config user.name "clear-math-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/performance_memory.json logs 2>/dev/null || true
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "audit: performance memory $(date -u +%F)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
