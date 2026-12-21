@@ -50,6 +50,50 @@ def spoken_form(text: str, engine: str) -> str:
     return t
 
 
+_ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+         "sixteen seventeen eighteen nineteen").split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def number_words(n: int) -> list:
+    """English words for a whole number, the way a narrator reads it ("twenty-one" = 1 word)."""
+    if n < 20:
+        return [_ONES[n]]
+    if n < 100:
+        return [_TENS[n // 10] + ("-" + _ONES[n % 10] if n % 10 else "")]
+    if n < 1000:
+        return [_ONES[n // 100], "hundred"] + (number_words(n % 100) if n % 100 else [])
+    for d, name in ((10 ** 9, "billion"), (10 ** 6, "million"), (1000, "thousand")):
+        if n >= d:
+            return number_words(n // d) + [name] + (number_words(n % d) if n % d else [])
+    return []
+
+
+def spoken_words(text: str) -> list:
+    """The words the voice actually says, numbers read out in full
+    ("$3,305" -> three thousand three hundred five dollars)."""
+    t = spoken_form(text, "elevenlabs")
+    out = []
+    for tok in re.findall(r"-?\$?\d[\d,]*(?:\.\d+)?%?|[A-Za-z][A-Za-z'-]*", t):
+        m = re.fullmatch(r"(-?)(\$?)(\d[\d,]*)(?:\.(\d+))?(%?)", tok)
+        if not m:
+            out.append(tok)
+            continue
+        neg, dollar, whole, frac, pct = m.groups()
+        w = (["minus"] if neg else []) + number_words(int(whole.replace(",", "")))
+        if frac and dollar:                      # $36.06 -> thirty-six dollars and six cents
+            w += ["dollars", "and"] + number_words(int(frac)) + ["cents"]
+        else:
+            if frac:                             # 6.5 -> six point five
+                w += ["point"] + [_ONES[int(c)] for c in frac]
+            if dollar:
+                w.append("dollars")
+        if pct:
+            w.append("percent")
+        out += w
+    return out
+
+
 def _read_wav(data: bytes) -> np.ndarray:
     with wave.open(io.BytesIO(data)) as w:
         raw = w.readframes(w.getnframes())

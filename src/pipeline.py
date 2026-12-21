@@ -101,7 +101,7 @@ def run(dry_run: bool, topic_id: str | None, source: str, theme: str | None) -> 
         pkg, result = script_engine.generate(topic, source=source, log=log)
         g = pkg.gates
         log(f"[script] source={pkg.source} hook {g['hook']['score']} ({g['hook']['formula']}) "
-            f"\"{pkg.hook['hook']}\"; beats ~{g['beats']['total_seconds']}s; detect {g['detect']['verdict']}; "
+            f"\"{pkg.hook['hook']}\"; spoken {g['spoken']['spoken_words']} words ~{g['spoken']['est_seconds']}s; detect {g['detect']['verdict']}; "
             f"caption {g['caption']['verdict']}; numbers traced {g['numbers']['ok']}")
         record["script"] = pkg.as_dict()
         record["math"] = {"facts": {k: {"value": f.value, "display": f.display, "label": f.label,

@@ -542,7 +542,7 @@
       "model": "affordability_28_36",
       "params": {
         "income": 90000,
-        "monthly_debts": 450,
+        "monthly_debts": 750,
         "rate": 0.065,
         "down_pct": 0.1,
         "tax_ins_monthly_per_100k": 120

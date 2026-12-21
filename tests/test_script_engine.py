@@ -16,7 +16,10 @@ def test_builtin_script_passes_every_gate(topic):
     assert g["hook"]["score"] >= 75 and not g["hook"]["flags"]
     rows = g["beats"]["beats"]
     assert rows[0]["dur"] <= 3.0 and all(r["dur"] <= 4.0 for r in rows)
-    assert g["beats"]["loop"] and 25 <= g["beats"]["total_seconds"] <= 35
+    assert g["beats"]["loop"] and g["beats"]["total_seconds"] <= 35
+    # length is judged on what the voice says, numbers read out in full
+    sp = g["spoken"]
+    assert sp["ok"] and gates.SPOKEN_MIN_WORDS <= sp["spoken_words"] <= gates.SPOKEN_MAX_WORDS
     assert g["detect"]["verdict"] == "PASS"
     assert not g["humanize"]["structures"]
     assert g["caption"]["ok"] and g["caption"]["first_line_chars"] <= 125

@@ -4,7 +4,8 @@ instagram-agent-skill checks (vendor/ig_skill). The vendored files are imported 
 libraries and left unmodified; the thresholds below are the pipeline's contract.
 
   HOOK     hookscore.py  score >= 75 and zero dealbreakers
-  BEATS    beats.py      hook beat <= 3.0s, every beat <= 4.0s, loop present, 25-35s total
+  BEATS    beats.py      hook beat <= 3.0s, every beat <= 4.0s, loop present
+  LENGTH   check_spoken  62-85 words with numbers read out (25-35s of ElevenLabs speech)
   HUMAN    humanize.py   applied to the script; zero structural tells left
            detect.py     verdict PASS on the humanized script
   CAPTION  caption.py    first line <= 125 chars, <= 5 hashtags, exactly one ask and it is
@@ -42,6 +43,12 @@ LEN_MIN_S, LEN_MAX_S = 25.0, 35.0
 WPM = 165
 CAPTION_FIRST_LINE = 125
 HASHTAG_MAX = 5
+# Spoken length with numbers read out in full: beats.py counts "$3,305" as one word, the voice says
+# six. 85 spoken words at ~2.6 words/s (ElevenLabs narration at speed 1.1) is about 32s of speech,
+# which leaves room for beat gaps inside the 35s limit.
+SPOKEN_MAX_WORDS = 85
+SPOKEN_MIN_WORDS = 62   # ~24s of speech plus beat gaps: the 25s floor
+SPOKEN_WPS = 2.6
 
 # Tokens with digits that are names, not quantities.
 LITERAL_TOKENS = ["401(k)", "401k", "1099s", "1099", "W-2s", "W-2"]
@@ -132,6 +139,26 @@ def humanize_script(text: str) -> tuple[str, dict]:
     return clean.strip(), report
 
 
+def check_spoken(lines: list) -> dict:
+    from src.render.speech import spoken_words
+    per = [len(spoken_words(l)) for l in lines]
+    total = sum(per)
+    problems = []
+    if total < SPOKEN_MIN_WORDS:
+        problems.append(f"spoken length is {total} words with numbers read out (min {SPOKEN_MIN_WORDS}, about "
+                        f"{SPOKEN_MIN_WORDS / SPOKEN_WPS:.0f}s): add a beat so the reel reaches 25s")
+    if total > SPOKEN_MAX_WORDS:
+        worst = sorted(range(len(per)), key=lambda i: -per[i])[:3]
+        problems.append(
+            f"spoken length is {total} words with numbers read out in full (max {SPOKEN_MAX_WORDS}, about "
+            f"{SPOKEN_MAX_WORDS / SPOKEN_WPS:.0f}s): a figure like $3,305 is six spoken words. Say fewer numbers "
+            f"aloud, since the spreadsheet already shows every cell. Longest beats: "
+            + "; ".join(f'"{lines[i]}" ({per[i]} words)' for i in worst))
+    return {"ok": not problems, "problems": problems, "spoken_words": total,
+            "est_seconds": round(total / SPOKEN_WPS, 1), "per_beat_words": per,
+            "per_beat_est_seconds": [round(n / SPOKEN_WPS, 1) for n in per]}
+
+
 def check_beats(script: str) -> dict:
     a = ig_beats.analyse(script, wpm=WPM, target=30)
     problems = []
@@ -149,8 +176,10 @@ def check_beats(script: str) -> dict:
     loops = any(n.startswith("Loops:") for n in a["notes"])
     if not loops:
         problems.append("no loop: the last beat must repeat a word from the hook")
+    # The 25-35s total is judged on spoken length (check_spoken): beats.py counts "$3,305" as one
+    # word, so its total undercounts what the voice says. Only its upper bound is kept here.
     total = a["total_seconds"]
-    if not LEN_MIN_S <= total <= LEN_MAX_S:
+    if total > LEN_MAX_S:
         problems.append(f"script is ~{total:.1f}s at {WPM} wpm; it must be {LEN_MIN_S:.0f}-{LEN_MAX_S:.0f}s "
                         f"({int(LEN_MIN_S * WPM / 60)}-{int(LEN_MAX_S * WPM / 60)} words)")
     return {"ok": not problems, "problems": problems, "analysis": a, "loop": loops,

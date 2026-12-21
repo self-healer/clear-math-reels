@@ -171,6 +171,7 @@ def evaluate(draft: Draft, topic: dict, result: ModelResult, offers: dict, memor
                                         for h in hum[k]),
                          "structures": hum["structures"]},
             "detect": det,
+            "spoken": res["spoken"],
             "caption": {k: v for k, v in cap_report.items() if k != "analysis"} |
                        {"checks": cap_report["analysis"]["checks"],
                         "first_line_chars": len(caption.split("\n")[0])},
@@ -202,6 +203,8 @@ def _script_gates(chosen, draft, topic, result, offers):
         problems.append(f"numbers not traceable to the math model: {bad_nums}")
     beat_report = gates.check_beats(script)
     problems += beat_report["problems"]
+    spoken = gates.check_spoken([b["text"] for b in filled])
+    problems += spoken["problems"]
     det = gates.check_detect(script)
     problems += det["problems"]
 
@@ -216,7 +219,7 @@ def _script_gates(chosen, draft, topic, result, offers):
         problems.append(f"caption numbers not traceable to the math model: {bad_cap}")
     cap_report = gates.check_caption(caption, topic["offer"])
     problems += cap_report["problems"]
-    return dict(problems=problems, script=script, filled=filled, hum=hum, beat_report=beat_report,
+    return dict(problems=problems, script=script, filled=filled, hum=hum, beat_report=beat_report, spoken=spoken,
                 det=det, caption=caption, cap_report=cap_report, bad_nums=bad_nums, bad_cap=bad_cap)
 
 
@@ -286,10 +289,13 @@ def build_prompt(topic: dict, result: ModelResult, offers: dict, memory: dict) -
         "3. Each hook: 5 to 8 words, says 'you' or 'your', puts a placeholder number in its first four "
         "words, contains a second number, and has a stake word (cost, not, lose, stop, only, never...). "
         "No greeting, no 'stop scrolling', no 'in this video', no emoji, no hashtags.\n"
-        "4. Script: 9 to 12 beats, one beat per array item, 3 to 11 words each, 70 to 90 words total. "
+        "4. Script: 9 to 12 beats, one beat per array item, 3 to 11 words each, 50 to 65 written words total. "
         "Beat 1 is the hook (it will be replaced by the best-scoring hook). Mix very short sentences "
-        "(3 words) with longer ones (9 to 11 words). Use contractions (you're, that's, it's). "
+        "(exactly 3 words; 1-2 word fragments are not counted) with longer ones (10 to 11 words), and avoid 5-8 word sentences. Use contractions (you're, that's, it's). "
         "Speak to 'you'. No em dashes. Never end a sentence list as 'X, Y, and Z.'\n"
+        f"4b. Read aloud with every number spoken in full, the whole script must be "
+        f"{gates.SPOKEN_MIN_WORDS} to {gates.SPOKEN_MAX_WORDS} words: '$3,305' is six spoken words, '6.5%' is four. Say only the "
+        "four or five numbers that carry the story; the spreadsheet on screen shows every other cell.\n"
         f"5. The last beat is the only call to action: 'Comment {offer['keyword']} ...' and it must "
         "repeat a word from the hook so the video loops. Never say follow, save, share or link in bio.\n"
         "6. Each beat picks a scene id and a reveal count from the scene menu so the picture changes "
