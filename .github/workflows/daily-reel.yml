@@ -49,6 +49,7 @@ jobs:
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
           ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+          ELEVENLABS_SPEED: ${{ vars.ELEVENLABS_SPEED }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -66,7 +67,7 @@ jobs:
           [ "$DRY" = "true" ] && args+=(--dry-run)
           # empty vars are dropped so defaults in code apply
           envs=()
-          for v in PUBLISH_MODE IG_AUTH GRAPH_API_VERSION ANTHROPIC_MODEL ELEVENLABS_VOICE_ID ELEVENLABS_MODEL_ID \
+          for v in PUBLISH_MODE IG_AUTH GRAPH_API_VERSION ANTHROPIC_MODEL ELEVENLABS_VOICE_ID ELEVENLABS_MODEL_ID ELEVENLABS_SPEED \
                    R2_BUCKET R2_PUBLIC_BASE_URL ANTHROPIC_API_KEY ELEVENLABS_API_KEY IG_USER_ID IG_ACCESS_TOKEN \
                    R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
             [ -n "${!v}" ] && envs+=(-e "$v")

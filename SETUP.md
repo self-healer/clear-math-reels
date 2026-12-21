@@ -122,6 +122,7 @@ limited to this repo, with **Secrets: Read and write** permission. Option B also
 | `R2_PUBLIC_BASE_URL` | empty | empty = presigned URLs |
 | `ELEVENLABS_VOICE_ID` | `n2I64xSonfKNx53MHhcF` | Valerius (calm, clear narrator). In ElevenLabs, open Voices → Voice Library, search "Valerius" and click **Add to My Voices** once, or set another voice's ID here |
 | `ELEVENLABS_MODEL_ID` | `eleven_multilingual_v2` | |
+| `ELEVENLABS_SPEED` | `1.1` | Narration speed, 0.7-1.2. Raise it if runs fail with "voiceover is too long" |
 | `GRAPH_API_VERSION` | `v24.0` | |
 | `ANTHROPIC_MODEL` | `claude-opus-5-5` | |
 

@@ -44,11 +44,11 @@ WPM = 165
 CAPTION_FIRST_LINE = 125
 HASHTAG_MAX = 5
 # Spoken length with numbers read out in full: beats.py counts "$3,305" as one word, the voice says
-# six. 85 spoken words at ~2.6 words/s (ElevenLabs narration at speed 1.1) is about 32s of speech,
-# which leaves room for beat gaps inside the 35s limit.
+# six. Measured in a cloud run: Valerius reads ~2.3 words/s at ElevenLabs speed 1.0, so ~2.5 at the
+# default 1.1. 85 spoken words is ~34s; the voice step may stretch up to 1.12x to land under 35s.
 SPOKEN_MAX_WORDS = 85
 SPOKEN_MIN_WORDS = 62   # ~24s of speech plus beat gaps: the 25s floor
-SPOKEN_WPS = 2.6
+SPOKEN_WPS = 2.5
 
 # Tokens with digits that are names, not quantities.
 LITERAL_TOKENS = ["401(k)", "401k", "1099s", "1099", "W-2s", "W-2"]

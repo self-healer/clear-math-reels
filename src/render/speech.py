@@ -137,7 +137,7 @@ def elevenlabs_beat(text: str, prev_text: str, next_text: str, speed: float = 1.
         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "accept": "audio/mpeg"},
         json={k: v for k, v in {
             "text": spoken_form(text, "elevenlabs"),
-            "model_id": os.environ.get("ELEVENLABS_MODEL_ID", "eleven_multilingual_v2"),
+            "model_id": os.environ.get("ELEVENLABS_MODEL_ID", "").strip() or "eleven_multilingual_v2",
             "previous_text": spoken_form(prev_text, "elevenlabs") if prev_text else None,
             "next_text": spoken_form(next_text, "elevenlabs") if next_text else None,
             "voice_settings": {"stability": 0.55, "similarity_boost": 0.8, "style": 0.15,
@@ -190,28 +190,44 @@ def atempo(in_wav: str, out_wav: str, factor: float):
                     "-af", ",".join(chain), "-ar", str(SR), out_wav], check=True)
 
 
-def build_voice(beats: list, out_wav: str, engine: str, min_s=25.0, max_s=35.0, log=print):
-    """Synthesize, then fit total length into [min_s, max_s - tail] by tempo change.
+def default_speed() -> float:
+    """ElevenLabs narration speed (0.7-1.2). Valerius reads about 137 wpm at 1.0; 1.1 sounds
+    natural for a short explainer and gives about 150 wpm."""
+    try:
+        return min(1.2, max(0.7, float(os.environ.get("ELEVENLABS_SPEED", "1.1"))))
+    except ValueError:
+        return 1.1
 
-    ElevenLabs gets at most 15% speed-up (re-synthesized with its `speed` setting first);
-    flite, a dry-run placeholder voice, may be sped up further.
+
+def build_voice(beats: list, out_wav: str, engine: str, min_s=25.0, max_s=35.0, log=print):
+    """Synthesize, then fit total length into [min_s, max_s - tail].
+
+    ElevenLabs takes vary in length by several percent, so the order is: one take at the
+    default speed; a gentle time-stretch (at most 1.12x) if it runs long; only if that is not
+    enough, one more take at speed 1.2, keeping whichever take is shorter. flite, the dry-run
+    placeholder voice, may be stretched up to 1.8x.
     """
     tail = 0.6
-    audio, spans = synthesize(beats, engine)
-    dur = len(audio) / SR
     target_max = max_s - tail - 0.2
+    cap = 1.12 if engine == "elevenlabs" else 1.8
+    speed = default_speed() if engine == "elevenlabs" else 1.0
+    audio, spans = synthesize(beats, engine, speed=speed)
+    dur = len(audio) / SR
+    if engine == "elevenlabs":
+        log(f"[voice] ElevenLabs take at speed {speed:.2f}: {dur:.1f}s")
+        if dur / target_max > cap and speed < 1.2:
+            a2, s2 = synthesize(beats, engine, speed=1.2)
+            d2 = len(a2) / SR
+            log(f"[voice] retake at speed 1.20: {d2:.1f}s")
+            if d2 < dur:
+                audio, spans, dur = a2, s2, d2
     factor = 1.0
-    if dur > target_max and engine == "elevenlabs":
-        speed = min(1.15, dur / target_max)
-        log(f"[voice] {dur:.1f}s is long; re-synthesizing at ElevenLabs speed {speed:.2f}")
-        audio, spans = synthesize(beats, engine, speed=speed)
-        dur = len(audio) / SR
     tmp = out_wav + ".raw.wav"
     write_wav(tmp, audio)
     if dur > target_max:
         factor = dur / target_max
-        cap = 1.12 if engine == "elevenlabs" else 1.8
         if factor > cap:
+            os.remove(tmp)
             raise RuntimeError(f"voiceover is {dur:.1f}s; fitting {max_s:.0f}s needs {factor:.2f}x tempo "
                                f"(cap {cap}). Shorten the script.")
         log(f"[voice] {dur:.1f}s -> tempo x{factor:.3f}")
@@ -224,7 +240,7 @@ def build_voice(beats: list, out_wav: str, engine: str, min_s=25.0, max_s=35.0, 
         os.remove(tmp)
     total = max(min_s, dur + tail)
     return {"engine": engine, "voice_seconds": round(dur, 3), "video_seconds": round(total, 3),
-            "tempo": round(factor, 4), "spans": [[round(a, 3), round(b, 3)] for a, b in spans]}
+            "tempo": round(factor, 4), "speed": speed, "spans": [[round(a, 3), round(b, 3)] for a, b in spans]}
 
 
 if __name__ == "__main__":
