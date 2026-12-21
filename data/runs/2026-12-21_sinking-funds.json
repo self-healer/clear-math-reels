@@ -1,0 +1,624 @@
+{
+  "run_id": "2026-12-21_sinking-funds",
+  "date": "2026-12-21",
+  "topic": {
+    "id": "sinking-funds",
+    "title": "The monthly number your budget is missing: sinking funds",
+    "model": "sinking_fund",
+    "params": {
+      "items": [
+        {
+          "name": "Car insurance",
+          "annual": 1440
+        },
+        {
+          "name": "Gifts",
+          "annual": 900
+        },
+        {
+          "name": "Car repairs",
+          "annual": 800
+        },
+        {
+          "name": "Travel",
+          "annual": 1500
+        },
+        {
+          "name": "Annual subscriptions",
+          "annual": 260
+        }
+      ]
+    },
+    "offer": "BUDGET",
+    "audience": "young_pro",
+    "hashtags": [
+      "#sinkingfunds",
+      "#budgeting",
+      "#budgettemplate",
+      "#moneytips"
+    ],
+    "keywords": [
+      "sinking funds",
+      "budget template"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "sinking-funds",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "Your budget skips $408 a month. Here's where.",
+      "score": 80.8,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 100.0,
+        "STAKES": 70.0,
+        "FRONTLOAD": 70.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "unclassified",
+      "passes": true,
+      "template": "Your budget skips {{monthly}} a month. Here's where.",
+      "rank_score": 80.8
+    },
+    "hooks_scored": [
+      {
+        "hook": "You're missing $408 a month from your budget.",
+        "score": 77.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 75,
+          "STAKES": 70.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "You're missing {{monthly}} a month from your budget.",
+        "rank_score": 77.8
+      },
+      {
+        "hook": "$4,900 a year your budget doesn't see.",
+        "score": 87.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 75,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:number lead",
+        "passes": true,
+        "template": "{{total}} a year your budget doesn't see.",
+        "rank_score": 87.0
+      },
+      {
+        "hook": "Your budget skips $408 a month. Here's where.",
+        "score": 80.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Your budget skips {{monthly}} a month. Here's where.",
+        "rank_score": 80.8
+      },
+      {
+        "hook": "Stop calling a $1,500 bill an emergency.",
+        "score": 85.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 75,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 90.0
+        },
+        "formula": "Negative Command",
+        "passes": true,
+        "template": "Stop calling a {{big}} bill an emergency.",
+        "rank_score": 85.8
+      },
+      {
+        "hook": "5 bills, $4,900 a year, $408 a month.",
+        "score": 62.6,
+        "verdict": "OK",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 35.0
+        },
+        "formula": "Numbered With A Favourite",
+        "passes": false,
+        "template": "{{count}} bills, {{total}} a year, {{monthly}} a month.",
+        "rank_score": 62.6
+      }
+    ],
+    "beats": [
+      {
+        "text": "Your budget skips $408 a month. Here's where.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the math.",
+        "scene": "sheet",
+        "reveal": 1
+      },
+      {
+        "text": "These bills aren't monthly, so most budgets never see them coming.",
+        "scene": "sheet",
+        "reveal": 2
+      },
+      {
+        "text": "Insurance, gifts, repairs, travel.",
+        "scene": "sheet",
+        "reveal": 5
+      },
+      {
+        "text": "Added up, that's $4,900 a year.",
+        "scene": "sheet",
+        "reveal": 6
+      },
+      {
+        "text": "Divide by twelve.",
+        "scene": "sheet",
+        "reveal": 7
+      },
+      {
+        "text": "Move $408 a month into its own savings account.",
+        "scene": "bars",
+        "reveal": 5
+      },
+      {
+        "text": "Bills arrive prepaid.",
+        "scene": "bars",
+        "reveal": 5
+      },
+      {
+        "text": "Comment BUDGET and find the number your budget is missing.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "Your budget skips $408 a month. Here's where.\nHere's the math.\nThese bills aren't monthly, so most budgets never see them coming.\nInsurance, gifts, repairs, travel.\nAdded up, that's $4,900 a year.\nDivide by twelve.\nMove $408 a month into its own savings account.\nBills arrive prepaid.\nComment BUDGET and find the number your budget is missing.",
+    "caption": "Your budget skips $408 a month. Here's where. #ad\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: Example annual amounts: Car insurance $1,440, Gifts $900, Car repairs $800, Travel $1,500, Annual subscriptions $260.\nEducational math, not financial advice. Your numbers will differ.\n\nComment BUDGET and I'll DM you the budget sheet.\nThe DM includes a referral link to budgeting app. I may earn a commission at no cost to you.\n\n#sinkingfunds #budgeting #budgettemplate #moneytips\n",
+    "gates": {
+      "hook": {
+        "score": 80.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "unclassified",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 20.73,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.91,
+            "words": 8,
+            "text": "Your budget skips $408 a month. Here's where.",
+            "concrete": 2,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.91,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the math.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 4.0,
+            "dur": 4.0,
+            "words": 11,
+            "text": "These bills aren't monthly, so most budgets never see them coming.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 8.0,
+            "dur": 1.45,
+            "words": 4,
+            "text": "Insurance, gifts, repairs, travel.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 9.45,
+            "dur": 2.18,
+            "words": 6,
+            "text": "Added up, that's $4,900 a year.",
+            "concrete": 2,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 11.64,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Divide by twelve.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 12.73,
+            "dur": 3.27,
+            "words": 9,
+            "text": "Move $408 a month into its own savings account.",
+            "concrete": 1,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 16.0,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Bills arrive prepaid.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 17.09,
+            "dur": 3.64,
+            "words": 10,
+            "text": "Comment BUDGET and find the number your budget is missing.",
+            "concrete": 0,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Beats 2-4 have nothing concrete in them. Put a number, a name or a price in one of them.",
+          "Loops: the last beat repeats \"budget\" from the hook. Second watches are free reach.",
+          "9.3s under target. Either add 25 words or shoot it short. Short is usually right."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 74.7,
+        "checks": {
+          "BURSTINESS": {
+            "score": 56.4,
+            "detail": "variation 0.49 across 9 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "4 concrete markers, 7.4 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 78.5,
+            "detail": "7.4 contractions, 3.7 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "spoken": {
+        "ok": true,
+        "problems": [],
+        "spoken_words": 67,
+        "est_seconds": 28.5,
+        "per_beat_words": [
+          11,
+          3,
+          11,
+          4,
+          10,
+          3,
+          12,
+          3,
+          10
+        ],
+        "per_beat_est_seconds": [
+          4.7,
+          1.3,
+          4.7,
+          1.7,
+          4.3,
+          1.3,
+          5.1,
+          1.3,
+          4.3
+        ]
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "REVIEW",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "577 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "49 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "2 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "5 tag(s): #ad #sinkingfunds #budgeting #budgettemplate #moneytips"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "WARN",
+            "detail": "a hashtag is inside the visible window, spending feed space on a label"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 49
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "count": {
+        "value": 5.0,
+        "display": "5",
+        "label": "Irregular expenses",
+        "formula": ""
+      },
+      "i1": {
+        "value": 1440.0,
+        "display": "$1,440",
+        "label": "Car insurance",
+        "formula": ""
+      },
+      "i1_m": {
+        "value": 120.0,
+        "display": "$120",
+        "label": "Car insurance / mo",
+        "formula": ""
+      },
+      "i2": {
+        "value": 900.0,
+        "display": "$900",
+        "label": "Gifts",
+        "formula": ""
+      },
+      "i2_m": {
+        "value": 75.0,
+        "display": "$75",
+        "label": "Gifts / mo",
+        "formula": ""
+      },
+      "i3": {
+        "value": 800.0,
+        "display": "$800",
+        "label": "Car repairs",
+        "formula": ""
+      },
+      "i3_m": {
+        "value": 66.66666666666667,
+        "display": "$67",
+        "label": "Car repairs / mo",
+        "formula": ""
+      },
+      "i4": {
+        "value": 1500.0,
+        "display": "$1,500",
+        "label": "Travel",
+        "formula": ""
+      },
+      "i4_m": {
+        "value": 125.0,
+        "display": "$125",
+        "label": "Travel / mo",
+        "formula": ""
+      },
+      "i5": {
+        "value": 260.0,
+        "display": "$260",
+        "label": "Annual subscriptions",
+        "formula": ""
+      },
+      "i5_m": {
+        "value": 21.666666666666668,
+        "display": "$22",
+        "label": "Annual subscriptions / mo",
+        "formula": ""
+      },
+      "total": {
+        "value": 4900.0,
+        "display": "$4,900",
+        "label": "Total per year",
+        "formula": "=SUM(ITEMS)"
+      },
+      "monthly": {
+        "value": 408.3333333333333,
+        "display": "$408",
+        "label": "Set aside monthly",
+        "formula": "={total}/12"
+      },
+      "weekly": {
+        "value": 94.23076923076923,
+        "display": "$94",
+        "label": "Per week",
+        "formula": ""
+      },
+      "big": {
+        "value": 1500.0,
+        "display": "$1,500",
+        "label": "Largest: Travel",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "Example annual amounts: Car insurance $1,440, Gifts $900, Car repairs $800, Travel $1,500, Annual subscriptions $260"
+    ]
+  },
+  "render": {
+    "ok": true,
+    "checks": {
+      "resolution_1080x1920": true,
+      "codec_h264": true,
+      "pix_fmt_yuv420p": true,
+      "fps_30": true,
+      "audio_aac": true,
+      "audio_48k": true,
+      "duration_25_35s": true,
+      "faststart_moov_first": true,
+      "loudness_-14_LUFS_±1": true,
+      "true_peak_<=-1dBFS": true
+    },
+    "facts": {
+      "width": 1080,
+      "height": 1920,
+      "codec": "h264",
+      "profile": "High",
+      "pix_fmt": "yuv420p",
+      "fps": 30.0,
+      "duration_s": 30.133,
+      "audio_codec": "aac",
+      "audio_rate": "48000",
+      "size_mb": 1.94,
+      "integrated_lufs": -14.0,
+      "true_peak_dbfs": -1.1
+    },
+    "engine": "elevenlabs",
+    "alignment": "faster-whisper",
+    "theme": "dark",
+    "tempo": 1.0,
+    "timeline": {
+      "visual_events": 16,
+      "inserted_ticks": 5,
+      "max_visual_gap_s": 2.353,
+      "beat_seconds": [
+        4.805,
+        1.029,
+        4.705,
+        3.581,
+        2.995,
+        1.65,
+        4.616,
+        2.104,
+        4.64
+      ],
+      "spoken_beat_seconds": [
+        4.62,
+        0.89,
+        4.56,
+        3.44,
+        2.86,
+        1.51,
+        4.48,
+        1.96,
+        3.83
+      ],
+      "spoken_beats_over_4s": [
+        0,
+        2,
+        6
+      ]
+    },
+    "render_seconds": 69.0,
+    "path": "/app/out/2026-12-21_sinking-funds/reel.mp4"
+  },
+  "publish": {
+    "mode": "dry_run",
+    "video": "out/2026-12-21_sinking-funds/reel.mp4",
+    "at": "2026-12-21T17:32:35.140915+00:00",
+    "status": "dry_run",
+    "would_upload": {
+      "bucket": "<R2_BUCKET>",
+      "key": "reels/2026-12-21_sinking-funds.mp4"
+    },
+    "would_request": [
+      {
+        "POST": "/{IG_USER_ID}/media",
+        "media_type": "REELS",
+        "video_url": "<R2 url for reels/2026-12-21_sinking-funds.mp4>",
+        "caption_chars": 577,
+        "share_to_feed": true
+      },
+      {
+        "GET": "/{container_id}?fields=status_code,status",
+        "until": "FINISHED"
+      },
+      {
+        "POST": "/{IG_USER_ID}/media_publish",
+        "creation_id": "{container_id}"
+      }
+    ],
+    "live_blockers": [
+      "offer BUDGET: product url is still a placeholder",
+      "offer BUDGET: referral name/url is still a placeholder"
+    ]
+  }
+}

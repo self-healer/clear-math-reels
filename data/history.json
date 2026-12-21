@@ -50,5 +50,18 @@
     "status": "dry_run",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2026-12-21",
+    "run_id": "2026-12-21_sinking-funds",
+    "topic_id": "sinking-funds",
+    "model": "sinking_fund",
+    "offer": "BUDGET",
+    "hook": "Your budget skips $408 a month. Here's where.",
+    "formula": "unclassified",
+    "mode": "dry_run",
+    "status": "dry_run",
+    "media_id": null,
+    "permalink": null
   }
 ]

@@ -28,3 +28,13 @@
 05:50:13 [render] verify: PASS {"width": 1080, "height": 1920, "codec": "h264", "profile": "High", "pix_fmt": "yuv420p", "fps": 30.0, "duration_s": 34.733, "audio_codec": "aac", "audio_rate": "48000", "size_mb": 2.31, "integrated_lufs": -14.0, "true_peak_dbfs": -1.5}
 05:50:13 [publish] dry run: nothing uploaded or posted (1 live blockers noted)
 05:50:13 [run] done status=0 record=data/runs/2026-12-21_affordability-90k.json
+17:31:26 [run] 2026-12-21_sinking-funds  publish=dry_run  voice=elevenlabs
+17:31:26 [script] source=builtin hook 80.8 (unclassified) "Your budget skips $408 a month. Here's where."; spoken 67 words ~28.5s; detect PASS; caption REVIEW; numbers traced True
+17:31:34 [voice] ElevenLabs take at speed 1.10: 29.5s
+17:31:34 [render] voice: elevenlabs, 29.525s speech, 30.125s video
+17:31:38 [render] word timing: faster-whisper
+17:31:38 [render] timeline: 9 beats, 16 visual events, max gap 2.353s
+17:31:38 [render] note: spoken beats [0, 2, 6] run over 4s with the elevenlabs voice (script estimate passed beats.py; visuals still change every <= 3s)
+17:32:35 [render] verify: PASS {"width": 1080, "height": 1920, "codec": "h264", "profile": "High", "pix_fmt": "yuv420p", "fps": 30.0, "duration_s": 30.133, "audio_codec": "aac", "audio_rate": "48000", "size_mb": 1.94, "integrated_lufs": -14.0, "true_peak_dbfs": -1.1}
+17:32:35 [publish] dry run: nothing uploaded or posted (2 live blockers noted)
+17:32:35 [run] done status=0 record=data/runs/2026-12-21_sinking-funds.json
