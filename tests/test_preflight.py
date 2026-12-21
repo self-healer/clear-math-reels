@@ -120,13 +120,13 @@ def test_elevenlabs_quota(monkeypatch):
     class Http:
         def get(self, url, **kw):
             if url.endswith("/subscription"):
-                return FakeResp(200, {"tier": "starter", "character_limit": 30000, "character_count": 29000,
+                return FakeResp(200, {"tier": "starter", "character_limit": 30000, "character_count": 29300,
                                       "next_character_count_reset_unix": 1800000000})
             return FakeResp(200, {"name": "Valerius"})
     monkeypatch.setattr(pf, "_http", lambda: Http())
     rep = pf.Report()
     pf.check_elevenlabs(rep)
-    assert statuses(rep, "elevenlabs") == ["PASS", "FAIL"]      # 1,000 characters left is under 2 reels
+    assert statuses(rep, "elevenlabs") == ["PASS", "FAIL"]      # 700 characters left is under 2 reels
 
 
 def test_markdown_verdict():
