@@ -1,0 +1,517 @@
+{
+  "run_id": "2026-12-21_affordability-90k",
+  "date": "2026-12-21",
+  "topic": {
+    "id": "affordability-90k",
+    "title": "What a $90K salary can afford under the 28/36 rule",
+    "model": "affordability_28_36",
+    "params": {
+      "income": 90000,
+      "monthly_debts": 750,
+      "rate": 0.065,
+      "down_pct": 0.1,
+      "tax_ins_monthly_per_100k": 120
+    },
+    "offer": "HOUSE",
+    "audience": "homebuyer",
+    "hashtags": [
+      "#howmuchhouse",
+      "#firsttimehomebuyer",
+      "#mortgage",
+      "#homebuying"
+    ],
+    "keywords": [
+      "how much house can I afford",
+      "28/36 rule"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "affordability-90k",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "Before you house hunt on $90,000, run this.",
+      "score": 87.0,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 75,
+        "STAKES": 100.0,
+        "FRONTLOAD": 100.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "unclassified",
+      "passes": true,
+      "template": "Before you house hunt on {{income}}, run this.",
+      "rank_score": 87.0
+    },
+    "hooks_scored": [
+      {
+        "hook": "On $90,000, your house tops out near $283,076.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "On {{income}}, your house tops out near {{price}}.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "Your $750 car payment costs $21,775 of house.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "Your {{debts}} car payment costs {{debt_cost}} of house.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "$90,000 salary? Your max house is $283,076.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:number lead",
+        "passes": true,
+        "template": "{{income}} salary? Your max house is {{price}}.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "Your $90,000 buys a $283,076 house, max.",
+        "score": 80.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Your {{income}} buys a {{price}} house, max.",
+        "rank_score": 80.8
+      },
+      {
+        "hook": "Before you house hunt on $90,000, run this.",
+        "score": 87.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 75,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Before you house hunt on {{income}}, run this.",
+        "rank_score": 87.0
+      }
+    ],
+    "beats": [
+      {
+        "text": "Before you house hunt on $90,000, run this.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the math.",
+        "scene": "sheet",
+        "reveal": 2
+      },
+      {
+        "text": "Lenders use two.",
+        "scene": "sheet",
+        "reveal": 2
+      },
+      {
+        "text": "They cap your housing payment at 28% of your gross pay.",
+        "scene": "sheet",
+        "reveal": 3
+      },
+      {
+        "text": "Debts get capped.",
+        "scene": "sheet",
+        "reveal": 5
+      },
+      {
+        "text": "Car payments count, and so do student loans and card minimums.",
+        "scene": "sheet",
+        "reveal": 4
+      },
+      {
+        "text": "Debt limit wins.",
+        "scene": "sheet",
+        "reveal": 6
+      },
+      {
+        "text": "Price follows that.",
+        "scene": "sheet",
+        "reveal": 8
+      },
+      {
+        "text": "Without that car payment, the same income would qualify for $304,851.",
+        "scene": "bars",
+        "reveal": 2
+      },
+      {
+        "text": "Comment HOUSE and run your own income through the lender math.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "Before you house hunt on $90,000, run this.\nHere's the math.\nLenders use two.\nThey cap your housing payment at 28% of your gross pay.\nDebts get capped.\nCar payments count, and so do student loans and card minimums.\nDebt limit wins.\nPrice follows that.\nWithout that car payment, the same income would qualify for $304,851.\nComment HOUSE and run your own income through the lender math.",
+    "caption": "Before you house hunt on $90,000, run this.\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: $90,000 gross income, $750/mo other debts; 28%/36% guideline (lenders vary); Example 6.5% 30-year, 10% down; taxes + insurance $120/mo per $100,000 of price.\nEducational math, not financial advice. Your numbers will differ.\n\nComment HOUSE and I'll DM you the house workbook.\n\n#howmuchhouse #firsttimehomebuyer #mortgage #homebuying\n",
+    "gates": {
+      "hook": {
+        "score": 87.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "unclassified",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 24.36,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.91,
+            "words": 8,
+            "text": "Before you house hunt on $90,000, run this.",
+            "concrete": 2,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.91,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the math.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 4.0,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Lenders use two.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 5.09,
+            "dur": 4.0,
+            "words": 11,
+            "text": "They cap your housing payment at 28% of your gross pay.",
+            "concrete": 1,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 9.09,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Debts get capped.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 10.18,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Car payments count, and so do student loans and card minimums.",
+            "concrete": 0,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 14.18,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Debt limit wins.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 15.27,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Price follows that.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 16.36,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Without that car payment, the same income would qualify for $304,851.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 10,
+            "start": 20.36,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Comment HOUSE and run your own income through the lender math.",
+            "concrete": 0,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Beats 5-7 have nothing concrete in them. Put a number, a name or a price in one of them.",
+          "Loops: the last beat repeats \"house, run\" from the hook. Second watches are free reach.",
+          "5.6s under target. Either add 15 words or shoot it short. Short is usually right."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 82.5,
+        "checks": {
+          "BURSTINESS": {
+            "score": 72.2,
+            "detail": "variation 0.57 across 10 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "5 concrete markers, 7.8 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 74.5,
+            "detail": "1.6 contractions, 6.2 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "spoken": {
+        "ok": true,
+        "problems": [],
+        "spoken_words": 77,
+        "est_seconds": 29.6,
+        "per_beat_words": [
+          10,
+          3,
+          3,
+          12,
+          3,
+          11,
+          3,
+          3,
+          18,
+          11
+        ],
+        "per_beat_est_seconds": [
+          3.8,
+          1.2,
+          1.2,
+          4.6,
+          1.2,
+          4.2,
+          1.2,
+          1.2,
+          6.9,
+          4.2
+        ]
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "READY",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "523 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "43 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "2 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "4 tag(s): #howmuchhouse #firsttimehomebuyer #mortgage #homebuying"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "PASS",
+            "detail": "tags are below the fold"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 43
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "income": {
+        "value": 90000.0,
+        "display": "$90,000",
+        "label": "Gross salary",
+        "formula": ""
+      },
+      "gross_m": {
+        "value": 7500.0,
+        "display": "$7,500",
+        "label": "Gross monthly",
+        "formula": "={income}/12"
+      },
+      "front": {
+        "value": 2100.0,
+        "display": "$2,100",
+        "label": "28% of gross",
+        "formula": "={gross_m}*28%"
+      },
+      "debts": {
+        "value": 750.0,
+        "display": "$750",
+        "label": "Other monthly debts",
+        "formula": ""
+      },
+      "back": {
+        "value": 1950.0,
+        "display": "$1,950",
+        "label": "36% minus other debts",
+        "formula": "={gross_m}*36%-{debts}"
+      },
+      "housing": {
+        "value": 1950.0,
+        "display": "$1,950",
+        "label": "Max housing payment",
+        "formula": "=MIN({front},{back})"
+      },
+      "rate": {
+        "value": 0.065,
+        "display": "6.5%",
+        "label": "Example rate",
+        "formula": ""
+      },
+      "down_pct": {
+        "value": 0.1,
+        "display": "10%",
+        "label": "Down payment",
+        "formula": ""
+      },
+      "price": {
+        "value": 283075.8852650392,
+        "display": "$283,076",
+        "label": "Max home price",
+        "formula": ""
+      },
+      "p28": {
+        "value": 0.28,
+        "display": "28%",
+        "label": "Front-end ratio",
+        "formula": ""
+      },
+      "p36": {
+        "value": 0.36,
+        "display": "36%",
+        "label": "Back-end ratio",
+        "formula": ""
+      },
+      "price_no_debt": {
+        "value": 304850.95336234994,
+        "display": "$304,851",
+        "label": "Max price with no other debt",
+        "formula": ""
+      },
+      "debt_cost": {
+        "value": 21775.068097310723,
+        "display": "$21,775",
+        "label": "Price your debts cost",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "$90,000 gross income, $750/mo other debts; 28%/36% guideline (lenders vary)",
+      "Example 6.5% 30-year, 10% down; taxes + insurance $120/mo per $100,000 of price"
+    ]
+  },
+  "error": "RuntimeError: voiceover is 38.9s; fitting 35s needs 1.14x tempo (cap 1.12). Shorten the script.",
+  "traceback": "Traceback (most recent call last):\n  File \"/app/src/pipeline.py\", line 112, in run\n    rep = renderer.render(pkg, result, topic, out_dir, dry_run=render_dry, theme=theme, log=log)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/render.py\", line 57, in render\n    voice = speech.build_voice(pkg.beats, voice_wav, engine, log=log)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 215, in build_voice\n    raise RuntimeError(f\"voiceover is {dur:.1f}s; fitting {max_s:.0f}s needs {factor:.2f}x tempo \"\nRuntimeError: voiceover is 38.9s; fitting 35s needs 1.14x tempo (cap 1.12). Shorten the script.\n"
+}
