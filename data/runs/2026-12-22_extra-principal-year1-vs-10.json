@@ -1,0 +1,621 @@
+{
+  "run_id": "2026-12-22_extra-principal-year1-vs-10",
+  "date": "2026-12-22",
+  "topic": {
+    "id": "extra-principal-year1-vs-10",
+    "title": "Why paying $200 extra toward principal in Year 1 beats Year 10",
+    "model": "extra_principal_timing",
+    "params": {
+      "loan": 320000,
+      "rate": 0.065,
+      "years": 30,
+      "extra": 200,
+      "year_a": 1,
+      "year_b": 10
+    },
+    "offer": "HOUSE",
+    "audience": "homebuyer",
+    "hashtags": [
+      "#mortgage",
+      "#firsttimehomebuyer",
+      "#homebuying",
+      "#personalfinance"
+    ],
+    "keywords": [
+      "extra mortgage payment",
+      "amortization"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "extra-principal-year1-vs-10",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "Same $2,400, paid early, saves you $6,948 more.",
+      "score": 100.0,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 100.0,
+        "STAKES": 100.0,
+        "FRONTLOAD": 100.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "cm:hidden gain",
+      "passes": true,
+      "template": "Same {{extra_total}}, paid early, saves you {{diff}} more.",
+      "rank_score": 100.0
+    },
+    "hooks_scored": [
+      {
+        "hook": "Your extra $200 saves 2.1x more in year 1.",
+        "score": 80.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden gain",
+        "passes": true,
+        "template": "Your extra {{extra}} saves {{ratio}} more in year {{year_a}}.",
+        "rank_score": 80.8
+      },
+      {
+        "hook": "Same $2,400, paid early, saves you $6,948 more.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden gain",
+        "passes": true,
+        "template": "Same {{extra_total}}, paid early, saves you {{diff}} more.",
+        "rank_score": 100.0
+      },
+      {
+        "hook": "Paying extra in year 10 costs you $6,948.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "Paying extra in year {{year_b}} costs you {{diff}}.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "$13,505 versus $6,557: same extra, different year.",
+        "score": 66.2,
+        "verdict": "OK",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 35.0
+        },
+        "formula": "Head To Head",
+        "passes": false,
+        "template": "{{save_a}} versus {{save_b}}: same extra, different year.",
+        "rank_score": 66.2
+      },
+      {
+        "hook": "Stop waiting to pay extra. Year 1 saves 2.1x.",
+        "score": 83.2,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 90.0
+        },
+        "formula": "Negative Command",
+        "passes": true,
+        "template": "Stop waiting to pay extra. Year {{year_a}} saves {{ratio}}.",
+        "rank_score": 83.2
+      }
+    ],
+    "beats": [
+      {
+        "text": "Same $2,400, paid early, saves you $6,948 more.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the math.",
+        "scene": "sheet",
+        "reveal": 3
+      },
+      {
+        "text": "Pay $200 extra every month, but only for one year.",
+        "scene": "sheet",
+        "reveal": 4
+      },
+      {
+        "text": "Year 1 saves $13,505.",
+        "scene": "sheet",
+        "reveal": 5
+      },
+      {
+        "text": "Year 10? Only $6,557.",
+        "scene": "sheet",
+        "reveal": 6
+      },
+      {
+        "text": "Why the gap?",
+        "scene": "split",
+        "reveal": 2
+      },
+      {
+        "text": "Early payments are mostly interest, so early dollars skip decades.",
+        "scene": "split",
+        "reveal": 2
+      },
+      {
+        "text": "Late dollars don't.",
+        "scene": "bars",
+        "reveal": 2
+      },
+      {
+        "text": "Comment HOUSE and see what your own extra saves.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "Same $2,400, paid early, saves you $6,948 more.\nHere's the math.\nPay $200 extra every month, but only for one year.\nYear 1 saves $13,505.\nYear 10? Only $6,557.\nWhy the gap?\nEarly payments are mostly interest, so early dollars skip decades.\nLate dollars don't.\nComment HOUSE and see what your own extra saves.",
+    "caption": "Same $2,400, paid early, saves you $6,948 more.\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: $320,000 loan, 6.5% 30-year fixed (example rate); $200/mo extra principal for 12 months, in year 1 vs year 10; Interest saved compared with no extra payments; ignores taxes and opportunity cost.\nEducational math, not financial advice. Your numbers will differ.\n\nComment HOUSE and I'll DM you the house workbook.\n\n#mortgage #firsttimehomebuyer #homebuying #personalfinance\n",
+    "gates": {
+      "hook": {
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "cm:hidden gain",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 19.64,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.91,
+            "words": 8,
+            "text": "Same $2,400, paid early, saves you $6,948 more.",
+            "concrete": 4,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.91,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the math.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 4.0,
+            "dur": 3.64,
+            "words": 10,
+            "text": "Pay $200 extra every month, but only for one year.",
+            "concrete": 1,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 7.64,
+            "dur": 1.45,
+            "words": 4,
+            "text": "Year 1 saves $13,505.",
+            "concrete": 3,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 9.09,
+            "dur": 1.45,
+            "words": 4,
+            "text": "Year 10? Only $6,557.",
+            "concrete": 4,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 10.55,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Why the gap?",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 11.64,
+            "dur": 3.64,
+            "words": 10,
+            "text": "Early payments are mostly interest, so early dollars skip decades.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 15.27,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Late dollars don't.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 16.36,
+            "dur": 3.27,
+            "words": 9,
+            "text": "Comment HOUSE and see what your own extra saves.",
+            "concrete": 0,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Beats 6-8 have nothing concrete in them. Put a number, a name or a price in one of them.",
+          "Loops: the last beat repeats \"saves\" from the hook. Second watches are free reach.",
+          "10.4s under target. Either add 28 words or shoot it short. Short is usually right."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 75.2,
+        "checks": {
+          "BURSTINESS": {
+            "score": 56.6,
+            "detail": "variation 0.49 across 8 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "11 concrete markers, 23.4 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 81.3,
+            "detail": "4.3 contractions, 4.3 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "spoken": {
+        "ok": true,
+        "problems": [],
+        "spoken_words": 75,
+        "est_seconds": 31.9,
+        "per_beat_words": [
+          17,
+          3,
+          12,
+          9,
+          9,
+          3,
+          10,
+          3,
+          9
+        ],
+        "per_beat_est_seconds": [
+          7.2,
+          1.3,
+          5.1,
+          3.8,
+          3.8,
+          1.3,
+          4.3,
+          1.3,
+          3.8
+        ]
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "READY",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "567 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "47 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "4 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "4 tag(s): #mortgage #firsttimehomebuyer #homebuying #personalfinance"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "PASS",
+            "detail": "tags are below the fold"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 47
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "loan": {
+        "value": 320000.0,
+        "display": "$320,000",
+        "label": "Loan",
+        "formula": ""
+      },
+      "rate": {
+        "value": 0.065,
+        "display": "6.5%",
+        "label": "Example rate",
+        "formula": ""
+      },
+      "years": {
+        "value": 30.0,
+        "display": "30",
+        "label": "Term (years)",
+        "formula": ""
+      },
+      "pi": {
+        "value": 2022.6176751774892,
+        "display": "$2,023",
+        "label": "Monthly P&I",
+        "formula": "=PMT({rate}/12,{years}*12,-{loan})"
+      },
+      "extra": {
+        "value": 200.0,
+        "display": "$200",
+        "label": "Extra per month",
+        "formula": ""
+      },
+      "extra_total": {
+        "value": 2400.0,
+        "display": "$2,400",
+        "label": "Extra paid (12 months)",
+        "formula": "={extra}*12"
+      },
+      "year_a": {
+        "value": 1.0,
+        "display": "1",
+        "label": "Early year",
+        "formula": ""
+      },
+      "year_b": {
+        "value": 10.0,
+        "display": "10",
+        "label": "Later year",
+        "formula": ""
+      },
+      "save_a": {
+        "value": 13504.681387869408,
+        "display": "$13,505",
+        "label": "Interest saved (Year 1)",
+        "formula": ""
+      },
+      "save_b": {
+        "value": 6556.790335011086,
+        "display": "$6,557",
+        "label": "Interest saved (Year 10)",
+        "formula": ""
+      },
+      "ratio": {
+        "value": 2.0596481964291105,
+        "display": "2.1x",
+        "label": "Early vs later",
+        "formula": ""
+      },
+      "diff": {
+        "value": 6947.891052858322,
+        "display": "$6,948",
+        "label": "Difference",
+        "formula": "={save_a}-{save_b}"
+      },
+      "months_a": {
+        "value": 7.0,
+        "display": "7",
+        "label": "Months cut (Year 1)",
+        "formula": ""
+      },
+      "months_b": {
+        "value": 4.0,
+        "display": "4",
+        "label": "Months cut (Year 10)",
+        "formula": ""
+      },
+      "m1_interest": {
+        "value": 1733.3333333333335,
+        "display": "$1,733",
+        "label": "Month-1 interest",
+        "formula": ""
+      },
+      "m1_principal": {
+        "value": 289.28434184415573,
+        "display": "$289",
+        "label": "Month-1 principal",
+        "formula": ""
+      },
+      "base_int": {
+        "value": 408142.3630638906,
+        "display": "$408,142",
+        "label": "Total interest, no extra",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "$320,000 loan, 6.5% 30-year fixed (example rate)",
+      "$200/mo extra principal for 12 months, in year 1 vs year 10",
+      "Interest saved compared with no extra payments; ignores taxes and opportunity cost"
+    ]
+  },
+  "render": {
+    "ok": true,
+    "checks": {
+      "resolution_1080x1920": true,
+      "codec_h264": true,
+      "pix_fmt_yuv420p": true,
+      "fps_30": true,
+      "audio_aac": true,
+      "audio_48k": true,
+      "duration_25_35s": true,
+      "faststart_moov_first": true,
+      "loudness_-14_LUFS_±1": true,
+      "true_peak_<=-1dBFS": true
+    },
+    "facts": {
+      "width": 1080,
+      "height": 1920,
+      "codec": "h264",
+      "profile": "High",
+      "pix_fmt": "yuv420p",
+      "fps": 30.0,
+      "duration_s": 31.367,
+      "audio_codec": "aac",
+      "audio_rate": "48000",
+      "size_mb": 1.95,
+      "integrated_lufs": -14.0,
+      "true_peak_dbfs": -1.5
+    },
+    "engine": "elevenlabs",
+    "alignment": "faster-whisper",
+    "theme": "light",
+    "tempo": 1.0,
+    "timeline": {
+      "visual_events": 15,
+      "inserted_ticks": 6,
+      "max_visual_gap_s": 2.841,
+      "beat_seconds": [
+        5.984,
+        1.01,
+        5.102,
+        2.841,
+        3.276,
+        1.426,
+        5.13,
+        1.919,
+        4.649
+      ],
+      "spoken_beat_seconds": [
+        5.79,
+        0.87,
+        4.96,
+        2.7,
+        3.14,
+        1.29,
+        4.99,
+        1.78,
+        3.84
+      ],
+      "spoken_beats_over_4s": [
+        0,
+        2,
+        6
+      ]
+    },
+    "render_seconds": 68.7,
+    "path": "/app/out/2026-12-22_extra-principal-year1-vs-10/reel.mp4"
+  },
+  "publish": {
+    "mode": "dry_run",
+    "video": "out/2026-12-22_extra-principal-year1-vs-10/reel.mp4",
+    "at": "2026-12-22T17:36:34.790811+00:00",
+    "status": "dry_run",
+    "would_upload": {
+      "bucket": "<R2_BUCKET>",
+      "key": "reels/2026-12-22_extra-principal-year1-vs-10.mp4"
+    },
+    "would_request": [
+      {
+        "POST": "/{IG_USER_ID}/media",
+        "media_type": "REELS",
+        "video_url": "<R2 url for reels/2026-12-22_extra-principal-year1-vs-10.mp4>",
+        "caption_chars": 567,
+        "share_to_feed": true
+      },
+      {
+        "GET": "/{container_id}?fields=status_code,status",
+        "until": "FINISHED"
+      },
+      {
+        "POST": "/{IG_USER_ID}/media_publish",
+        "creation_id": "{container_id}"
+      }
+    ],
+    "live_blockers": [
+      "offer HOUSE: product url is still a placeholder"
+    ]
+  }
+}
