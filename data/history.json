@@ -76,5 +76,18 @@
     "status": "dry_run",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2026-12-23",
+    "run_id": "2026-12-23_freelance-3-buckets",
+    "topic_id": "freelance-3-buckets",
+    "model": "freelance_tax_buckets",
+    "offer": "TAX",
+    "hook": "$5,724 every quarter. Is your tax bucket ready?",
+    "formula": "cm:number question",
+    "mode": "dry_run",
+    "status": "dry_run",
+    "media_id": null,
+    "permalink": null
   }
 ]
