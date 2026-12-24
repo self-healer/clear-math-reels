@@ -1,0 +1,586 @@
+{
+  "run_id": "2026-12-24_fee-1pct-vs-005",
+  "date": "2026-12-24",
+  "topic": {
+    "id": "fee-1pct-vs-005",
+    "title": "A 1% fee vs. a 0.05% fee over 30 years",
+    "model": "fee_drag",
+    "params": {
+      "start": 10000,
+      "monthly": 500,
+      "gross_return": 0.07,
+      "fee_high": 0.01,
+      "fee_low": 0.0005,
+      "years": 30
+    },
+    "offer": "SHEET",
+    "audience": "young_pro",
+    "hashtags": [
+      "#investingfees",
+      "#expenseratio",
+      "#personalfinance",
+      "#investing101"
+    ],
+    "keywords": [
+      "expense ratio",
+      "investment fees"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "fee-1pct-vs-005",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "A 1% fee costs you $121,482.",
+      "score": 100.0,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 100.0,
+        "STAKES": 100.0,
+        "FRONTLOAD": 100.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "cm:hidden cost",
+      "passes": true,
+      "template": "A {{fee_high}} fee costs you {{gap}}.",
+      "rank_score": 100.0
+    },
+    "hooks_scored": [
+      {
+        "hook": "A 1% fee costs you $121,482.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "A {{fee_high}} fee costs you {{gap}}.",
+        "rank_score": 100.0
+      },
+      {
+        "hook": "Your 1% fee takes 17.76% of your balance.",
+        "score": 54.8,
+        "verdict": "OK",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 20.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "The Statistic",
+        "passes": false,
+        "template": "Your {{fee_high}} fee takes {{gap_pct}} of your balance.",
+        "rank_score": 54.8
+      },
+      {
+        "hook": "$121,482: what 1% versus 0.05% costs you.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "Head To Head",
+        "passes": true,
+        "template": "{{gap}}: what {{fee_high}} versus {{fee_low}} costs you.",
+        "rank_score": 100.0
+      },
+      {
+        "hook": "Stop ignoring your 1% fee. It's $121,482.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "Negative Command",
+        "passes": true,
+        "template": "Stop ignoring your {{fee_high}} fee. It's {{gap}}.",
+        "rank_score": 100.0
+      },
+      {
+        "hook": "$100 this year. $121,482 over your 30 years.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:number lead",
+        "passes": true,
+        "template": "{{fee_y1}} this year. {{gap}} over your {{years}} years.",
+        "rank_score": 84.4
+      }
+    ],
+    "beats": [
+      {
+        "text": "A 1% fee costs you $121,482.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the math.",
+        "scene": "sheet",
+        "reveal": 1
+      },
+      {
+        "text": "Add $500 a month for 30 years at an example 7%.",
+        "scene": "sheet",
+        "reveal": 4
+      },
+      {
+        "text": "A 1% fee leaves you $562,483.",
+        "scene": "sheet",
+        "reveal": 6
+      },
+      {
+        "text": "Low fee: $683,965.",
+        "scene": "sheet",
+        "reveal": 8
+      },
+      {
+        "text": "In year one, the fee seems harmless, almost invisible.",
+        "scene": "line",
+        "reveal": 1
+      },
+      {
+        "text": "But it compounds.",
+        "scene": "line",
+        "reveal": 2
+      },
+      {
+        "text": "Check your fees.",
+        "scene": "sheet",
+        "reveal": 8
+      },
+      {
+        "text": "Comment SHEET and test your own fee against a low one.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "A 1% fee costs you $121,482.\nHere's the math.\nAdd $500 a month for 30 years at an example 7%.\nA 1% fee leaves you $562,483.\nLow fee: $683,965.\nIn year one, the fee seems harmless, almost invisible.\nBut it compounds.\nCheck your fees.\nComment SHEET and test your own fee against a low one.",
+    "caption": "A 1% fee costs you $121,482.\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: $10,000 start + $500/mo for 30 years at an example 7% return before fees; Annual fees 1% vs 0.05%, deducted from return; not a prediction.\nEducational math, not financial advice. Your numbers will differ.\n\nComment SHEET and I'll DM you the calculator.\n\n#investingfees #expenseratio #personalfinance #investing101\n",
+    "gates": {
+      "hook": {
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "cm:hidden cost",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 20.0,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.18,
+            "words": 6,
+            "text": "A 1% fee costs you $121,482.",
+            "concrete": 3,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.18,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the math.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 3.27,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Add $500 a month for 30 years at an example 7%.",
+            "concrete": 3,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 7.27,
+            "dur": 2.18,
+            "words": 6,
+            "text": "A 1% fee leaves you $562,483.",
+            "concrete": 3,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 9.45,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Low fee: $683,965.",
+            "concrete": 2,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 10.55,
+            "dur": 3.27,
+            "words": 9,
+            "text": "In year one, the fee seems harmless, almost invisible.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 13.82,
+            "dur": 1.09,
+            "words": 3,
+            "text": "But it compounds.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 14.91,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Check your fees.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 16.0,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Comment SHEET and test your own fee against a low one.",
+            "concrete": 0,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Beats 6-8 have nothing concrete in them. Put a number, a name or a price in one of them.",
+          "Loops: the last beat repeats \"fee\" from the hook. Second watches are free reach.",
+          "10.0s under target. Either add 27 words or shoot it short. Short is usually right."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 80.5,
+        "checks": {
+          "BURSTINESS": {
+            "score": 64.9,
+            "detail": "variation 0.53 across 9 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "11 concrete markers, 23.4 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 89.8,
+            "detail": "2.1 contractions, 8.5 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "spoken": {
+        "ok": true,
+        "problems": [],
+        "spoken_words": 81,
+        "est_seconds": 34.5,
+        "per_beat_words": [
+          14,
+          3,
+          14,
+          14,
+          10,
+          9,
+          3,
+          3,
+          11
+        ],
+        "per_beat_est_seconds": [
+          6.0,
+          1.3,
+          6.0,
+          6.0,
+          4.3,
+          3.8,
+          1.3,
+          1.3,
+          4.7
+        ]
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "READY",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "489 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "28 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "4 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "4 tag(s): #investingfees #expenseratio #personalfinance #investing101"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "PASS",
+            "detail": "tags are below the fold"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 28
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "start": {
+        "value": 10000.0,
+        "display": "$10,000",
+        "label": "Starting balance",
+        "formula": ""
+      },
+      "add": {
+        "value": 500.0,
+        "display": "$500",
+        "label": "Monthly contribution",
+        "formula": ""
+      },
+      "rate": {
+        "value": 0.07,
+        "display": "7%",
+        "label": "Example return before fees",
+        "formula": ""
+      },
+      "fee_high": {
+        "value": 0.01,
+        "display": "1%",
+        "label": "High fee",
+        "formula": ""
+      },
+      "fee_low": {
+        "value": 0.0005,
+        "display": "0.05%",
+        "label": "Low fee",
+        "formula": ""
+      },
+      "years": {
+        "value": 30.0,
+        "display": "30",
+        "label": "Years",
+        "formula": ""
+      },
+      "fv_hi": {
+        "value": 562483.2733489285,
+        "display": "$562,483",
+        "label": "Balance, high fee",
+        "formula": "=FV(({rate}-{fee_high})/12,{years}*12,-{add},-{start})"
+      },
+      "fv_lo": {
+        "value": 683965.1019986328,
+        "display": "$683,965",
+        "label": "Balance, low fee",
+        "formula": "=FV(({rate}-{fee_low})/12,{years}*12,-{add},-{start})"
+      },
+      "gap": {
+        "value": 121481.82864970423,
+        "display": "$121,482",
+        "label": "Lost to the fee gap",
+        "formula": "={fv_lo}-{fv_hi}"
+      },
+      "gap_pct": {
+        "value": 0.1776140745993018,
+        "display": "17.76%",
+        "label": "Share of the low-fee balance",
+        "formula": ""
+      },
+      "fee_y1": {
+        "value": 100.0,
+        "display": "$100",
+        "label": "Year-1 high fee",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "$10,000 start + $500/mo for 30 years at an example 7% return before fees",
+      "Annual fees 1% vs 0.05%, deducted from return; not a prediction"
+    ]
+  },
+  "render": {
+    "ok": true,
+    "checks": {
+      "resolution_1080x1920": true,
+      "codec_h264": true,
+      "pix_fmt_yuv420p": true,
+      "fps_30": true,
+      "audio_aac": true,
+      "audio_48k": true,
+      "duration_25_35s": true,
+      "faststart_moov_first": true,
+      "loudness_-14_LUFS_±1": true,
+      "true_peak_<=-1dBFS": true
+    },
+    "facts": {
+      "width": 1080,
+      "height": 1920,
+      "codec": "h264",
+      "profile": "High",
+      "pix_fmt": "yuv420p",
+      "fps": 30.0,
+      "duration_s": 32.9,
+      "audio_codec": "aac",
+      "audio_rate": "48000",
+      "size_mb": 2.17,
+      "integrated_lufs": -14.0,
+      "true_peak_dbfs": -1.5
+    },
+    "engine": "elevenlabs",
+    "alignment": "faster-whisper",
+    "theme": "light",
+    "tempo": 1.0,
+    "timeline": {
+      "visual_events": 17,
+      "inserted_ticks": 6,
+      "max_visual_gap_s": 2.603,
+      "beat_seconds": [
+        4.66,
+        1.079,
+        5.147,
+        5.34,
+        4.415,
+        4.691,
+        1.447,
+        1.314,
+        4.777
+      ],
+      "spoken_beat_seconds": [
+        4.47,
+        0.94,
+        5.01,
+        5.2,
+        4.28,
+        4.55,
+        1.31,
+        1.17,
+        3.97
+      ],
+      "spoken_beats_over_4s": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "render_seconds": 56.4,
+    "path": "/app/out/2026-12-24_fee-1pct-vs-005/reel.mp4"
+  },
+  "publish": {
+    "mode": "dry_run",
+    "video": "out/2026-12-24_fee-1pct-vs-005/reel.mp4",
+    "at": "2026-12-24T17:32:56.674139+00:00",
+    "status": "dry_run",
+    "would_upload": {
+      "bucket": "<R2_BUCKET>",
+      "key": "reels/2026-12-24_fee-1pct-vs-005.mp4"
+    },
+    "would_request": [
+      {
+        "POST": "/{IG_USER_ID}/media",
+        "media_type": "REELS",
+        "video_url": "<R2 url for reels/2026-12-24_fee-1pct-vs-005.mp4>",
+        "caption_chars": 489,
+        "share_to_feed": true
+      },
+      {
+        "GET": "/{container_id}?fields=status_code,status",
+        "until": "FINISHED"
+      },
+      {
+        "POST": "/{IG_USER_ID}/media_publish",
+        "creation_id": "{container_id}"
+      }
+    ],
+    "live_blockers": [
+      "offer SHEET: product url is still a placeholder"
+    ]
+  }
+}

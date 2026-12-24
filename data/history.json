@@ -89,5 +89,18 @@
     "status": "dry_run",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2026-12-24",
+    "run_id": "2026-12-24_fee-1pct-vs-005",
+    "topic_id": "fee-1pct-vs-005",
+    "model": "fee_drag",
+    "offer": "SHEET",
+    "hook": "A 1% fee costs you $121,482.",
+    "formula": "cm:hidden cost",
+    "mode": "dry_run",
+    "status": "dry_run",
+    "media_id": null,
+    "permalink": null
   }
 ]

@@ -1,0 +1,10 @@
+17:32:00 [run] 2026-12-24_fee-1pct-vs-005  publish=dry_run  voice=elevenlabs
+17:32:00 [script] source=builtin hook 100.0 (cm:hidden cost) "A 1% fee costs you $121,482."; spoken 81 words ~34.5s; detect PASS; caption READY; numbers traced True
+17:32:10 [voice] ElevenLabs take at speed 1.10: 32.3s
+17:32:10 [render] voice: elevenlabs, 32.27s speech, 32.87s video
+17:32:12 [render] word timing: faster-whisper
+17:32:12 [render] timeline: 9 beats, 17 visual events, max gap 2.603s
+17:32:12 [render] note: spoken beats [0, 2, 3, 4, 5] run over 4s with the elevenlabs voice (script estimate passed beats.py; visuals still change every <= 3s)
+17:32:56 [render] verify: PASS {"width": 1080, "height": 1920, "codec": "h264", "profile": "High", "pix_fmt": "yuv420p", "fps": 30.0, "duration_s": 32.9, "audio_codec": "aac", "audio_rate": "48000", "size_mb": 2.17, "integrated_lufs": -14.0, "true_peak_dbfs": -1.5}
+17:32:56 [publish] dry run: nothing uploaded or posted (1 live blockers noted)
+17:32:56 [run] done status=0 record=data/runs/2026-12-24_fee-1pct-vs-005.json
