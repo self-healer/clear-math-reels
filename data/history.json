@@ -102,5 +102,18 @@
     "status": "dry_run",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2026-12-25",
+    "run_id": "2026-12-25_match-vs-card-apr",
+    "topic_id": "match-vs-card-apr",
+    "model": "match_vs_debt",
+    "offer": "SHEET",
+    "hook": "Paying your 22% card first costs you $2,653.",
+    "formula": "cm:hidden cost",
+    "mode": "dry_run",
+    "status": "dry_run",
+    "media_id": null,
+    "permalink": null
   }
 ]

@@ -1,0 +1,11 @@
+17:29:48 [run] 2026-12-25_match-vs-card-apr  publish=dry_run  voice=elevenlabs
+17:29:48 [script] source=builtin hook 100.0 (cm:hidden cost) "Paying your 22% card first costs you $2,653."; spoken 84 words ~35.7s; detect PASS; caption READY; numbers traced True
+17:29:58 [voice] ElevenLabs take at speed 1.10: 34.7s
+17:29:58 [voice] 34.7s -> tempo x1.016
+17:29:58 [render] voice: elevenlabs, 34.2s speech, 34.8s video
+17:30:01 [render] word timing: faster-whisper
+17:30:01 [render] timeline: 10 beats, 19 visual events, max gap 2.912s
+17:30:01 [render] note: spoken beats [0, 2, 4, 8, 9] run over 4s with the elevenlabs voice (script estimate passed beats.py; visuals still change every <= 3s)
+17:30:44 [render] verify: PASS {"width": 1080, "height": 1920, "codec": "h264", "profile": "High", "pix_fmt": "yuv420p", "fps": 30.0, "duration_s": 34.8, "audio_codec": "aac", "audio_rate": "48000", "size_mb": 2.27, "integrated_lufs": -14.0, "true_peak_dbfs": -1.4}
+17:30:45 [publish] dry run: nothing uploaded or posted (1 live blockers noted)
+17:30:45 [run] done status=0 record=data/runs/2026-12-25_match-vs-card-apr.json
