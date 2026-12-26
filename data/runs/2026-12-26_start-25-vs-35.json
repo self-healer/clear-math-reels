@@ -1,0 +1,501 @@
+{
+  "run_id": "2026-12-26_start-25-vs-35",
+  "date": "2026-12-26",
+  "topic": {
+    "id": "start-25-vs-35",
+    "title": "$300/month starting at 25 vs. 35",
+    "model": "compound_start_age",
+    "params": {
+      "monthly_a": 300,
+      "monthly_b": 300,
+      "age_a": 25,
+      "age_b": 35,
+      "end_age": 65,
+      "rate": 0.07
+    },
+    "offer": "SHEET",
+    "audience": "young_pro",
+    "hashtags": [
+      "#compoundinterest",
+      "#investing101",
+      "#personalfinance",
+      "#moneytips"
+    ],
+    "keywords": [
+      "compound interest",
+      "start investing early"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "start-25-vs-35",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "Waiting from 25 to 35 costs you $421,453.",
+      "score": 100.0,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 100.0,
+        "STAKES": 100.0,
+        "FRONTLOAD": 100.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "cm:hidden cost",
+      "passes": true,
+      "template": "Waiting from {{age_a}} to {{age_b}} costs you {{gap}}.",
+      "rank_score": 100.0
+    },
+    "hooks_scored": [
+      {
+        "hook": "Waiting from 25 to 35 costs you $421,453.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "Waiting from {{age_a}} to {{age_b}} costs you {{gap}}.",
+        "rank_score": 100.0
+      },
+      {
+        "hook": "Waiting 10 years costs you $421,453. Here's why.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "Waiting {{wait}} years costs you {{gap}}. Here's why.",
+        "rank_score": 100.0
+      },
+      {
+        "hook": "Waiting? $300 at 35 loses to $300 at 25.",
+        "score": 62.6,
+        "verdict": "OK",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 35.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": false,
+        "template": "Waiting? {{monthly_b}} at {{age_b}} loses to {{monthly_a}} at {{age_a}}.",
+        "rank_score": 62.6
+      },
+      {
+        "hook": "Your 10-year wait costs $421,453 by 65.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "Your {{wait}}-year wait costs {{gap}} by {{end_age}}.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "Don't wait until 35. Waiting costs $421,453.",
+        "score": 94.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 90.0
+        },
+        "formula": "Negative Command",
+        "passes": true,
+        "template": "Don't wait until {{age_b}}. Waiting costs {{gap}}.",
+        "rank_score": 94.8
+      }
+    ],
+    "beats": [
+      {
+        "text": "Waiting from 25 to 35 costs you $421,453.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the math.",
+        "scene": "sheet",
+        "reveal": 1
+      },
+      {
+        "text": "Put $300 away every month from age 25, then never stop.",
+        "scene": "sheet",
+        "reveal": 3
+      },
+      {
+        "text": "By 65: $787,444.",
+        "scene": "line",
+        "reveal": 1
+      },
+      {
+        "text": "Now start later.",
+        "scene": "sheet",
+        "reveal": 4
+      },
+      {
+        "text": "Same $300 a month, but this time you begin at 35.",
+        "scene": "sheet",
+        "reveal": 6
+      },
+      {
+        "text": "That's only $365,991.",
+        "scene": "line",
+        "reveal": 2
+      },
+      {
+        "text": "Time beats effort.",
+        "scene": "sheet",
+        "reveal": 8
+      },
+      {
+        "text": "Comment SHEET and see exactly what waiting costs you in dollars.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "Waiting from 25 to 35 costs you $421,453.\nHere's the math.\nPut $300 away every month from age 25, then never stop.\nBy 65: $787,444.\nNow start later.\nSame $300 a month, but this time you begin at 35.\nThat's only $365,991.\nTime beats effort.\nComment SHEET and see exactly what waiting costs you in dollars.",
+    "caption": "Waiting from 25 to 35 costs you $421,453.\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: Example 7% annual return, compounded monthly; not a prediction; $300/mo from age 25 vs $300/mo from age 35, both to age 65; Before taxes, fees and inflation.\nEducational math, not financial advice. Your numbers will differ.\n\nComment SHEET and I'll DM you the calculator.\n\n#compoundinterest #investing101 #personalfinance #moneytips\n",
+    "gates": {
+      "hook": {
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "cm:hidden cost",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 20.36,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.91,
+            "words": 8,
+            "text": "Waiting from 25 to 35 costs you $421,453.",
+            "concrete": 4,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.91,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the math.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 4.0,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Put $300 away every month from age 25, then never stop.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 8.0,
+            "dur": 1.09,
+            "words": 3,
+            "text": "By 65: $787,444.",
+            "concrete": 3,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 9.09,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Now start later.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 10.18,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Same $300 a month, but this time you begin at 35.",
+            "concrete": 2,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 14.18,
+            "dur": 1.09,
+            "words": 3,
+            "text": "That's only $365,991.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 15.27,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Time beats effort.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 16.36,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Comment SHEET and see exactly what waiting costs you in dollars.",
+            "concrete": 0,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Loops: the last beat repeats \"costs, waiting\" from the hook. Second watches are free reach.",
+          "9.6s under target. Either add 26 words or shoot it short. Short is usually right."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 87.8,
+        "checks": {
+          "BURSTINESS": {
+            "score": 78.2,
+            "detail": "variation 0.60 across 9 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "13 concrete markers, 28.3 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 92.6,
+            "detail": "4.3 contractions, 6.5 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "spoken": {
+        "ok": true,
+        "problems": [],
+        "spoken_words": 81,
+        "est_seconds": 34.5,
+        "per_beat_words": [
+          15,
+          3,
+          13,
+          10,
+          3,
+          13,
+          10,
+          3,
+          11
+        ],
+        "per_beat_est_seconds": [
+          6.4,
+          1.3,
+          5.5,
+          4.3,
+          1.3,
+          5.5,
+          4.3,
+          1.3,
+          4.7
+        ]
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "READY",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "521 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "41 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "4 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "4 tag(s): #compoundinterest #investing101 #personalfinance #moneytips"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "PASS",
+            "detail": "tags are below the fold"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 41
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "monthly_a": {
+        "value": 300.0,
+        "display": "$300",
+        "label": "Monthly from 25",
+        "formula": ""
+      },
+      "monthly_b": {
+        "value": 300.0,
+        "display": "$300",
+        "label": "Monthly from 35",
+        "formula": ""
+      },
+      "age_a": {
+        "value": 25.0,
+        "display": "25",
+        "label": "Early start age",
+        "formula": ""
+      },
+      "age_b": {
+        "value": 35.0,
+        "display": "35",
+        "label": "Late start age",
+        "formula": ""
+      },
+      "end_age": {
+        "value": 65.0,
+        "display": "65",
+        "label": "Ends at age",
+        "formula": ""
+      },
+      "rate": {
+        "value": 0.07,
+        "display": "7%",
+        "label": "Example annual return",
+        "formula": ""
+      },
+      "contrib_a": {
+        "value": 144000.0,
+        "display": "$144,000",
+        "label": "Put in (from 25)",
+        "formula": "={monthly_a}*12*({end_age}-{age_a})"
+      },
+      "contrib_b": {
+        "value": 108000.0,
+        "display": "$108,000",
+        "label": "Put in (from 35)",
+        "formula": "={monthly_b}*12*({end_age}-{age_b})"
+      },
+      "fv_a": {
+        "value": 787444.0195000091,
+        "display": "$787,444",
+        "label": "Balance at 65 (from 25)",
+        "formula": "=FV({rate}/12,({end_age}-{age_a})*12,-{monthly_a})"
+      },
+      "fv_b": {
+        "value": 365991.2987327834,
+        "display": "$365,991",
+        "label": "Balance at 65 (from 35)",
+        "formula": "=FV({rate}/12,({end_age}-{age_b})*12,-{monthly_b})"
+      },
+      "gap": {
+        "value": 421452.7207672257,
+        "display": "$421,453",
+        "label": "Difference",
+        "formula": "={fv_a}-{fv_b}"
+      },
+      "growth_a": {
+        "value": 643444.0195000091,
+        "display": "$643,444",
+        "label": "Growth (from 25)",
+        "formula": "={fv_a}-{contrib_a}"
+      },
+      "wait": {
+        "value": 10.0,
+        "display": "10",
+        "label": "Years waited",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "Example 7% annual return, compounded monthly; not a prediction",
+      "$300/mo from age 25 vs $300/mo from age 35, both to age 65",
+      "Before taxes, fees and inflation"
+    ]
+  },
+  "error": "RuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 18 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"6217a1cff2476a0ea4b8178e741476ea\"}}",
+  "traceback": "Traceback (most recent call last):\n  File \"/app/src/pipeline.py\", line 112, in run\n    rep = renderer.render(pkg, result, topic, out_dir, dry_run=render_dry, theme=theme, log=log)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/render.py\", line 57, in render\n    voice = speech.build_voice(pkg.beats, voice_wav, engine, log=log)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 214, in build_voice\n    audio, spans = synthesize(beats, engine, speed=speed)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 160, in synthesize\n    clips.append(elevenlabs_beat(b[\"text\"], prev_t, next_t, speed))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 149, in elevenlabs_beat\n    raise RuntimeError(f\"ElevenLabs {r.status_code}: {r.text[:300]}\")\nRuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 18 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"6217a1cff2476a0ea4b8178e741476ea\"}}\n"
+}

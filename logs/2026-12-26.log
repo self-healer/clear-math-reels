@@ -1,0 +1,4 @@
+17:23:44 [run] 2026-12-26_start-25-vs-35  publish=dry_run  voice=elevenlabs
+17:23:44 [script] source=builtin hook 100.0 (cm:hidden cost) "Waiting from 25 to 35 costs you $421,453."; spoken 81 words ~34.5s; detect PASS; caption READY; numbers traced True
+17:23:44 [run] FAILED: RuntimeError: ElevenLabs 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 148511. You have 11 credits remaining, while 18 credits are required for this request.","status":"quota_exceeded","request_id":"6217a1cff2476a0ea4b8178e741476ea"}}
+17:23:44 [run] done status=1 record=data/runs/2026-12-26_start-25-vs-35.json

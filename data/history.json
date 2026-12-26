@@ -115,5 +115,18 @@
     "status": "dry_run",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2026-12-26",
+    "run_id": "2026-12-26_start-25-vs-35",
+    "topic_id": "start-25-vs-35",
+    "model": "compound_start_age",
+    "offer": "SHEET",
+    "hook": "Waiting from 25 to 35 costs you $421,453.",
+    "formula": "cm:hidden cost",
+    "mode": "dry_run",
+    "status": "failed",
+    "media_id": null,
+    "permalink": null
   }
 ]
