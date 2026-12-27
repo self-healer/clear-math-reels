@@ -1,0 +1,4 @@
+17:23:53 [run] 2026-12-27_biweekly-350k  publish=dry_run  voice=elevenlabs
+17:23:53 [script] source=builtin hook 100.0 (Negative Command) "Stop paying monthly. Biweekly saves you $101,799."; spoken 64 words ~27.2s; detect PASS; caption READY; numbers traced True
+17:23:53 [run] FAILED: RuntimeError: ElevenLabs 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 148511. You have 11 credits remaining, while 22 credits are required for this request.","status":"quota_exceeded","request_id":"f88c0c1aa63044baa8c6ae6102d335ae"}}
+17:23:53 [run] done status=1 record=data/runs/2026-12-27_biweekly-350k.json

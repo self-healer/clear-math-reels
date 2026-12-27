@@ -1,0 +1,492 @@
+{
+  "run_id": "2026-12-27_biweekly-350k",
+  "date": "2026-12-27",
+  "topic": {
+    "id": "biweekly-350k",
+    "title": "Biweekly mortgage payments on a $350K loan: what actually changes",
+    "model": "biweekly",
+    "params": {
+      "loan": 350000,
+      "rate": 0.065,
+      "years": 30
+    },
+    "offer": "HOUSE",
+    "audience": "homebuyer",
+    "hashtags": [
+      "#mortgage",
+      "#firsttimehomebuyer",
+      "#homebuying",
+      "#personalfinance"
+    ],
+    "keywords": [
+      "biweekly mortgage",
+      "pay off mortgage early"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "biweekly-350k",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "Stop paying monthly. Biweekly saves you $101,799.",
+      "score": 100.0,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 100.0,
+        "STAKES": 100.0,
+        "FRONTLOAD": 100.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "Negative Command",
+      "passes": true,
+      "template": "Stop paying monthly. Biweekly saves you {{int_saved}}.",
+      "rank_score": 100.0
+    },
+    "hooks_scored": [
+      {
+        "hook": "Paying every two weeks saves you $101,799.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden gain",
+        "passes": true,
+        "template": "Paying every two weeks saves you {{int_saved}}.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "Your mortgage ends 70 months early. Same budget.",
+        "score": 54.8,
+        "verdict": "OK",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 20.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": false,
+        "template": "Your mortgage ends {{months_saved}} months early. Same budget.",
+        "rank_score": 54.8
+      },
+      {
+        "hook": "$1,106 every two weeks beats your $2,212 monthly.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:number lead",
+        "passes": true,
+        "template": "{{half}} every two weeks beats your {{pay}} monthly.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "One extra payment a year saves you $101,799.",
+        "score": 62.2,
+        "verdict": "OK",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 75,
+          "STAKES": 70.0,
+          "FRONTLOAD": 40.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden gain",
+        "passes": false,
+        "template": "One extra payment a year saves you {{int_saved}}.",
+        "rank_score": 62.2
+      },
+      {
+        "hook": "Stop paying monthly. Biweekly saves you $101,799.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "Negative Command",
+        "passes": true,
+        "template": "Stop paying monthly. Biweekly saves you {{int_saved}}.",
+        "rank_score": 100.0
+      }
+    ],
+    "beats": [
+      {
+        "text": "Stop paying monthly. Biweekly saves you $101,799.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the math.",
+        "scene": "sheet",
+        "reveal": 3
+      },
+      {
+        "text": "Instead of one monthly payment, pay half every two weeks.",
+        "scene": "sheet",
+        "reveal": 4
+      },
+      {
+        "text": "Here's the trick.",
+        "scene": "sheet",
+        "reveal": 4
+      },
+      {
+        "text": "A year has 26 of those, so 13 full payments.",
+        "scene": "sheet",
+        "reveal": 5
+      },
+      {
+        "text": "One bonus payment.",
+        "scene": "line",
+        "reveal": 1
+      },
+      {
+        "text": "You finish 70 months early, on the same budget.",
+        "scene": "line",
+        "reveal": 2
+      },
+      {
+        "text": "Confirm principal application.",
+        "scene": "sheet",
+        "reveal": 7
+      },
+      {
+        "text": "Comment HOUSE and see what two weeks saves you.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "Stop paying monthly. Biweekly saves you $101,799.\nHere's the math.\nInstead of one monthly payment, pay half every two weeks.\nHere's the trick.\nA year has 26 of those, so 13 full payments.\nOne bonus payment.\nYou finish 70 months early, on the same budget.\nConfirm principal application.\nComment HOUSE and see what two weeks saves you.",
+    "caption": "Stop paying monthly. Biweekly saves you $101,799.\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: $350,000 loan, example 6.5% 30-year fixed; Biweekly = 26 half-payments, applied to principal; lender fees and timing ignored.\nEducational math, not financial advice. Your numbers will differ.\n\nComment HOUSE and I'll DM you the house workbook.\n\n#mortgage #firsttimehomebuyer #homebuying #personalfinance\n",
+    "gates": {
+      "hook": {
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "Negative Command",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 20.73,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.55,
+            "words": 7,
+            "text": "Stop paying monthly. Biweekly saves you $101,799.",
+            "concrete": 3,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.55,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the math.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 3.64,
+            "dur": 3.64,
+            "words": 10,
+            "text": "Instead of one monthly payment, pay half every two weeks.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 7.27,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the trick.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 8.36,
+            "dur": 3.64,
+            "words": 10,
+            "text": "A year has 26 of those, so 13 full payments.",
+            "concrete": 2,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 12.0,
+            "dur": 1.09,
+            "words": 3,
+            "text": "One bonus payment.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 13.09,
+            "dur": 3.27,
+            "words": 9,
+            "text": "You finish 70 months early, on the same budget.",
+            "concrete": 1,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 16.36,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Confirm principal application.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 17.45,
+            "dur": 3.27,
+            "words": 9,
+            "text": "Comment HOUSE and see what two weeks saves you.",
+            "concrete": 0,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Beats 2-4 have nothing concrete in them. Put a number, a name or a price in one of them.",
+          "Loops: the last beat repeats \"saves\" from the hook. Second watches are free reach.",
+          "9.3s under target. Either add 25 words or shoot it short. Short is usually right."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 82.3,
+        "checks": {
+          "BURSTINESS": {
+            "score": 68.6,
+            "detail": "variation 0.55 across 10 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "5 concrete markers, 9.4 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 88.3,
+            "detail": "3.8 contractions, 5.7 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "spoken": {
+        "ok": true,
+        "problems": [],
+        "spoken_words": 64,
+        "est_seconds": 27.2,
+        "per_beat_words": [
+          14,
+          3,
+          10,
+          3,
+          10,
+          3,
+          9,
+          3,
+          9
+        ],
+        "per_beat_est_seconds": [
+          6.0,
+          1.3,
+          4.3,
+          1.3,
+          4.3,
+          1.3,
+          3.8,
+          1.3,
+          3.8
+        ]
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "READY",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "500 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "49 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "3 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "4 tag(s): #mortgage #firsttimehomebuyer #homebuying #personalfinance"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "PASS",
+            "detail": "tags are below the fold"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 49
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "loan": {
+        "value": 350000.0,
+        "display": "$350,000",
+        "label": "Loan",
+        "formula": ""
+      },
+      "rate": {
+        "value": 0.065,
+        "display": "6.5%",
+        "label": "Example rate",
+        "formula": ""
+      },
+      "years": {
+        "value": 30.0,
+        "display": "30",
+        "label": "Term",
+        "formula": ""
+      },
+      "pay": {
+        "value": 2212.2380822253785,
+        "display": "$2,212",
+        "label": "Monthly payment",
+        "formula": "=PMT({rate}/12,{years}*12,-{loan})"
+      },
+      "half": {
+        "value": 1106.1190411126893,
+        "display": "$1,106",
+        "label": "Every-two-weeks payment",
+        "formula": "={pay}/2"
+      },
+      "payments": {
+        "value": 26.0,
+        "display": "26",
+        "label": "Half-payments per year",
+        "formula": ""
+      },
+      "halves": {
+        "value": 24.0,
+        "display": "24",
+        "label": "Half-payments if paid twice a month",
+        "formula": ""
+      },
+      "full": {
+        "value": 13.0,
+        "display": "13",
+        "label": "Full payments per year",
+        "formula": ""
+      },
+      "extra_y": {
+        "value": 2212.2380822253785,
+        "display": "$2,212",
+        "label": "Extra paid per year",
+        "formula": ""
+      },
+      "months_saved": {
+        "value": 70.0,
+        "display": "70",
+        "label": "Months cut",
+        "formula": ""
+      },
+      "years_bw": {
+        "value": 24.166666666666668,
+        "display": "24",
+        "label": "Paid off in (years)",
+        "formula": ""
+      },
+      "int_saved": {
+        "value": 101799.00132458901,
+        "display": "$101,799",
+        "label": "Interest saved",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "$350,000 loan, example 6.5% 30-year fixed",
+      "Biweekly = 26 half-payments, applied to principal; lender fees and timing ignored"
+    ]
+  },
+  "error": "RuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 22 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"f88c0c1aa63044baa8c6ae6102d335ae\"}}",
+  "traceback": "Traceback (most recent call last):\n  File \"/app/src/pipeline.py\", line 112, in run\n    rep = renderer.render(pkg, result, topic, out_dir, dry_run=render_dry, theme=theme, log=log)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/render.py\", line 57, in render\n    voice = speech.build_voice(pkg.beats, voice_wav, engine, log=log)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 214, in build_voice\n    audio, spans = synthesize(beats, engine, speed=speed)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 160, in synthesize\n    clips.append(elevenlabs_beat(b[\"text\"], prev_t, next_t, speed))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 149, in elevenlabs_beat\n    raise RuntimeError(f\"ElevenLabs {r.status_code}: {r.text[:300]}\")\nRuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 22 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"f88c0c1aa63044baa8c6ae6102d335ae\"}}\n"
+}

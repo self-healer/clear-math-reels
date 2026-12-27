@@ -128,5 +128,18 @@
     "status": "failed",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2026-12-27",
+    "run_id": "2026-12-27_biweekly-350k",
+    "topic_id": "biweekly-350k",
+    "model": "biweekly",
+    "offer": "HOUSE",
+    "hook": "Stop paying monthly. Biweekly saves you $101,799.",
+    "formula": "Negative Command",
+    "mode": "dry_run",
+    "status": "failed",
+    "media_id": null,
+    "permalink": null
   }
 ]
