@@ -1,0 +1,488 @@
+{
+  "run_id": "2026-12-28_emergency-fund-6mo",
+  "date": "2026-12-28",
+  "topic": {
+    "id": "emergency-fund-6mo",
+    "title": "Building a 6-month emergency fund on $3,800/month of essentials",
+    "model": "emergency_fund",
+    "params": {
+      "monthly_expenses": 3800,
+      "months": 6,
+      "monthly_save": 600,
+      "start": 2500,
+      "rate": 0.04
+    },
+    "offer": "BUDGET",
+    "audience": "young_pro",
+    "hashtags": [
+      "#emergencyfund",
+      "#budgeting",
+      "#savingmoney",
+      "#personalfinance"
+    ],
+    "keywords": [
+      "emergency fund",
+      "how much to save"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "emergency-fund-6mo",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "Stop guessing your emergency fund. It's $22,800.",
+      "score": 87.0,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 75,
+        "STAKES": 100.0,
+        "FRONTLOAD": 100.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "Negative Command",
+      "passes": true,
+      "template": "Stop guessing your emergency fund. It's {{target}}.",
+      "rank_score": 87.0
+    },
+    "hooks_scored": [
+      {
+        "hook": "Your 6-month emergency fund is $22,800.",
+        "score": 80.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Your {{months_t}}-month emergency fund is {{target}}.",
+        "rank_score": 80.8
+      },
+      {
+        "hook": "$22,800: your emergency fund. Month 32 gets there.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:number lead",
+        "passes": true,
+        "template": "{{target}}: your emergency fund. Month {{months}} gets there.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "Your $600 a month builds $22,800 by month 32.",
+        "score": 80.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Your {{save}} a month builds {{target}} by month {{months}}.",
+        "rank_score": 80.8
+      },
+      {
+        "hook": "Stop guessing your emergency fund. It's $22,800.",
+        "score": 87.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 75,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "Negative Command",
+        "passes": true,
+        "template": "Stop guessing your emergency fund. It's {{target}}.",
+        "rank_score": 87.0
+      },
+      {
+        "hook": "Your safety net: 6 months, $22,800, month 32.",
+        "score": 80.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Your safety net: {{months_t}} months, {{target}}, month {{months}}.",
+        "rank_score": 80.8
+      }
+    ],
+    "beats": [
+      {
+        "text": "Stop guessing your emergency fund. It's $22,800.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the timeline.",
+        "scene": "sheet",
+        "reveal": 1
+      },
+      {
+        "text": "Count essentials only, like rent and groceries: about $3,800 a month.",
+        "scene": "sheet",
+        "reveal": 3
+      },
+      {
+        "text": "Subtract current savings.",
+        "scene": "sheet",
+        "reveal": 5
+      },
+      {
+        "text": "Then set an automatic transfer of $600 every month into savings.",
+        "scene": "sheet",
+        "reveal": 6
+      },
+      {
+        "text": "Funded: month 32.",
+        "scene": "line",
+        "reveal": 1
+      },
+      {
+        "text": "Interest helps slightly.",
+        "scene": "sheet",
+        "reveal": 7
+      },
+      {
+        "text": "Your deposits do nearly all the work, so start small anyway.",
+        "scene": "sheet",
+        "reveal": 8
+      },
+      {
+        "text": "Comment BUDGET and plan your own emergency fund, month by month.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "Stop guessing your emergency fund. It's $22,800.\nHere's the timeline.\nCount essentials only, like rent and groceries: about $3,800 a month.\nSubtract current savings.\nThen set an automatic transfer of $600 every month into savings.\nFunded: month 32.\nInterest helps slightly.\nYour deposits do nearly all the work, so start small anyway.\nComment BUDGET and plan your own emergency fund, month by month.",
+    "caption": "Stop guessing your emergency fund. It's $22,800. #ad\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: $3,800/mo essential expenses, 6-month target, $2,500 already saved; $600/mo saved at an example 4% APY.\nEducational math, not financial advice. Your numbers will differ.\n\nComment BUDGET and I'll DM you the budget sheet.\nThe DM includes a referral link to budgeting app. I may earn a commission at no cost to you.\n\n#emergencyfund #budgeting #savingmoney #personalfinance\n",
+    "gates": {
+      "hook": {
+        "score": 87.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "Negative Command",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 22.91,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.55,
+            "words": 7,
+            "text": "Stop guessing your emergency fund. It's $22,800.",
+            "concrete": 2,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.55,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the timeline.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 3.64,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Count essentials only, like rent and groceries: about $3,800 a month.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 7.64,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Subtract current savings.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 8.73,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Then set an automatic transfer of $600 every month into savings.",
+            "concrete": 1,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 12.73,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Funded: month 32.",
+            "concrete": 1,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 13.82,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Interest helps slightly.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 14.91,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Your deposits do nearly all the work, so start small anyway.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 18.91,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Comment BUDGET and plan your own emergency fund, month by month.",
+            "concrete": 0,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Beats 7-9 have nothing concrete in them. Put a number, a name or a price in one of them.",
+          "Loops: the last beat repeats \"emergency, fund\" from the hook. Second watches are free reach.",
+          "7.1s under target. Either add 19 words or shoot it short. Short is usually right."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 83.5,
+        "checks": {
+          "BURSTINESS": {
+            "score": 71.7,
+            "detail": "variation 0.56 across 9 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "6 concrete markers, 10.2 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 85.4,
+            "detail": "3.4 contractions, 5.1 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "spoken": {
+        "ok": true,
+        "problems": [],
+        "spoken_words": 73,
+        "est_seconds": 31.1,
+        "per_beat_words": [
+          11,
+          3,
+          15,
+          3,
+          13,
+          3,
+          3,
+          11,
+          11
+        ],
+        "per_beat_est_seconds": [
+          4.7,
+          1.3,
+          6.4,
+          1.3,
+          5.5,
+          1.3,
+          1.3,
+          4.7,
+          4.7
+        ]
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "REVIEW",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "570 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "52 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "2 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "5 tag(s): #ad #emergencyfund #budgeting #savingmoney #personalfinance"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "WARN",
+            "detail": "a hashtag is inside the visible window, spending feed space on a label"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 52
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "exp": {
+        "value": 3800.0,
+        "display": "$3,800",
+        "label": "Monthly essentials",
+        "formula": ""
+      },
+      "months_t": {
+        "value": 6.0,
+        "display": "6",
+        "label": "Months covered",
+        "formula": ""
+      },
+      "target": {
+        "value": 22800.0,
+        "display": "$22,800",
+        "label": "Target",
+        "formula": "={exp}*{months_t}"
+      },
+      "start": {
+        "value": 2500.0,
+        "display": "$2,500",
+        "label": "Already saved",
+        "formula": ""
+      },
+      "gap": {
+        "value": 20300.0,
+        "display": "$20,300",
+        "label": "Still needed",
+        "formula": "={target}-{start}"
+      },
+      "save": {
+        "value": 600.0,
+        "display": "$600",
+        "label": "Saved monthly",
+        "formula": ""
+      },
+      "rate": {
+        "value": 0.04,
+        "display": "4%",
+        "label": "Example savings rate",
+        "formula": ""
+      },
+      "months": {
+        "value": 32.0,
+        "display": "32",
+        "label": "Months to target",
+        "formula": ""
+      },
+      "one_month": {
+        "value": 3800.0,
+        "display": "$3,800",
+        "label": "One month",
+        "formula": ""
+      },
+      "half": {
+        "value": 11400.0,
+        "display": "$11,400",
+        "label": "Halfway",
+        "formula": ""
+      },
+      "m_half": {
+        "value": 15.0,
+        "display": "15",
+        "label": "Months to halfway",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "$3,800/mo essential expenses, 6-month target, $2,500 already saved",
+      "$600/mo saved at an example 4% APY"
+    ]
+  },
+  "error": "RuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 21 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"94db08295193737c3c321f8e02defc24\"}}",
+  "traceback": "Traceback (most recent call last):\n  File \"/app/src/pipeline.py\", line 112, in run\n    rep = renderer.render(pkg, result, topic, out_dir, dry_run=render_dry, theme=theme, log=log)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/render.py\", line 57, in render\n    voice = speech.build_voice(pkg.beats, voice_wav, engine, log=log)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 214, in build_voice\n    audio, spans = synthesize(beats, engine, speed=speed)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 160, in synthesize\n    clips.append(elevenlabs_beat(b[\"text\"], prev_t, next_t, speed))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 149, in elevenlabs_beat\n    raise RuntimeError(f\"ElevenLabs {r.status_code}: {r.text[:300]}\")\nRuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 21 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"94db08295193737c3c321f8e02defc24\"}}\n"
+}

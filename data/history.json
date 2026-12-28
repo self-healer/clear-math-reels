@@ -141,5 +141,18 @@
     "status": "failed",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2026-12-28",
+    "run_id": "2026-12-28_emergency-fund-6mo",
+    "topic_id": "emergency-fund-6mo",
+    "model": "emergency_fund",
+    "offer": "BUDGET",
+    "hook": "Stop guessing your emergency fund. It's $22,800.",
+    "formula": "Negative Command",
+    "mode": "dry_run",
+    "status": "failed",
+    "media_id": null,
+    "permalink": null
   }
 ]

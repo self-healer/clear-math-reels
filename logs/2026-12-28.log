@@ -1,0 +1,4 @@
+17:38:37 [run] 2026-12-28_emergency-fund-6mo  publish=dry_run  voice=elevenlabs
+17:38:37 [script] source=builtin hook 87.0 (Negative Command) "Stop guessing your emergency fund. It's $22,800."; spoken 73 words ~31.1s; detect PASS; caption REVIEW; numbers traced True
+17:38:37 [run] FAILED: RuntimeError: ElevenLabs 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 148511. You have 11 credits remaining, while 21 credits are required for this request.","status":"quota_exceeded","request_id":"94db08295193737c3c321f8e02defc24"}}
+17:38:37 [run] done status=1 record=data/runs/2026-12-28_emergency-fund-6mo.json
