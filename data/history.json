@@ -154,5 +154,18 @@
     "status": "failed",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2026-12-29",
+    "run_id": "2026-12-29_w2-vs-1099-90k",
+    "topic_id": "w2-vs-1099-90k",
+    "model": "w2_vs_1099",
+    "offer": "TAX",
+    "hook": "Your $90,000 1099 costs $4,433 more tax.",
+    "formula": "cm:hidden cost",
+    "mode": "dry_run",
+    "status": "failed",
+    "media_id": null,
+    "permalink": null
   }
 ]

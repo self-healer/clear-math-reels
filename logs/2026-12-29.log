@@ -1,0 +1,4 @@
+17:37:37 [run] 2026-12-29_w2-vs-1099-90k  publish=dry_run  voice=elevenlabs
+17:37:37 [script] source=builtin hook 84.4 (cm:hidden cost) "Your $90,000 1099 costs $4,433 more tax."; spoken 78 words ~33.2s; detect PASS; caption REVIEW; numbers traced True
+17:37:37 [run] FAILED: RuntimeError: ElevenLabs 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 148511. You have 11 credits remaining, while 22 credits are required for this request.","status":"quota_exceeded","request_id":"2d90a15a56458e5c9e4ec7fd8e57133f"}}
+17:37:37 [run] done status=1 record=data/runs/2026-12-29_w2-vs-1099-90k.json

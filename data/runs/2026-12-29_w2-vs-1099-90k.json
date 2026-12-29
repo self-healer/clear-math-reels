@@ -1,0 +1,490 @@
+{
+  "run_id": "2026-12-29_w2-vs-1099-90k",
+  "date": "2026-12-29",
+  "topic": {
+    "id": "w2-vs-1099-90k",
+    "title": "$90K as a W-2 vs. a 1099: the payroll tax gap",
+    "model": "w2_vs_1099",
+    "params": {
+      "pay": 90000,
+      "marginal_rate": 0.22
+    },
+    "offer": "TAX",
+    "audience": "freelancer",
+    "hashtags": [
+      "#1099",
+      "#selfemploymenttax",
+      "#freelancer",
+      "#w2"
+    ],
+    "keywords": [
+      "self employment tax",
+      "1099 vs w2"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "w2-vs-1099-90k",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "Your $90,000 1099 costs $4,433 more tax.",
+      "score": 84.4,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 100.0,
+        "STAKES": 100.0,
+        "FRONTLOAD": 70.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "cm:hidden cost",
+      "passes": true,
+      "template": "Your {{pay}} 1099 costs {{net_gap}} more tax.",
+      "rank_score": 84.4
+    },
+    "hooks_scored": [
+      {
+        "hook": "Your $90,000 1099 costs $4,433 more tax.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "Your {{pay}} 1099 costs {{net_gap}} more tax.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "Your $90,000 1099 offer is really a pay cut.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "Your {{pay}} 1099 offer is really a pay cut.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "$6,885 W-2 tax versus $12,717 on a 1099.",
+        "score": 66.2,
+        "verdict": "OK",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 35.0
+        },
+        "formula": "Head To Head",
+        "passes": false,
+        "template": "{{w2_fica}} W-2 tax versus {{se}} on a 1099.",
+        "rank_score": 66.2
+      },
+      {
+        "hook": "Don't take a 1099 offer without 4.93% more.",
+        "score": 94.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 90.0
+        },
+        "formula": "Negative Command",
+        "passes": true,
+        "template": "Don't take a 1099 offer without {{rate_bump}} more.",
+        "rank_score": 94.8
+      },
+      {
+        "hook": "$4,433: your tax gap between W-2 and 1099.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:number lead",
+        "passes": true,
+        "template": "{{net_gap}}: your tax gap between W-2 and 1099.",
+        "rank_score": 84.4
+      }
+    ],
+    "beats": [
+      {
+        "text": "Your $90,000 1099 costs $4,433 more tax.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the math.",
+        "scene": "sheet",
+        "reveal": 1
+      },
+      {
+        "text": "As a W-2 employee, your share of payroll tax is $6,885.",
+        "scene": "sheet",
+        "reveal": 3
+      },
+      {
+        "text": "Employers pay half.",
+        "scene": "bars",
+        "reveal": 1
+      },
+      {
+        "text": "On a 1099, you pay both halves yourself, so it's $12,717.",
+        "scene": "bars",
+        "reveal": 2
+      },
+      {
+        "text": "Half's tax deductible.",
+        "scene": "sheet",
+        "reveal": 7
+      },
+      {
+        "text": "Still behind, though.",
+        "scene": "sheet",
+        "reveal": 8
+      },
+      {
+        "text": "Ask 4.93% more.",
+        "scene": "sheet",
+        "reveal": 8
+      },
+      {
+        "text": "Comment TAX before you sign your next 1099 offer.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "Your $90,000 1099 costs $4,433 more tax.\nHere's the math.\nAs a W-2 employee, your share of payroll tax is $6,885.\nEmployers pay half.\nOn a 1099, you pay both halves yourself, so it's $12,717.\nHalf's tax deductible.\nStill behind, though.\nAsk 4.93% more.\nComment TAX before you sign your next 1099 offer.",
+    "caption": "Your $90,000 1099 costs $4,433 more tax. #ad\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: $90,000 of pay as W-2 wages vs 1099 net profit, below the Social Security wage cap; Half-SE deduction valued at an example 22% marginal rate; ignores benefits and QBI.\nEducational math, not financial advice. Your numbers will differ.\n\nComment TAX and I'll DM you the bucket calculator.\nThe DM includes a referral link to accounting software for freelancers. I may earn a commission at no cost to you.\n\n#1099 #selfemploymenttax #freelancer #w2\n",
+    "gates": {
+      "hook": {
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "cm:hidden cost",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 19.64,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.55,
+            "words": 7,
+            "text": "Your $90,000 1099 costs $4,433 more tax.",
+            "concrete": 5,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.55,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the math.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 3.64,
+            "dur": 4.0,
+            "words": 11,
+            "text": "As a W-2 employee, your share of payroll tax is $6,885.",
+            "concrete": 3,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 7.64,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Employers pay half.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 8.73,
+            "dur": 4.0,
+            "words": 11,
+            "text": "On a 1099, you pay both halves yourself, so it's $12,717.",
+            "concrete": 3,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 12.73,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Half's tax deductible.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 13.82,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Still behind, though.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 14.91,
+            "dur": 1.45,
+            "words": 4,
+            "text": "Ask 4.93% more.",
+            "concrete": 1,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 16.36,
+            "dur": 3.27,
+            "words": 9,
+            "text": "Comment TAX before you sign your next 1099 offer.",
+            "concrete": 1,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Loops: the last beat repeats \"1,099, tax\" from the hook. Second watches are free reach.",
+          "10.4s under target. Either add 28 words or shoot it short. Short is usually right."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 84.1,
+        "checks": {
+          "BURSTINESS": {
+            "score": 69.3,
+            "detail": "variation 0.55 across 8 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "13 concrete markers, 28.9 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 100.0,
+            "detail": "6.7 contractions, 11.1 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "spoken": {
+        "ok": true,
+        "problems": [],
+        "spoken_words": 78,
+        "est_seconds": 33.2,
+        "per_beat_words": [
+          15,
+          3,
+          17,
+          3,
+          17,
+          3,
+          3,
+          7,
+          10
+        ],
+        "per_beat_est_seconds": [
+          6.4,
+          1.3,
+          7.2,
+          1.3,
+          7.2,
+          1.3,
+          1.3,
+          3.0,
+          4.3
+        ]
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "REVIEW",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "635 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "44 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "5 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "5 tag(s): #ad #1099 #selfemploymenttax #freelancer #w2"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "WARN",
+            "detail": "a hashtag is inside the visible window, spending feed space on a label"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 44
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "pay": {
+        "value": 90000.0,
+        "display": "$90,000",
+        "label": "Pay",
+        "formula": ""
+      },
+      "w2_rate": {
+        "value": 0.0765,
+        "display": "7.65%",
+        "label": "Employee FICA",
+        "formula": ""
+      },
+      "w2_fica": {
+        "value": 6885.0,
+        "display": "$6,885",
+        "label": "W-2 payroll tax",
+        "formula": "={pay}*{w2_rate}"
+      },
+      "se_rate": {
+        "value": 0.153,
+        "display": "15.3%",
+        "label": "SE tax rate",
+        "formula": ""
+      },
+      "se_base": {
+        "value": 83115.0,
+        "display": "$83,115",
+        "label": "Taxable SE base",
+        "formula": "={pay}*92.35%"
+      },
+      "se": {
+        "value": 12716.595,
+        "display": "$12,717",
+        "label": "1099 SE tax",
+        "formula": "={se_base}*{se_rate}"
+      },
+      "gap": {
+        "value": 5831.594999999999,
+        "display": "$5,832",
+        "label": "Extra payroll tax as 1099",
+        "formula": "={se}-{w2_fica}"
+      },
+      "marginal": {
+        "value": 0.22,
+        "display": "22%",
+        "label": "Example marginal rate",
+        "formula": ""
+      },
+      "deduction": {
+        "value": 1398.82545,
+        "display": "$1,399",
+        "label": "Income tax saved by the half-SE deduction",
+        "formula": ""
+      },
+      "net_gap": {
+        "value": 4432.769549999999,
+        "display": "$4,433",
+        "label": "Net extra cost",
+        "formula": ""
+      },
+      "rate_bump": {
+        "value": 0.04925299499999999,
+        "display": "4.93%",
+        "label": "Raise needed just to break even",
+        "formula": ""
+      },
+      "needed": {
+        "value": 94432.76955,
+        "display": "$94,433",
+        "label": "Equivalent 1099 pay",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "$90,000 of pay as W-2 wages vs 1099 net profit, below the Social Security wage cap",
+      "Half-SE deduction valued at an example 22% marginal rate; ignores benefits and QBI"
+    ]
+  },
+  "error": "RuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 22 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"2d90a15a56458e5c9e4ec7fd8e57133f\"}}",
+  "traceback": "Traceback (most recent call last):\n  File \"/app/src/pipeline.py\", line 112, in run\n    rep = renderer.render(pkg, result, topic, out_dir, dry_run=render_dry, theme=theme, log=log)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/render.py\", line 57, in render\n    voice = speech.build_voice(pkg.beats, voice_wav, engine, log=log)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 214, in build_voice\n    audio, spans = synthesize(beats, engine, speed=speed)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 160, in synthesize\n    clips.append(elevenlabs_beat(b[\"text\"], prev_t, next_t, speed))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 149, in elevenlabs_beat\n    raise RuntimeError(f\"ElevenLabs {r.status_code}: {r.text[:300]}\")\nRuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 22 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"2d90a15a56458e5c9e4ec7fd8e57133f\"}}\n"
+}
