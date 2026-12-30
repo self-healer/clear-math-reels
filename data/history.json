@@ -167,5 +167,18 @@
     "status": "failed",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2026-12-30",
+    "run_id": "2026-12-30_pmi-5-vs-20-down",
+    "topic_id": "pmi-5-vs-20-down",
+    "model": "pmi_down_payment",
+    "offer": "HOUSE",
+    "hook": "Putting 5% down costs you $93,145 more.",
+    "formula": "cm:hidden cost",
+    "mode": "dry_run",
+    "status": "failed",
+    "media_id": null,
+    "permalink": null
   }
 ]

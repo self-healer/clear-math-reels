@@ -1,0 +1,4 @@
+17:34:53 [run] 2026-12-30_pmi-5-vs-20-down  publish=dry_run  voice=elevenlabs
+17:34:53 [script] source=builtin hook 100.0 (cm:hidden cost) "Putting 5% down costs you $93,145 more."; spoken 78 words ~33.2s; detect PASS; caption READY; numbers traced True
+17:34:53 [run] FAILED: RuntimeError: ElevenLabs 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 148511. You have 11 credits remaining, while 17 credits are required for this request.","status":"quota_exceeded","request_id":"50035f9f82ecf1efa027153735b6d5dd"}}
+17:34:53 [run] done status=1 record=data/runs/2026-12-30_pmi-5-vs-20-down.json

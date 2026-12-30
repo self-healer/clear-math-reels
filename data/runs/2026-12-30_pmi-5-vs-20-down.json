@@ -1,0 +1,512 @@
+{
+  "run_id": "2026-12-30_pmi-5-vs-20-down",
+  "date": "2026-12-30",
+  "topic": {
+    "id": "pmi-5-vs-20-down",
+    "title": "5% down vs. 20% down on a $350K home: the PMI math",
+    "model": "pmi_down_payment",
+    "params": {
+      "price": 350000,
+      "rate": 0.065,
+      "down_low": 0.05,
+      "down_high": 0.2,
+      "pmi_rate": 0.007
+    },
+    "offer": "HOUSE",
+    "audience": "homebuyer",
+    "hashtags": [
+      "#pmi",
+      "#downpayment",
+      "#firsttimehomebuyer",
+      "#mortgage"
+    ],
+    "keywords": [
+      "pmi",
+      "down payment"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "pmi-5-vs-20-down",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "Putting 5% down costs you $93,145 more.",
+      "score": 100.0,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 100.0,
+        "STAKES": 100.0,
+        "FRONTLOAD": 100.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "cm:hidden cost",
+      "passes": true,
+      "template": "Putting {{down_low}} down costs you {{all_extra}} more.",
+      "rank_score": 100.0
+    },
+    "hooks_scored": [
+      {
+        "hook": "Putting 5% down costs you $93,145 more.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "Putting {{down_low}} down costs you {{all_extra}} more.",
+        "rank_score": 100.0
+      },
+      {
+        "hook": "Your 5% down payment costs $26,184 in PMI.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "Your {{down_low}} down payment costs {{pmi_total}} in PMI.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "$194 of your payment builds no equity.",
+        "score": 87.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 75,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:number lead",
+        "passes": true,
+        "template": "{{pmi_m}} of your payment builds no equity.",
+        "rank_score": 87.0
+      },
+      {
+        "hook": "5% versus 20% down: you lose $93,145.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "The Statistic",
+        "passes": true,
+        "template": "{{down_low}} versus {{down_high}} down: you lose {{all_extra}}.",
+        "rank_score": 100.0
+      },
+      {
+        "hook": "Before you put 5% down, price your PMI.",
+        "score": 81.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 75,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Before you put {{down_low}} down, price your PMI.",
+        "rank_score": 81.4
+      }
+    ],
+    "beats": [
+      {
+        "text": "Putting 5% down costs you $93,145 more.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the math.",
+        "scene": "sheet",
+        "reveal": 2
+      },
+      {
+        "text": "With 5% down, your monthly payment includes $194 of PMI.",
+        "scene": "sheet",
+        "reveal": 4
+      },
+      {
+        "text": "PMI builds nothing.",
+        "scene": "sheet",
+        "reveal": 4
+      },
+      {
+        "text": "Now try putting 20% down on the very same house instead.",
+        "scene": "sheet",
+        "reveal": 5
+      },
+      {
+        "text": "PMI disappears completely.",
+        "scene": "sheet",
+        "reveal": 7
+      },
+      {
+        "text": "Total gap: $93,145.",
+        "scene": "bars",
+        "reveal": 3
+      },
+      {
+        "text": "Keeping cash in reserve can be worth it, so run both.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Comment HOUSE and price your own down payment both ways today.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "Putting 5% down costs you $93,145 more.\nHere's the math.\nWith 5% down, your monthly payment includes $194 of PMI.\nPMI builds nothing.\nNow try putting 20% down on the very same house instead.\nPMI disappears completely.\nTotal gap: $93,145.\nKeeping cash in reserve can be worth it, so run both.\nComment HOUSE and price your own down payment both ways today.",
+    "caption": "Putting 5% down costs you $93,145 more.\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: $350,000 home, 6.5% 30-year fixed (example rate); PMI 0.7%/yr of loan, removed at 78% of original value; no extra payments; Ignores investing the cash difference and home price changes.\nEducational math, not financial advice. Your numbers will differ.\n\nComment HOUSE and I'll DM you the house workbook.\n\n#pmi #downpayment #firsttimehomebuyer #mortgage\n",
+    "gates": {
+      "hook": {
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "cm:hidden cost",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 22.55,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.55,
+            "words": 7,
+            "text": "Putting 5% down costs you $93,145 more.",
+            "concrete": 3,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.55,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the math.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 3.64,
+            "dur": 3.64,
+            "words": 10,
+            "text": "With 5% down, your monthly payment includes $194 of PMI.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 7.27,
+            "dur": 1.09,
+            "words": 3,
+            "text": "PMI builds nothing.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 8.36,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Now try putting 20% down on the very same house instead.",
+            "concrete": 1,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 12.36,
+            "dur": 1.09,
+            "words": 3,
+            "text": "PMI disappears completely.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 13.45,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Total gap: $93,145.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 14.55,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Keeping cash in reserve can be worth it, so run both.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 18.55,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Comment HOUSE and price your own down payment both ways today.",
+            "concrete": 0,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Loops: the last beat repeats \"down\" from the hook. Second watches are free reach.",
+          "7.5s under target. Either add 20 words or shoot it short. Short is usually right."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 78.5,
+        "checks": {
+          "BURSTINESS": {
+            "score": 65.0,
+            "detail": "variation 0.53 across 9 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "8 concrete markers, 14.3 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 72.6,
+            "detail": "1.8 contractions, 5.4 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "spoken": {
+        "ok": true,
+        "problems": [],
+        "spoken_words": 78,
+        "est_seconds": 33.2,
+        "per_beat_words": [
+          13,
+          3,
+          14,
+          3,
+          12,
+          3,
+          8,
+          11,
+          11
+        ],
+        "per_beat_est_seconds": [
+          5.5,
+          1.3,
+          6.0,
+          1.3,
+          5.1,
+          1.3,
+          3.4,
+          4.7,
+          4.7
+        ]
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "READY",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "539 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "39 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "3 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "4 tag(s): #pmi #downpayment #firsttimehomebuyer #mortgage"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "PASS",
+            "detail": "tags are below the fold"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 39
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "price": {
+        "value": 350000.0,
+        "display": "$350,000",
+        "label": "Price",
+        "formula": ""
+      },
+      "rate": {
+        "value": 0.065,
+        "display": "6.5%",
+        "label": "Example rate",
+        "formula": ""
+      },
+      "down_low": {
+        "value": 0.05,
+        "display": "5%",
+        "label": "Low down payment",
+        "formula": ""
+      },
+      "down_high": {
+        "value": 0.2,
+        "display": "20%",
+        "label": "Standard down payment",
+        "formula": ""
+      },
+      "cash_low": {
+        "value": 17500.0,
+        "display": "$17,500",
+        "label": "Cash down (low)",
+        "formula": ""
+      },
+      "cash_high": {
+        "value": 70000.0,
+        "display": "$70,000",
+        "label": "Cash down (20%)",
+        "formula": ""
+      },
+      "cash_gap": {
+        "value": 52500.00000000001,
+        "display": "$52,500",
+        "label": "Extra cash needed",
+        "formula": "={cash_high}-{cash_low}"
+      },
+      "pay_low": {
+        "value": 2295.584511447443,
+        "display": "$2,296",
+        "label": "Monthly incl. PMI (low down)",
+        "formula": ""
+      },
+      "pay_high": {
+        "value": 1769.7904657803028,
+        "display": "$1,770",
+        "label": "Monthly (20% down)",
+        "formula": ""
+      },
+      "pmi_m": {
+        "value": 193.95833333333334,
+        "display": "$194",
+        "label": "PMI / mo",
+        "formula": "=({price}-{cash_low})*0.007/12"
+      },
+      "pmi_years": {
+        "value": 11.25,
+        "display": "11",
+        "label": "Years until PMI drops",
+        "formula": ""
+      },
+      "pmi_total": {
+        "value": 26184.375,
+        "display": "$26,184",
+        "label": "Total PMI paid",
+        "formula": ""
+      },
+      "int_gap": {
+        "value": 66960.85644016374,
+        "display": "$66,961",
+        "label": "Extra interest (lower down)",
+        "formula": ""
+      },
+      "all_extra": {
+        "value": 93145.23144016374,
+        "display": "$93,145",
+        "label": "PMI + extra interest",
+        "formula": ""
+      },
+      "month_gap": {
+        "value": 525.7940456671404,
+        "display": "$526",
+        "label": "Monthly difference",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "$350,000 home, 6.5% 30-year fixed (example rate)",
+      "PMI 0.7%/yr of loan, removed at 78% of original value; no extra payments",
+      "Ignores investing the cash difference and home price changes"
+    ]
+  },
+  "error": "RuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 17 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"50035f9f82ecf1efa027153735b6d5dd\"}}",
+  "traceback": "Traceback (most recent call last):\n  File \"/app/src/pipeline.py\", line 112, in run\n    rep = renderer.render(pkg, result, topic, out_dir, dry_run=render_dry, theme=theme, log=log)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/render.py\", line 57, in render\n    voice = speech.build_voice(pkg.beats, voice_wav, engine, log=log)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 214, in build_voice\n    audio, spans = synthesize(beats, engine, speed=speed)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 160, in synthesize\n    clips.append(elevenlabs_beat(b[\"text\"], prev_t, next_t, speed))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 149, in elevenlabs_beat\n    raise RuntimeError(f\"ElevenLabs {r.status_code}: {r.text[:300]}\")\nRuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 17 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"50035f9f82ecf1efa027153735b6d5dd\"}}\n"
+}
