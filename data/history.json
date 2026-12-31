@@ -180,5 +180,18 @@
     "status": "failed",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2026-12-31",
+    "run_id": "2026-12-31_raise-6k-half",
+    "topic_id": "raise-6k-half",
+    "model": "raise_allocation",
+    "offer": "SHEET",
+    "hook": "Banking half your $6,000 raise builds $30,290.",
+    "formula": "unclassified",
+    "mode": "dry_run",
+    "status": "failed",
+    "media_id": null,
+    "permalink": null
   }
 ]

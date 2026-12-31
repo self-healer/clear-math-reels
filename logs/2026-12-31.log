@@ -1,0 +1,4 @@
+17:38:42 [run] 2026-12-31_raise-6k-half  publish=dry_run  voice=elevenlabs
+17:38:42 [script] source=builtin hook 84.4 (unclassified) "Banking half your $6,000 raise builds $30,290."; spoken 82 words ~34.9s; detect PASS; caption READY; numbers traced True
+17:38:42 [run] FAILED: RuntimeError: ElevenLabs 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 148511. You have 11 credits remaining, while 20 credits are required for this request.","status":"quota_exceeded","request_id":"4f5fa03d3e1edf31a23f0d5bba182c5d"}}
+17:38:42 [run] done status=1 record=data/runs/2026-12-31_raise-6k-half.json

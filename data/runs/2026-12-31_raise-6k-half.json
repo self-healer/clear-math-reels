@@ -1,0 +1,481 @@
+{
+  "run_id": "2026-12-31_raise-6k-half",
+  "date": "2026-12-31",
+  "topic": {
+    "id": "raise-6k-half",
+    "title": "Banking half of a $6K raise for 10 years",
+    "model": "raise_allocation",
+    "params": {
+      "raise_annual": 6000,
+      "save_share": 0.5,
+      "years": 10,
+      "rate": 0.07,
+      "tax_rate": 0.3
+    },
+    "offer": "SHEET",
+    "audience": "young_pro",
+    "hashtags": [
+      "#lifestylecreep",
+      "#personalfinance",
+      "#moneytips",
+      "#savingmoney"
+    ],
+    "keywords": [
+      "lifestyle creep",
+      "what to do with a raise"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "raise-6k-half",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "Banking half your $6,000 raise builds $30,290.",
+      "score": 84.4,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 100.0,
+        "STAKES": 70.0,
+        "FRONTLOAD": 100.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "unclassified",
+      "passes": true,
+      "template": "Banking half your {{raise}} raise builds {{fv}}.",
+      "rank_score": 84.4
+    },
+    "hooks_scored": [
+      {
+        "hook": "Banking half your $6,000 raise builds $30,290.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Banking half your {{raise}} raise builds {{fv}}.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "Your $6,000 raise could become $30,290. Here's how.",
+        "score": 80.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Your {{raise}} raise could become {{fv}}. Here's how.",
+        "rank_score": 80.8
+      },
+      {
+        "hook": "Spend half your raise. Bank $175. Get $30,290.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Spend half your raise. Bank {{saved_m}}. Get {{fv}}.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "Don't spend your whole $6,000 raise. Run this first.",
+        "score": 100.0,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "Negative Command",
+        "passes": true,
+        "template": "Don't spend your whole {{raise}} raise. Run this first.",
+        "rank_score": 100.0
+      },
+      {
+        "hook": "$30,290 from half of your $6,000 raise.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:number lead",
+        "passes": true,
+        "template": "{{fv}} from half of your {{raise}} raise.",
+        "rank_score": 84.4
+      }
+    ],
+    "beats": [
+      {
+        "text": "Banking half your $6,000 raise builds $30,290.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the math.",
+        "scene": "sheet",
+        "reveal": 1
+      },
+      {
+        "text": "After an example 30% tax rate, the raise is $350 monthly.",
+        "scene": "sheet",
+        "reveal": 3
+      },
+      {
+        "text": "Bank half: $175.",
+        "scene": "sheet",
+        "reveal": 5
+      },
+      {
+        "text": "You still spend more than last year, so life still improves.",
+        "scene": "sheet",
+        "reveal": 6
+      },
+      {
+        "text": "Just not all.",
+        "scene": "sheet",
+        "reveal": 6
+      },
+      {
+        "text": "Invest that half for 10 years at an example 7% return.",
+        "scene": "line",
+        "reveal": 1
+      },
+      {
+        "text": "You'd have $30,290.",
+        "scene": "line",
+        "reveal": 1
+      },
+      {
+        "text": "Comment SHEET and decide how to split your own raise.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "Banking half your $6,000 raise builds $30,290.\nHere's the math.\nAfter an example 30% tax rate, the raise is $350 monthly.\nBank half: $175.\nYou still spend more than last year, so life still improves.\nJust not all.\nInvest that half for 10 years at an example 7% return.\nYou'd have $30,290.\nComment SHEET and decide how to split your own raise.",
+    "caption": "Banking half your $6,000 raise builds $30,290.\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: $6,000 gross raise, example 30% combined tax on it; 50% banked monthly at an example 7% return for 10 years; not a prediction.\nEducational math, not financial advice. Your numbers will differ.\n\nComment SHEET and I'll DM you the calculator.\n\n#lifestylecreep #personalfinance #moneytips #savingmoney\n",
+    "gates": {
+      "hook": {
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "unclassified",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 22.55,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.55,
+            "words": 7,
+            "text": "Banking half your $6,000 raise builds $30,290.",
+            "concrete": 4,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.55,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the math.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 3.64,
+            "dur": 4.0,
+            "words": 11,
+            "text": "After an example 30% tax rate, the raise is $350 monthly.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 7.64,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Bank half: $175.",
+            "concrete": 1,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 8.73,
+            "dur": 4.0,
+            "words": 11,
+            "text": "You still spend more than last year, so life still improves.",
+            "concrete": 0,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 12.73,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Just not all.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 13.82,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Invest that half for 10 years at an example 7% return.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 17.82,
+            "dur": 1.09,
+            "words": 3,
+            "text": "You'd have $30,290.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 18.91,
+            "dur": 3.64,
+            "words": 10,
+            "text": "Comment SHEET and decide how to split your own raise.",
+            "concrete": 0,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Loops: the last beat repeats \"raise\" from the hook. Second watches are free reach.",
+          "7.5s under target. Either add 20 words or shoot it short. Short is usually right."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 81.4,
+        "checks": {
+          "BURSTINESS": {
+            "score": 65.0,
+            "detail": "variation 0.53 across 9 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "11 concrete markers, 20.4 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 97.0,
+            "detail": "3.7 contractions, 7.4 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "spoken": {
+        "ok": true,
+        "problems": [],
+        "spoken_words": 82,
+        "est_seconds": 34.9,
+        "per_beat_words": [
+          14,
+          3,
+          15,
+          6,
+          11,
+          3,
+          12,
+          8,
+          10
+        ],
+        "per_beat_est_seconds": [
+          6.0,
+          1.3,
+          6.4,
+          2.6,
+          4.7,
+          1.3,
+          5.1,
+          3.4,
+          4.3
+        ]
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "READY",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "492 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "46 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "4 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "4 tag(s): #lifestylecreep #personalfinance #moneytips #savingmoney"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "PASS",
+            "detail": "tags are below the fold"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 46
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "raise": {
+        "value": 6000.0,
+        "display": "$6,000",
+        "label": "Raise (gross / yr)",
+        "formula": ""
+      },
+      "tax": {
+        "value": 0.3,
+        "display": "30%",
+        "label": "Example tax on the raise",
+        "formula": ""
+      },
+      "after_m": {
+        "value": 350.0,
+        "display": "$350",
+        "label": "Raise, after tax / mo",
+        "formula": "={raise}*(1-{tax})/12"
+      },
+      "share": {
+        "value": 0.5,
+        "display": "50%",
+        "label": "Share you bank",
+        "formula": ""
+      },
+      "saved_m": {
+        "value": 175.0,
+        "display": "$175",
+        "label": "Banked / mo",
+        "formula": "={after_m}*{share}"
+      },
+      "spent_m": {
+        "value": 175.0,
+        "display": "$175",
+        "label": "Still spent / mo",
+        "formula": "={after_m}-{saved_m}"
+      },
+      "rate": {
+        "value": 0.07,
+        "display": "7%",
+        "label": "Example return",
+        "formula": ""
+      },
+      "years": {
+        "value": 10.0,
+        "display": "10",
+        "label": "Years",
+        "formula": ""
+      },
+      "fv": {
+        "value": 30289.841300868982,
+        "display": "$30,290",
+        "label": "Balance",
+        "formula": "=FV({rate}/12,{years}*12,-{saved_m})"
+      },
+      "put_in": {
+        "value": 21000.0,
+        "display": "$21,000",
+        "label": "Contributed",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "$6,000 gross raise, example 30% combined tax on it",
+      "50% banked monthly at an example 7% return for 10 years; not a prediction"
+    ]
+  },
+  "error": "RuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 20 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"4f5fa03d3e1edf31a23f0d5bba182c5d\"}}",
+  "traceback": "Traceback (most recent call last):\n  File \"/app/src/pipeline.py\", line 112, in run\n    rep = renderer.render(pkg, result, topic, out_dir, dry_run=render_dry, theme=theme, log=log)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/render.py\", line 57, in render\n    voice = speech.build_voice(pkg.beats, voice_wav, engine, log=log)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 214, in build_voice\n    audio, spans = synthesize(beats, engine, speed=speed)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 160, in synthesize\n    clips.append(elevenlabs_beat(b[\"text\"], prev_t, next_t, speed))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 149, in elevenlabs_beat\n    raise RuntimeError(f\"ElevenLabs {r.status_code}: {r.text[:300]}\")\nRuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 20 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"4f5fa03d3e1edf31a23f0d5bba182c5d\"}}\n"
+}
