@@ -1,0 +1,4 @@
+17:31:20 [run] 2027-01-01_car-48-vs-72  publish=dry_run  voice=elevenlabs
+17:31:20 [script] source=builtin hook 84.4 (cm:hidden cost) "Your 72-month car loan costs $4,138 more."; spoken 76 words ~32.3s; detect PASS; caption REVIEW; numbers traced True
+17:31:20 [run] FAILED: RuntimeError: ElevenLabs 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 148511. You have 11 credits remaining, while 18 credits are required for this request.","status":"quota_exceeded","request_id":"7379d9972879d862a019878b967c2381"}}
+17:31:20 [run] done status=1 record=data/runs/2027-01-01_car-48-vs-72.json

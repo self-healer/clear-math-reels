@@ -193,5 +193,18 @@
     "status": "failed",
     "media_id": null,
     "permalink": null
+  },
+  {
+    "date": "2027-01-01",
+    "run_id": "2027-01-01_car-48-vs-72",
+    "topic_id": "car-48-vs-72",
+    "model": "car_loan_term",
+    "offer": "BUDGET",
+    "hook": "Your 72-month car loan costs $4,138 more.",
+    "formula": "cm:hidden cost",
+    "mode": "dry_run",
+    "status": "failed",
+    "media_id": null,
+    "permalink": null
   }
 ]

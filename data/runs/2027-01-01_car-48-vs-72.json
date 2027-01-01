@@ -1,0 +1,518 @@
+{
+  "run_id": "2027-01-01_car-48-vs-72",
+  "date": "2027-01-01",
+  "topic": {
+    "id": "car-48-vs-72",
+    "title": "48 vs. 72 months on a $32K car loan",
+    "model": "car_loan_term",
+    "params": {
+      "amount": 32000,
+      "rate_short": 0.069,
+      "rate_long": 0.084,
+      "term_short": 48,
+      "term_long": 72,
+      "depreciation_yr1": 0.2
+    },
+    "offer": "BUDGET",
+    "audience": "young_pro",
+    "hashtags": [
+      "#carloan",
+      "#carbuying",
+      "#budgeting",
+      "#personalfinance"
+    ],
+    "keywords": [
+      "car loan",
+      "auto loan term"
+    ]
+  },
+  "mode": "dry_run",
+  "script": {
+    "topic_id": "car-48-vs-72",
+    "source": "builtin",
+    "attempts": 1,
+    "hook": {
+      "hook": "Your 72-month car loan costs $4,138 more.",
+      "score": 84.4,
+      "verdict": "STRONG",
+      "flags": [],
+      "checks": {
+        "LENGTH": 100.0,
+        "SPECIFICITY": 100.0,
+        "STAKES": 100.0,
+        "FRONTLOAD": 70.0,
+        "ADDRESS": 100.0
+      },
+      "formula": "cm:hidden cost",
+      "passes": true,
+      "template": "Your {{term_long}}-month car loan costs {{int_gap}} more.",
+      "rank_score": 84.4
+    },
+    "hooks_scored": [
+      {
+        "hook": "Your 72-month car loan costs $4,138 more.",
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 100.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "Your {{term_long}}-month car loan costs {{int_gap}} more.",
+        "rank_score": 84.4
+      },
+      {
+        "hook": "A lower car payment costs you $4,138 more.",
+        "score": 81.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 75,
+          "STAKES": 100.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "cm:hidden cost",
+        "passes": true,
+        "template": "A lower car payment costs you {{int_gap}} more.",
+        "rank_score": 81.4
+      },
+      {
+        "hook": "After one year you're $2,118 underwater on this loan.",
+        "score": 77.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 75,
+          "STAKES": 70.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "After one year you're {{underwater}} underwater on this loan.",
+        "rank_score": 77.8
+      },
+      {
+        "hook": "Your 72-month loan: $4,138 more, and underwater.",
+        "score": 80.8,
+        "verdict": "STRONG",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 100.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 70.0,
+          "ADDRESS": 100.0
+        },
+        "formula": "unclassified",
+        "passes": true,
+        "template": "Your {{term_long}}-month loan: {{int_gap}} more, and underwater.",
+        "rank_score": 80.8
+      },
+      {
+        "hook": "Stop shopping car loans by the monthly payment.",
+        "score": 51.0,
+        "verdict": "OK",
+        "flags": [],
+        "checks": {
+          "LENGTH": 100.0,
+          "SPECIFICITY": 15.0,
+          "STAKES": 70.0,
+          "FRONTLOAD": 100.0,
+          "ADDRESS": 90.0
+        },
+        "formula": "Negative Command",
+        "passes": false,
+        "template": "Stop shopping car loans by the monthly payment.",
+        "rank_score": 51.0
+      }
+    ],
+    "beats": [
+      {
+        "text": "Your 72-month car loan costs $4,138 more.",
+        "scene": "big",
+        "reveal": 1
+      },
+      {
+        "text": "Here's the math.",
+        "scene": "sheet",
+        "reveal": 3
+      },
+      {
+        "text": "Over 48 months, the payment on this car is $765.",
+        "scene": "sheet",
+        "reveal": 4
+      },
+      {
+        "text": "Stretch it longer.",
+        "scene": "sheet",
+        "reveal": 5
+      },
+      {
+        "text": "At 72 months, the payment drops, and that's the dealer's pitch.",
+        "scene": "sheet",
+        "reveal": 6
+      },
+      {
+        "text": "Check the interest.",
+        "scene": "sheet",
+        "reveal": 8
+      },
+      {
+        "text": "After year one, you'd owe $2,118 more than the car's worth.",
+        "scene": "bars",
+        "reveal": 3
+      },
+      {
+        "text": "That's called underwater.",
+        "scene": "bars",
+        "reveal": 3
+      },
+      {
+        "text": "Comment BUDGET and price your own car loan at both lengths.",
+        "scene": "big",
+        "reveal": 1
+      }
+    ],
+    "script_text": "Your 72-month car loan costs $4,138 more.\nHere's the math.\nOver 48 months, the payment on this car is $765.\nStretch it longer.\nAt 72 months, the payment drops, and that's the dealer's pitch.\nCheck the interest.\nAfter year one, you'd owe $2,118 more than the car's worth.\nThat's called underwater.\nComment BUDGET and price your own car loan at both lengths.",
+    "caption": "Your 72-month car loan costs $4,138 more. #ad\n\nEvery number here comes from the spreadsheet in the video, so you can check each cell. Swap in your own inputs and the math updates.\n\nAssumptions: $32,000 financed; example rates 6.9% (48 mo) and 8.4% (72 mo); Example 20% first-year depreciation; taxes and fees ignored.\nEducational math, not financial advice. Your numbers will differ.\n\nComment BUDGET and I'll DM you the budget sheet.\nThe DM includes a referral link to budgeting app. I may earn a commission at no cost to you.\n\n#carloan #carbuying #budgeting #personalfinance\n",
+    "gates": {
+      "hook": {
+        "score": 84.4,
+        "verdict": "STRONG",
+        "flags": [],
+        "formula": "cm:hidden cost",
+        "ok": true
+      },
+      "beats": {
+        "ok": true,
+        "problems": [],
+        "loop": true,
+        "total_seconds": 22.55,
+        "beats": [
+          {
+            "n": 1,
+            "start": 0.0,
+            "dur": 2.55,
+            "words": 7,
+            "text": "Your 72-month car loan costs $4,138 more.",
+            "concrete": 3,
+            "label": "HOOK",
+            "flags": []
+          },
+          {
+            "n": 2,
+            "start": 2.55,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Here's the math.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 3,
+            "start": 3.64,
+            "dur": 3.64,
+            "words": 10,
+            "text": "Over 48 months, the payment on this car is $765.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 4,
+            "start": 7.27,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Stretch it longer.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 5,
+            "start": 8.36,
+            "dur": 4.0,
+            "words": 11,
+            "text": "At 72 months, the payment drops, and that's the dealer's pitch.",
+            "concrete": 1,
+            "label": "MID",
+            "flags": []
+          },
+          {
+            "n": 6,
+            "start": 12.36,
+            "dur": 1.09,
+            "words": 3,
+            "text": "Check the interest.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 7,
+            "start": 13.45,
+            "dur": 4.0,
+            "words": 11,
+            "text": "After year one, you'd owe $2,118 more than the car's worth.",
+            "concrete": 2,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 8,
+            "start": 17.45,
+            "dur": 1.09,
+            "words": 3,
+            "text": "That's called underwater.",
+            "concrete": 0,
+            "label": "",
+            "flags": []
+          },
+          {
+            "n": 9,
+            "start": 18.55,
+            "dur": 4.0,
+            "words": 11,
+            "text": "Comment BUDGET and price your own car loan at both lengths.",
+            "concrete": 0,
+            "label": "CTA",
+            "flags": []
+          }
+        ],
+        "notes": [
+          "Loops: the last beat repeats \"car, loan\" from the hook. Second watches are free reach.",
+          "7.5s under target. Either add 20 words or shoot it short. Short is usually right."
+        ]
+      },
+      "humanize": {
+        "changes": 0,
+        "structures": []
+      },
+      "detect": {
+        "verdict": "PASS",
+        "human_score": 80.2,
+        "checks": {
+          "BURSTINESS": {
+            "score": 65.0,
+            "detail": "variation 0.53 across 9 sentences (want 0.55+)"
+          },
+          "SPECIFICITY": {
+            "score": 100.0,
+            "detail": "8 concrete markers, 14.0 per 100 words (want 4+)"
+          },
+          "SLOP DENSITY": {
+            "score": 100.0,
+            "detail": "0 stock terms, 0.0 per 100 words"
+          },
+          "FINGERPRINT": {
+            "score": 100.0,
+            "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+          },
+          "VOICE": {
+            "score": 86.3,
+            "detail": "10.5 contractions, 5.3 personal pronouns per 100 words, 0 structural tell(s)"
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      "spoken": {
+        "ok": true,
+        "problems": [],
+        "spoken_words": 76,
+        "est_seconds": 32.3,
+        "per_beat_words": [
+          13,
+          3,
+          13,
+          3,
+          11,
+          3,
+          16,
+          3,
+          11
+        ],
+        "per_beat_est_seconds": [
+          5.5,
+          1.3,
+          5.5,
+          1.3,
+          4.7,
+          1.3,
+          6.8,
+          1.3,
+          4.7
+        ]
+      },
+      "caption": {
+        "ok": true,
+        "problems": [],
+        "verdict": "REVIEW",
+        "checks": [
+          {
+            "check": "LENGTH",
+            "status": "PASS",
+            "detail": "575 / 2200 characters"
+          },
+          {
+            "check": "FIRST LINE",
+            "status": "PASS",
+            "detail": "45 characters, lands whole"
+          },
+          {
+            "check": "HOOK IS CONCRETE",
+            "status": "PASS",
+            "detail": "3 number(s) or name(s) in the visible window"
+          },
+          {
+            "check": "HASHTAGS",
+            "status": "PASS",
+            "detail": "5 tag(s): #ad #carloan #carbuying #budgeting #personalfinance"
+          },
+          {
+            "check": "TAG PLACEMENT",
+            "status": "WARN",
+            "detail": "a hashtag is inside the visible window, spending feed space on a label"
+          },
+          {
+            "check": "LINKS",
+            "status": "PASS",
+            "detail": "no dead links in the body"
+          },
+          {
+            "check": "ONE ASK",
+            "status": "PASS",
+            "detail": "one call to action: comment a keyword"
+          },
+          {
+            "check": "EMOJI",
+            "status": "PASS",
+            "detail": "0 emoji, 0.0 per 100 characters"
+          }
+        ],
+        "first_line_chars": 45
+      },
+      "numbers": {
+        "ok": true,
+        "untraceable": []
+      }
+    },
+    "feedback_history": []
+  },
+  "math": {
+    "facts": {
+      "amount": {
+        "value": 32000.0,
+        "display": "$32,000",
+        "label": "Amount financed",
+        "formula": ""
+      },
+      "term_short": {
+        "value": 48.0,
+        "display": "48",
+        "label": "Short term (months)",
+        "formula": ""
+      },
+      "term_long": {
+        "value": 72.0,
+        "display": "72",
+        "label": "Long term (months)",
+        "formula": ""
+      },
+      "rate_short": {
+        "value": 0.069,
+        "display": "6.9%",
+        "label": "Example rate, short",
+        "formula": ""
+      },
+      "rate_long": {
+        "value": 0.084,
+        "display": "8.4%",
+        "label": "Example rate, long",
+        "formula": ""
+      },
+      "pay_short": {
+        "value": 764.796063902984,
+        "display": "$765",
+        "label": "Payment, short",
+        "formula": "=PMT({rate_short}/12,{term_short},-{amount})"
+      },
+      "pay_long": {
+        "value": 567.3342367237794,
+        "display": "$567",
+        "label": "Payment, long",
+        "formula": "=PMT({rate_long}/12,{term_long},-{amount})"
+      },
+      "pay_gap": {
+        "value": 197.46182717920453,
+        "display": "$197",
+        "label": "Lower payment",
+        "formula": ""
+      },
+      "int_short": {
+        "value": 4710.211067343233,
+        "display": "$4,710",
+        "label": "Interest, short",
+        "formula": ""
+      },
+      "int_long": {
+        "value": 8848.065044112118,
+        "display": "$8,848",
+        "label": "Interest, long",
+        "formula": ""
+      },
+      "int_gap": {
+        "value": 4137.853976768885,
+        "display": "$4,138",
+        "label": "Extra interest",
+        "formula": ""
+      },
+      "dep": {
+        "value": 0.2,
+        "display": "20%",
+        "label": "Example year-1 depreciation",
+        "formula": ""
+      },
+      "car_val": {
+        "value": 25600.0,
+        "display": "$25,600",
+        "label": "Car value after year 1",
+        "formula": ""
+      },
+      "owe_long": {
+        "value": 27717.60864762736,
+        "display": "$27,718",
+        "label": "Owed after year 1 (long)",
+        "formula": ""
+      },
+      "owe_short": {
+        "value": 24805.755400010006,
+        "display": "$24,806",
+        "label": "Owed after year 1 (short)",
+        "formula": ""
+      },
+      "underwater": {
+        "value": 2117.6086476273595,
+        "display": "$2,118",
+        "label": "Underwater by (long)",
+        "formula": ""
+      }
+    },
+    "assumptions": [
+      "$32,000 financed; example rates 6.9% (48 mo) and 8.4% (72 mo)",
+      "Example 20% first-year depreciation; taxes and fees ignored"
+    ]
+  },
+  "error": "RuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 18 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"7379d9972879d862a019878b967c2381\"}}",
+  "traceback": "Traceback (most recent call last):\n  File \"/app/src/pipeline.py\", line 112, in run\n    rep = renderer.render(pkg, result, topic, out_dir, dry_run=render_dry, theme=theme, log=log)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/render.py\", line 57, in render\n    voice = speech.build_voice(pkg.beats, voice_wav, engine, log=log)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 214, in build_voice\n    audio, spans = synthesize(beats, engine, speed=speed)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 160, in synthesize\n    clips.append(elevenlabs_beat(b[\"text\"], prev_t, next_t, speed))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/render/speech.py\", line 149, in elevenlabs_beat\n    raise RuntimeError(f\"ElevenLabs {r.status_code}: {r.text[:300]}\")\nRuntimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 148511. You have 11 credits remaining, while 18 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"7379d9972879d862a019878b967c2381\"}}\n"
+}
